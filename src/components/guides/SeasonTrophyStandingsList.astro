@@ -1,0 +1,67 @@
+---
+import type { TrophyRankingRow } from '../../lib/seasonTrophyRankings';
+
+interface Props {
+  seasonId: string;
+  rankings: TrophyRankingRow[];
+}
+
+const { seasonId, rankings } = Astro.props;
+
+const top = rankings.filter((r) => r.rank <= 5);
+const mid = rankings.filter((r) => r.rank >= 6 && r.rank <= 18);
+const tail = rankings.filter((r) => r.rank >= 19);
+
+function tierClass(rank: number): string {
+  if (rank === 1) return 'wiki-season-rank--1';
+  if (rank === 2) return 'wiki-season-rank--2';
+  if (rank === 3) return 'wiki-season-rank--3';
+  return '';
+}
+---
+
+<ol
+  class="wiki-season-beta-standings wiki-season-beta-standings--top"
+  aria-label={`シーズン${seasonId} 順位 1位〜5位`}
+>
+  {
+    top.map((row) => (
+      <li class:list={['wiki-season-beta-standing', tierClass(row.rank)]}>
+        <span class="wiki-season-beta-standing__rank" aria-hidden="true">
+          {row.rank}
+        </span>
+        <span class="wiki-season-beta-standing__name">{row.name}</span>
+        <span class="wiki-season-beta-standing__trophy">{row.trophy}</span>
+      </li>
+    ))
+  }
+</ol>
+
+<div class="wiki-season-beta-standings-split">
+  <ol class="wiki-season-beta-standings" aria-label={`シーズン${seasonId} 順位 6位〜18位`}>
+    {
+      mid.map((row) => (
+        <li class="wiki-season-beta-standing">
+          <span class="wiki-season-beta-standing__rank" aria-hidden="true">
+            {row.rank}
+          </span>
+          <span class="wiki-season-beta-standing__name">{row.name}</span>
+          <span class="wiki-season-beta-standing__trophy">{row.trophy}</span>
+        </li>
+      ))
+    }
+  </ol>
+  <ol class="wiki-season-beta-standings" aria-label={`シーズン${seasonId} 順位 19位〜30位`}>
+    {
+      tail.map((row) => (
+        <li class="wiki-season-beta-standing">
+          <span class="wiki-season-beta-standing__rank" aria-hidden="true">
+            {row.rank}
+          </span>
+          <span class="wiki-season-beta-standing__name">{row.name}</span>
+          <span class="wiki-season-beta-standing__trophy">{row.trophy}</span>
+        </li>
+      ))
+    }
+  </ol>
+</div>

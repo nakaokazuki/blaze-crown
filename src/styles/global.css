@@ -980,6 +980,116 @@
     color: #111 !important;
   }
 
+  /* 過去シーズン記事：βテスト開始記念カード */
+  .wiki-season-beta-memorial {
+    @apply relative my-4 overflow-hidden rounded-xl border-2 border-[#e5a10a] px-3 py-3 sm:px-4 sm:py-4;
+    background: linear-gradient(155deg, #1a1410 0%, #2a2218 38%, #1c1612 100%);
+    box-shadow:
+      0 12px 40px rgba(0, 0, 0, 0.28),
+      inset 0 1px 0 rgba(255, 200, 100, 0.12);
+    color: #f8f4e8;
+  }
+
+  .wiki-season-beta-memorial__shine {
+    @apply pointer-events-none absolute inset-0;
+    background:
+      radial-gradient(ellipse 90% 60% at 50% -10%, rgba(255, 177, 27, 0.35), transparent 55%),
+      radial-gradient(circle at 100% 0%, rgba(255, 120, 0, 0.15), transparent 40%);
+  }
+
+  .wiki-season-beta-memorial__head {
+    @apply relative m-0 flex justify-center;
+  }
+
+  .wiki-season-beta-memorial__select {
+    @apply w-auto max-w-full cursor-pointer rounded-lg border border-[#ffb11b]/45 bg-[#1a1410] px-3 py-1.5 text-center text-sm font-bold text-[#ffd89a] sm:text-base;
+    font-family: 'Quicksand', sans-serif;
+    box-shadow: inset 0 0 0 1px rgba(255, 200, 100, 0.1);
+  }
+
+  .wiki-season-beta-memorial__select:focus-visible {
+    @apply outline-2 outline-offset-2 outline-[var(--color-focus)];
+  }
+
+  .wiki-season-beta-panel.is-hidden {
+    @apply hidden;
+  }
+
+  .wiki-season-beta-memorial__period {
+    @apply relative mt-2 mb-0 text-center text-sm text-[#d8d0c0] sm:text-[0.95rem];
+  }
+
+  .wiki-season-beta-memorial__period-label {
+    @apply mr-2 inline-block rounded-full border border-[#ffb11b]/50 bg-[#ffb11b]/15 px-2 py-0.5 text-[0.65rem] font-bold tracking-wide text-[#ffb11b];
+  }
+
+  .wiki-season-beta-standings {
+    @apply relative m-0 mt-5 list-none space-y-2 p-0;
+  }
+
+  .wiki-season-beta-standings--top {
+    @apply mt-5;
+  }
+
+  .wiki-season-beta-standings-split {
+    @apply mt-2 grid gap-3 lg:grid-cols-2 lg:gap-4;
+  }
+
+  .wiki-season-beta-standings-split .wiki-season-beta-standings {
+    @apply mt-0;
+  }
+
+  .wiki-season-beta-standing {
+    @apply grid grid-cols-[3.25rem_1fr_auto] items-center gap-x-3 rounded-lg border border-[#ffb11b]/25 px-3 py-2.5 sm:gap-x-4 sm:px-4;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.35), rgba(40, 32, 24, 0.55));
+    box-shadow: inset 0 1px 0 rgba(255, 200, 100, 0.08);
+  }
+
+  .wiki-season-beta-standing__rank {
+    @apply font-['Quicksand',sans-serif] text-lg font-bold tabular-nums text-[#ffb11b] sm:text-xl;
+  }
+
+  .wiki-season-beta-standing__name {
+    @apply min-w-0 text-sm font-bold text-[#f8f4e8] sm:text-[0.95rem];
+  }
+
+  .wiki-season-beta-standing__trophy {
+    @apply text-right text-sm font-bold tabular-nums text-[#ffd89a] sm:text-base;
+  }
+
+  .wiki-season-beta-standing.wiki-season-rank--1 {
+    @apply border-[#e5a10a]/55;
+    background: linear-gradient(90deg, rgba(255, 177, 27, 0.18), rgba(0, 0, 0, 0.4));
+  }
+
+  .wiki-season-beta-standing.wiki-season-rank--1 .wiki-season-beta-standing__rank {
+    @apply text-[#ffe08a];
+  }
+
+  .wiki-season-beta-standing.wiki-season-rank--2 {
+    @apply border-[#9aa3ad]/45;
+  }
+
+  .wiki-season-beta-standing.wiki-season-rank--2 .wiki-season-beta-standing__rank {
+    @apply text-[#c8d0d8];
+  }
+
+  .wiki-season-beta-standing.wiki-season-rank--3 {
+    @apply border-[#c9a227]/45;
+  }
+
+  .wiki-season-beta-standing.wiki-season-rank--3 .wiki-season-beta-standing__rank {
+    @apply text-[#e8c878];
+  }
+
+  .wiki-season-beta-memorial__proof {
+    @apply relative mt-4;
+  }
+
+  .wiki-season-beta-memorial__proof .wiki-proof-figure {
+    @apply mx-auto;
+  }
+
   .wiki-deck-top5-detail {
     @apply my-4 space-y-8;
   }

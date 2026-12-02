@@ -1,0 +1,62 @@
+---
+import { TROPHY_SEASONS } from '../../lib/seasonTrophyRankings';
+import SeasonTrophyStandingsList from './SeasonTrophyStandingsList.astro';
+
+const defaultSeason = TROPHY_SEASONS[0]!;
+---
+
+<div class="wiki-season-beta-memorial not-prose" data-season-archive>
+  <div class="wiki-season-beta-memorial__shine" aria-hidden="true" />
+  {
+    TROPHY_SEASONS.length > 0 && (
+      <div class="wiki-season-beta-memorial__head">
+        <select
+          class="wiki-season-beta-memorial__select"
+          data-season-select
+          aria-label="表示するシーズンを選択"
+        >
+          {TROPHY_SEASONS.map((season) => (
+            <option value={season.id} selected={season.id === defaultSeason.id}>
+              {season.selectLabel}
+            </option>
+          ))}
+        </select>
+      </div>
+    )
+  }
+
+  {
+    TROPHY_SEASONS.map((season) => (
+      <div
+        class:list={['wiki-season-beta-panel', season.id !== defaultSeason.id && 'is-hidden']}
+        data-season-panel={season.id}
+      >
+        <p class="wiki-season-beta-memorial__period">
+          <span class="wiki-season-beta-memorial__period-label">期間</span>
+          <span data-season-period>{season.period}</span>
+        </p>
+        <SeasonTrophyStandingsList seasonId={season.id} rankings={season.rankings} />
+      </div>
+    ))
+  }
+</div>
+
+<script is:inline>
+  (function () {
+    var root = document.querySelector('[data-season-archive]');
+    if (!root) return;
+    var select = root.querySelector('[data-season-select]');
+    if (!select) return;
+
+    function showSeason(id) {
+      root.querySelectorAll('[data-season-panel]').forEach(function (panel) {
+        var match = panel.getAttribute('data-season-panel') === id;
+        panel.classList.toggle('is-hidden', !match);
+      });
+    }
+
+    select.addEventListener('change', function () {
+      showSeason(select.value);
+    });
+  })();
+</script>

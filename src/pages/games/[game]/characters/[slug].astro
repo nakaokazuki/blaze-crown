@@ -10,7 +10,6 @@ import { loadCharacterWiki } from '../../../../lib/characterWiki';
 import CharacterWikiBody from '../../../../components/characters/CharacterWikiBody.astro';
 import CharacterEvaluationSections from '../../../../components/characters/CharacterEvaluationSections.astro';
 import WikiInPageToc from '../../../../components/layout/WikiInPageToc.astro';
-import Box26 from '../../../../components/article/Box26.astro';
 import LastUpdated from '../../../../components/article/LastUpdated.astro';
 import { buildCharacterPageToc } from '../../../../lib/characterPageToc';
 import { getCharacterPageIntro } from '../../../../lib/characterPageIntro';
@@ -58,7 +57,6 @@ const pageIntro =
         </p>
         <h1 class="page-title mt-2 mb-0">{pageTitle}</h1>
         <LastUpdated date={pageUpdatedAt} />
-        <Box26 game={game!} />
       </header>
 
       <p class="lead wiki-char-page-intro">{pageIntro}</p>
