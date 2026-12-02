@@ -24,6 +24,9 @@ const KNOWN_CHARA_SLUGS = new Set([
   'leonis',
   'zaphiel',
   'alphard',
+  'suzu',
+  'espada',
+  'fangtian',
 ]);
 
 function stripTags(html) {

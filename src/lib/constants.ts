@@ -1,6 +1,10 @@
 export const SITE_NAME = 'ブレイズクラウン【非公式】';
+/** 下層ページの document title 末尾（`| ${SITE_TITLE_SUFFIX}`） */
+export const SITE_TITLE_SUFFIX = 'ブレイズクラウン攻略';
 /** ヘッダー・攻略TOP見出しなどのサイトブランド名 */
 export const WIKI_BRAND_TITLE = 'ブレイズクラウン';
+/** 攻略TOPの検索結果向け document title（ヘッダー表示とは別） */
+export const SEO_HOME_TITLE = 'ブレイズクラウン攻略サイト';
 export const SITE_NAME_EN = 'BLAZE CROWN';
 export const DEFAULT_GAME = 'blaze-crown';
 /** 協力者募集・お問い合わせ */

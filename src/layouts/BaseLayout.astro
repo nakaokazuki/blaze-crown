@@ -1,9 +1,11 @@
 ---
 import '../styles/global.css';
-import { SITE_NAME, DEFAULT_GAME, WIKI_BRAND_TITLE } from '../lib/constants';
+import { SITE_NAME, SITE_TITLE_SUFFIX, DEFAULT_GAME, WIKI_BRAND_TITLE } from '../lib/constants';
 interface Props {
   title: string;
   description?: string;
+  /** false のとき title をそのまま document の title に使う（TOPの SEO 用など） */
+  appendSiteName?: boolean;
   /** ゲーム攻略 chrome を表示（Game8 風ヘッダー） */
   wikiChrome?: boolean;
   game?: string;
@@ -13,11 +15,16 @@ interface Props {
 const {
   title,
   description = 'ブレイズクラウン（BLAZE CROWN）の非公式攻略・解説サイト',
+  appendSiteName = true,
   wikiChrome = true,
   game = DEFAULT_GAME,
   noindex = false,
 } = Astro.props;
-const fullTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
+const fullTitle = !appendSiteName
+  ? title
+  : title === SITE_TITLE_SUFFIX
+    ? title
+    : `${title} | ${SITE_TITLE_SUFFIX}`;
 const gameLogoSrc = `/games/${game}/logo.png`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;

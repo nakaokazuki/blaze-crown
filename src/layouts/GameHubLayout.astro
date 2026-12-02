@@ -5,12 +5,13 @@ import { DEFAULT_GAME } from '../lib/constants';
 interface Props {
   title: string;
   description?: string;
+  appendSiteName?: boolean;
   game?: string;
 }
 
-const { title, description, game = DEFAULT_GAME } = Astro.props;
+const { title, description, appendSiteName, game = DEFAULT_GAME } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description} game={game}>
+<BaseLayout title={title} description={description} appendSiteName={appendSiteName} game={game}>
   <slot />
 </BaseLayout>

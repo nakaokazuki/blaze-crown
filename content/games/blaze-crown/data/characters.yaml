@@ -84,24 +84,24 @@ characters:
     published: true
     rating: 中級者向け
     detail: β開始時から使用可能。
-  - slug: silhouette-1
-    name: ？？？
-    roleType: 追加予定のキャラクターのシルエット第1弾
+  - slug: suzu
+    name: スズ
+    roleType: 召喚型
     availableFrom: 2026-11-21
-    published: false
-    rating: 未公開
-    detail: 11月21日（土）追加予定。
-  - slug: silhouette-2
-    name: ？？？
-    roleType: 追加予定のキャラクターのシルエット第2弾
+    published: true
+    rating: 初心者向け
+    detail: 11月21日（土）追加。和の国シンエンのシュラインメイデン。
+  - slug: espada
+    name: エスパーダ
+    roleType: 防御型
     availableFrom: 2026-11-24
-    published: false
-    rating: 未公開
-    detail: 11月24日（火）追加予定。
-  - slug: silhouette-3
-    name: ？？？
-    roleType: 追加予定のキャラクターのシルエット第3弾
+    published: true
+    rating: 中級者向け
+    detail: 11月24日（火）追加。炎の国アヴァロニアのホーリーナイト。
+  - slug: fangtian
+    name: ホウテン
+    roleType: 攻撃型
     availableFrom: 2026-11-27
-    published: false
-    rating: 未公開
-    detail: 11月27日（金）追加予定。
+    published: true
+    rating: 中級者向け
+    detail: 11月27日（金）追加。龍都リュウエンのデストロイヤー。

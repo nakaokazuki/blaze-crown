@@ -1,13 +1,13 @@
 ---
 import GameHubLayout from '../layouts/GameHubLayout.astro';
 import GameHubView from '../components/hub/GameHubView.astro';
-import { DEFAULT_GAME, WIKI_BRAND_TITLE } from '../lib/constants';
+import { DEFAULT_GAME, SEO_HOME_TITLE } from '../lib/constants';
 import { loadGameMeta } from '../lib/games';
 
 const game = DEFAULT_GAME;
 const meta = loadGameMeta(game);
 ---
 
-<GameHubLayout title={WIKI_BRAND_TITLE} description={meta.description}>
+<GameHubLayout title={SEO_HOME_TITLE} appendSiteName={false} description={meta.description}>
   <GameHubView game={game} />
 </GameHubLayout>

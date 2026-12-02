@@ -20,6 +20,9 @@ const SLUG_MAP = {
   leonis: 'leonis',
   zaphiel: 'zaphiel',
   alphard: 'alfard',
+  suzu: 'suzu',
+  espada: 'espada',
+  fangtian: 'fangtian',
 };
 
 function decodeHtml(s) {
