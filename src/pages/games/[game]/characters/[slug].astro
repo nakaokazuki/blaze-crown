@@ -67,7 +67,11 @@ const pageIntro =
 
       <CharacterBasicInfoSection character={character} wiki={wiki} />
 
-      <CharacterEvaluationSections game={game!} slug={character.slug} />
+      <CharacterEvaluationSections
+        game={game!}
+        slug={character.slug}
+        characterName={character.name}
+      />
 
       {
         wiki ? (

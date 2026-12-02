@@ -11,6 +11,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "wiki:sync-characters": "node scripts/sync-official-character-wiki.mjs",
+    "assets:copy-fankit-skills": "node scripts/copy-fankit-skill-images.mjs",
     "push": "bash scripts/push.sh",
     "blazecrown": "bash scripts/blazecrown.sh",
     "seo:verify": "node scripts/seo-verify.mjs"

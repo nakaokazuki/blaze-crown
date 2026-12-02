@@ -612,27 +612,27 @@
   }
 
   .wiki-char-portrait-img {
-    @apply aspect-square w-full max-w-[160px] rounded border border-[var(--g8-border)] bg-[#fafafa] object-contain object-bottom;
+    @apply aspect-square w-full max-w-[160px] rounded border border-[var(--g8-border)] bg-[#fafafa] object-contain object-center;
   }
 
   .wiki-char-detail {
-    @apply flex flex-col gap-6 sm:flex-row sm:items-start;
+    @apply flex flex-col items-center gap-6 sm:flex-row sm:items-center;
   }
 
   .wiki-char-wiki-full {
     @apply w-full min-w-0 max-w-none;
   }
 
+  .wiki-char-detail-body {
+    @apply w-full min-w-0 sm:flex-1;
+  }
+
   .wiki-char-detail .wiki-char-portrait {
-    @apply max-w-[160px] shrink-0;
+    @apply relative inline-flex max-w-[160px] shrink-0;
   }
 
-  .wiki-char-detail-name {
-    @apply break-words text-xl font-bold leading-snug text-[var(--g8-text)];
-  }
-
-  .wiki-char-detail-type {
-    @apply text-base font-bold text-[#c45c00];
+  .wiki-char-portrait-type-badge {
+    @apply absolute right-1 top-1 z-10 rounded-full bg-[#d32f2f] px-2.5 py-0.5 text-[11px] font-bold leading-tight text-white shadow-sm;
   }
 
   .wiki-char-lead {
@@ -660,7 +660,7 @@
   }
 
   .wiki-char-stats {
-    @apply mt-3 w-full max-w-lg border-b border-[#e5e5e5] p-0;
+    @apply mt-0 w-full max-w-lg border-b border-[#e5e5e5] p-0;
   }
 
   .wiki-char-stat-row {
@@ -684,15 +684,21 @@
   }
 
   .wiki-char-skill-row {
-    @apply flex flex-col gap-3 sm:flex-row sm:items-start;
+    @apply flex flex-col gap-3 sm:flex-row sm:items-center;
   }
 
   .wiki-char-skill-art-wrap {
-    @apply w-[160px] shrink-0;
+    @apply w-[4.5rem] shrink-0;
   }
 
   .wiki-char-skill-art-wrap .wiki-char-portrait {
     @apply mx-0 w-full max-w-none;
+  }
+
+  .wiki-char-skill-art-wrap .wiki-char-skill-card-portrait .wiki-char-portrait-img,
+  .wiki-char-skill-art-wrap .wiki-char-skill-card-portrait .wiki-char-portrait-placeholder,
+  .wiki-char-skill-art-wrap .wiki-char-skill-card-portrait .media-placeholder {
+    @apply aspect-[3/4] h-auto w-[4.5rem] max-w-[4.5rem] rounded-none border-0 bg-transparent object-cover object-center shadow-none;
   }
 
   .wiki-char-skill-body {
@@ -838,6 +844,28 @@
 
   .wiki-recruit-table th[scope='col'] {
     @apply px-3 py-2 text-left;
+  }
+
+  /** 連勝ボーナス記録（横並び・コンパクト） */
+  .wiki-table-streak-bonus {
+    @apply w-auto max-w-full text-xs sm:text-[13px];
+  }
+
+  .wiki-table-streak-bonus th,
+  .wiki-table-streak-bonus td {
+    @apply px-1 py-1 text-center sm:px-1.5 sm:py-1.5;
+  }
+
+  .wiki-table-streak-bonus th[scope='row'] {
+    @apply w-auto min-w-[4.25rem] whitespace-nowrap bg-[#f7f9fc] text-left font-bold;
+  }
+
+  .wiki-table-streak-bonus th[scope='col'] {
+    @apply min-w-[1.75rem] font-bold;
+  }
+
+  .wiki-table-streak-bonus td {
+    @apply min-h-[1.75rem] min-w-[1.75rem];
   }
 
   .wiki-recruit-template-select {

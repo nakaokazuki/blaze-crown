@@ -1,6 +1,7 @@
 ---
 import type { WikiSkill } from '../../lib/characterWiki';
 import { characterSkillAnchorId } from '../../lib/characterSkillAnchor';
+import { getSkillImageSrc } from '../../lib/characterSkillImage';
 import CharacterPortrait from './CharacterPortrait.astro';
 
 interface Props {
@@ -9,6 +10,7 @@ interface Props {
 
 const { skill } = Astro.props;
 const portraitLabel = skill.name ?? 'スキル';
+const skillImageSrc = skill.imageSrc ?? getSkillImageSrc(skill.name);
 
 function skillMeta(skill: WikiSkill): string[] {
   const parts: string[] = [];
@@ -23,7 +25,13 @@ function skillMeta(skill: WikiSkill): string[] {
 
 <article class="wiki-char-skill-row">
   <div class="wiki-char-skill-art-wrap">
-    <CharacterPortrait name={portraitLabel} imageSrc={skill.imageSrc} />
+    <CharacterPortrait
+      name={portraitLabel}
+      imageSrc={skillImageSrc}
+      class="wiki-char-skill-card-portrait"
+      imgWidth={72}
+      imgHeight={96}
+    />
   </div>
   <div class="wiki-char-skill-body not-prose">
     <p

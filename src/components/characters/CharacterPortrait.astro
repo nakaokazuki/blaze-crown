@@ -4,20 +4,27 @@ import MediaPlaceholder from '../media/MediaPlaceholder.astro';
 interface Props {
   name: string;
   imageSrc?: string;
+  /** 基本情報の立ち絵右上バッジ */
+  roleType?: string;
   class?: string;
+  /** img の width / height（省略時は立ち絵想定） */
+  imgWidth?: number;
+  imgHeight?: number;
 }
 
-const { name, imageSrc, class: className = '' } = Astro.props;
+const { name, imageSrc, roleType, class: className = '', imgWidth = 160, imgHeight = 160 } =
+  Astro.props;
 ---
 
 <div class:list={['wiki-char-portrait', className]}>
+  {roleType && <span class="wiki-char-portrait-type-badge">{roleType}</span>}
   {
     imageSrc ? (
       <img
         src={imageSrc}
         alt={`${name}のイラスト`}
-        width={160}
-        height={160}
+        width={imgWidth}
+        height={imgHeight}
         class="wiki-char-portrait-img"
         loading="lazy"
         decoding="async"

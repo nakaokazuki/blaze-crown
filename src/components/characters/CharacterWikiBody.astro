@@ -1,7 +1,7 @@
 ---
 import type { CharacterWikiEntry, WikiSkill } from '../../lib/characterWiki';
-import { formatProfileValue } from '../../lib/characterWiki';
 import { characterPassiveAnchorId } from '../../lib/characterSkillAnchor';
+import { getSkillImageSrc } from '../../lib/characterSkillImage';
 import { OFFICIAL_GUIDE_WIKI_NAME } from '../../lib/constants';
 import CharacterSkillBlock from './CharacterSkillBlock.astro';
 
@@ -14,99 +14,69 @@ interface Props {
 
 const { wiki, characterName, specialImageSrc } = Astro.props;
 const specialSkill = wiki.special
-  ? { ...wiki.special, imageSrc: wiki.special.imageSrc ?? specialImageSrc }
+  ? {
+      ...wiki.special,
+      imageSrc:
+        wiki.special.imageSrc ??
+        getSkillImageSrc(wiki.special.name) ??
+        specialImageSrc,
+    }
   : undefined;
-const statsHeading = `${characterName}の性能`;
-
-const classLabel =
-  wiki.nameEn && wiki.job ? `${wiki.nameEn} / ${wiki.job}` : wiki.job ?? wiki.nameEn;
+const abilitiesHeading = `${characterName}の固有パッシブ・スキル`;
+const hasAbilities = Boolean(wiki.passive) || wiki.skills.length > 0 || Boolean(specialSkill);
 ---
 
 <div class="wiki-char-wiki wiki-char-wiki-full mt-8">
-  <section id="section-stats" class="not-prose wiki-char-section">
-    <h2 class="section-title">{statsHeading}</h2>
-    <dl class="wiki-char-stats">
-      {
-        classLabel && (
-          <div class="wiki-char-stat-row">
-            <dt class="wiki-char-stat-label">クラス</dt>
-            <dd class="wiki-char-stat-value">{classLabel}</dd>
-          </div>
-        )
-      }
-      {
-        Object.entries(wiki.profile).map(([label, value]) => {
-          const { main, sub } = formatProfileValue(value);
-          const isNumeric = label === 'HP' || label === 'SPD';
-          return (
-            <div class="wiki-char-stat-row">
-              <dt class="wiki-char-stat-label">{label}</dt>
-              <dd class="wiki-char-stat-value">
-                {isNumeric ? <span class="wiki-char-stat-num">{main}</span> : main}
-                {sub && <span class="wiki-char-stat-note">（{sub}）</span>}
-              </dd>
+  {
+    hasAbilities && (
+      <section id="section-abilities" class="wiki-char-section mt-6">
+        <h2 class="section-title">{abilitiesHeading}</h2>
+
+        {
+          wiki.passive && (
+            <div class="wiki-char-ability-block mt-4" id="section-passive">
+              <h3 class="section-title">固有パッシブ</h3>
+              <div class="wiki-char-wiki-passive">
+                <p
+                  id={wiki.passive.name ? characterPassiveAnchorId(wiki.passive.name) : undefined}
+                  class="wiki-char-passive-name font-bold text-[var(--g8-text)] scroll-mt-24"
+                >
+                  {wiki.passive.name}
+                  {wiki.passive.level && (
+                    <span class="ml-2 text-sm font-normal text-[#666]">{wiki.passive.level}</span>
+                  )}
+                </p>
+                {wiki.passive.description && (
+                  <p class="mt-2 whitespace-pre-line">{wiki.passive.description}</p>
+                )}
+              </div>
             </div>
-          );
-        })
-      }
-    </dl>
-  </section>
+          )
+        }
 
-  {
-    wiki.role && (
-      <section id="section-role" class="wiki-char-section mt-6">
-        <h3 class="section-title">役割</h3>
-        <p class="lead">{wiki.role}</p>
-      </section>
-    )
-  }
+        {
+          wiki.skills.length > 0 && (
+            <section id="section-skills" class="wiki-char-ability-block mt-6 not-prose">
+              <h3 class="section-title">スキルカード</h3>
+              <ul class="wiki-char-skill-list list-none space-y-6 p-0">
+                {wiki.skills.map((skill: WikiSkill) => (
+                  <li>
+                    <CharacterSkillBlock skill={skill} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
 
-  {
-    wiki.statsNote && (
-      <p class="mt-4 text-sm text-[#666]">{wiki.statsNote}</p>
-    )
-  }
-
-  {
-    wiki.passive && (
-      <section id="section-passive" class="wiki-char-section mt-6">
-        <h3 class="section-title">固有パッシブ</h3>
-        <div class="wiki-char-wiki-passive">
-          <p
-            id={wiki.passive.name ? characterPassiveAnchorId(wiki.passive.name) : undefined}
-            class="wiki-char-passive-name font-bold text-[var(--g8-text)] scroll-mt-24"
-          >
-            {wiki.passive.name}
-            {wiki.passive.level && (
-              <span class="ml-2 text-sm font-normal text-[#666]">{wiki.passive.level}</span>
-            )}
-          </p>
-          {wiki.passive.description && <p class="mt-2 whitespace-pre-line">{wiki.passive.description}</p>}
-        </div>
-      </section>
-    )
-  }
-
-  {
-    wiki.skills.length > 0 && (
-      <section id="section-skills" class="wiki-char-section mt-6 not-prose">
-        <h3 class="section-title">スキルカード</h3>
-        <ul class="wiki-char-skill-list list-none space-y-6 p-0">
-          {wiki.skills.map((skill: WikiSkill) => (
-            <li>
-              <CharacterSkillBlock skill={skill} />
-            </li>
-          ))}
-        </ul>
-      </section>
-    )
-  }
-
-  {
-    specialSkill && (
-      <section id="section-special" class="wiki-char-section mt-6 not-prose">
-        <h3 class="section-title">スペシャルスキル</h3>
-        <CharacterSkillBlock skill={specialSkill} />
+        {
+          specialSkill && (
+            <section id="section-special" class="wiki-char-ability-block mt-6 not-prose">
+              <h3 class="section-title">スペシャルスキル</h3>
+              <CharacterSkillBlock skill={specialSkill} />
+            </section>
+          )
+        }
       </section>
     )
   }

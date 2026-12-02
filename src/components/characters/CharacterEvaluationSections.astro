@@ -11,16 +11,20 @@ import { guidePath } from '../../lib/paths';
 interface Props {
   game: string;
   slug: string;
+  characterName: string;
 }
 
-const { game, slug } = Astro.props;
-const placeholder = '今後追記予定';
+const { game, slug, characterName } = Astro.props;
+const evaluationHeading = `${characterName}の評価`;
+const placeholder = 'シーズンが始まり次第、追記します。';
 const deckRecommendations = getCharacterDeckRecommendations(slug);
 const playTips = getCharacterPlayTips(slug);
 ---
 
-<div class="wiki-char-wiki wiki-char-wiki-full mt-8">
-  <section id="section-deck" class="wiki-char-section">
+<section id="section-evaluation" class="wiki-char-section wiki-char-wiki-full mt-8">
+  <h2 class="section-title">{evaluationHeading}</h2>
+
+  <section id="section-deck" class="wiki-char-eval-block mt-4">
     <h3 class="section-title">おすすめデッキ</h3>
     {
       deckRecommendations.length > 0 ? (
@@ -43,8 +47,8 @@ const playTips = getCharacterPlayTips(slug);
     }
   </section>
 
-  <section id="section-tips" class="wiki-char-section mt-6">
+  <section id="section-tips" class="wiki-char-eval-block mt-6">
     <h3 class="section-title">使い方のコツ</h3>
     {playTips ? <p set:html={playTips} /> : <p>{placeholder}</p>}
   </section>
-</div>
+</section>

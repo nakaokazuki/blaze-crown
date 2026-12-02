@@ -1,5 +1,7 @@
 /** キャラページ「使い方のコツ」（安全な限定的 HTML: strong のみ） */
 const BY_SLUG: Record<string, string> = {
+  lumina:
+    '全キャラの中で最も強力な全体攻撃の<strong>スペシャルスキル</strong>を持つキャラ。<strong>フォーチュンカード</strong>と組み合わせることで終盤に大ダメージを与えることができ、一発逆転が狙える。終盤まで生き残れる構成で活躍しやすい。',
   tsubaki:
     '<strong>SPD</strong>が最速なので先手を取りやすい。序盤は攻撃回数を稼いでスペシャル<strong>天照</strong>を解放し、<strong>激流の術</strong>で単体を起点に周囲へスタンを広げる。HP602と低いので狙われると序盤に倒されることに注意。',
   leonis:

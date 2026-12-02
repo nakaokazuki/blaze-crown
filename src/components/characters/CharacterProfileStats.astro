@@ -1,0 +1,38 @@
+---
+import type { CharacterWikiEntry } from '../../lib/characterWiki';
+import { formatProfileValue } from '../../lib/characterWiki';
+
+interface Props {
+  wiki: CharacterWikiEntry;
+}
+
+const { wiki } = Astro.props;
+const classLabel =
+  wiki.nameEn && wiki.job ? `${wiki.nameEn} / ${wiki.job}` : wiki.job ?? wiki.nameEn;
+---
+
+<dl class="wiki-char-stats">
+  {
+    classLabel && (
+      <div class="wiki-char-stat-row">
+        <dt class="wiki-char-stat-label">クラス</dt>
+        <dd class="wiki-char-stat-value">{classLabel}</dd>
+      </div>
+    )
+  }
+  {
+    Object.entries(wiki.profile).map(([label, value]) => {
+      const { main, sub } = formatProfileValue(value);
+      const isNumeric = label === 'HP' || label === 'SPD';
+      return (
+        <div class="wiki-char-stat-row">
+          <dt class="wiki-char-stat-label">{label}</dt>
+          <dd class="wiki-char-stat-value">
+            {isNumeric ? <span class="wiki-char-stat-num">{main}</span> : main}
+            {sub && <span class="wiki-char-stat-note">（{sub}）</span>}
+          </dd>
+        </div>
+      );
+    })
+  }
+</dl>

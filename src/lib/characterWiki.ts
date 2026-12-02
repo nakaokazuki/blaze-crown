@@ -48,6 +48,9 @@ type CharacterWikiFile = {
 let cache: Map<string, CharacterWikiEntry> | null = null;
 
 function loadAll(): Map<string, CharacterWikiEntry> {
+  if (import.meta.env.DEV) {
+    cache = null;
+  }
   if (cache) return cache;
   const file = path.join(process.cwd(), 'content/games/blaze-crown/data/character-wiki.json');
   const raw = fs.readFileSync(file, 'utf-8');
