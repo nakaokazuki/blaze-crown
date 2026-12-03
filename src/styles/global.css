@@ -100,8 +100,8 @@
   /* 本文パネル内：見出しはタグでサイズを統一（h1 36px / h2 24px / h3 18px） */
   .content-panel h1 {
     @apply font-bold leading-snug text-[var(--g8-text)] sm:text-[36px];
-    /* スマホ: おおよそ18文字で1行になるよう文字サイズを合わせる */
-    font-size: calc((100vw - 4rem) / 18);
+    /* スマホ: おおよそ24文字で1行になるよう文字サイズを合わせる */
+    font-size: calc((100vw - 4rem) / 24);
   }
 
   .content-panel h2 {
