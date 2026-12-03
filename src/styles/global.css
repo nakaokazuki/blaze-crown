@@ -530,6 +530,23 @@
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
     }
+
+    /* 横長表はラッパーでスクロール（table の display:block だと列が潰れる） */
+    .article-prose .wiki-table-scroll {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+
+    .article-prose .wiki-table-scroll table {
+      display: table;
+      width: max-content;
+      max-width: none;
+      overflow: visible;
+    }
   }
 
   /* 記事冒頭型目次（toc-002） */
@@ -1075,7 +1092,13 @@
   }
 
   .wiki-table-scroll {
-    @apply max-w-full overflow-x-auto;
+    @apply my-4 max-w-full overflow-x-auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  .wiki-table-scroll .wiki-table {
+    @apply my-0;
   }
 
   .wiki-table-scroll .wiki-table-streak-bonus thead tr {
