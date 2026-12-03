@@ -423,7 +423,7 @@
   }
 
   .wiki-hub-guide-grid {
-    @apply m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3;
+    @apply m-0 grid list-none grid-cols-2 gap-3 p-0 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3;
   }
 
   .wiki-hub-guide-card {
@@ -1677,7 +1677,23 @@
   }
 
   .wiki-char-grid--tier-chips {
-    @apply w-full;
+    @apply grid w-full grid-cols-4 gap-2 sm:flex sm:flex-wrap sm:gap-3.5;
+  }
+
+  .wiki-char-grid--tier-chips > li {
+    @apply min-w-0;
+  }
+
+  .wiki-char-grid--tier-chips .wiki-tier-char-chip {
+    @apply w-full max-w-none p-1 sm:w-[6.75rem] sm:max-w-[7.25rem] sm:p-1.5;
+  }
+
+  .wiki-char-grid--tier-chips .wiki-tier-char-chip-name {
+    @apply text-[10px] leading-tight sm:text-xs;
+  }
+
+  .wiki-char-grid--tier-chips .wiki-tier-char-chip-portrait .wiki-char-portrait-type-badge {
+    @apply px-1 text-[8px] sm:px-1.5 sm:text-[10px];
   }
 
   .wiki-tier-char-chip-portrait {
