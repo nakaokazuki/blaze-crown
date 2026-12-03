@@ -3,19 +3,25 @@ import type { GuideListItem } from '../lib/guides';
 import SidebarRankBoard from '../components/layout/SidebarRankBoard.astro';
 import SidebarGuideList from '../components/layout/SidebarGuideList.astro';
 interface Props {
-  rankItems: GuideListItem[];
+  rankItems?: GuideListItem[];
   guideItems?: GuideListItem[];
+  /** TOP などサイド（ランキング・攻略一覧）を出さない */
+  hideSidebar?: boolean;
 }
 
-const { rankItems, guideItems = [] } = Astro.props;
+const { rankItems = [], guideItems = [], hideSidebar = false } = Astro.props;
 ---
 
-<div class="wiki-layout">
+<div class:list={['wiki-layout', hideSidebar && 'wiki-layout--no-sidebar']}>
   <div class="wiki-col-right wiki-col-right-stack">
     <slot />
   </div>
-  <div class="wiki-col-left wiki-col-left-stack">
-    <SidebarRankBoard items={rankItems} />
-    <SidebarGuideList items={guideItems} />
-  </div>
+  {
+    !hideSidebar && (
+      <div class="wiki-col-left wiki-col-left-stack">
+        <SidebarRankBoard items={rankItems} />
+        <SidebarGuideList items={guideItems} />
+      </div>
+    )
+  }
 </div>

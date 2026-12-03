@@ -1,0 +1,149 @@
+---
+import { getCollection } from 'astro:content';
+import { guidePath } from '../../lib/paths';
+import { guideThumbSrc } from '../../lib/guideThumb';
+import { guideHubListTopic, type HubListTopic } from '../../lib/guideListTopic';
+
+interface Props {
+  game: string;
+  limit?: number;
+}
+
+const { game, limit = 6 } = Astro.props;
+
+const TOPICS: HubListTopic[] = ['攻略', '記録', 'お知らせ'];
+const DEFAULT_TOPIC: HubListTopic = '攻略';
+
+const dateFormat: Intl.DateTimeFormatOptions = {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'Asia/Tokyo',
+};
+
+const guides = (await getCollection('guides'))
+  .filter((g) => g.data.game === game)
+  .sort((a, b) => b.data.updatedAt.valueOf() - a.data.updatedAt.valueOf());
+
+function guidesForTopic(topic: HubListTopic) {
+  return guides.filter((g) => guideHubListTopic(g) === topic).slice(0, limit);
+}
+
+const hasAny = guides.length > 0;
+const defaultGuides = guidesForTopic(DEFAULT_TOPIC);
+---
+
+{
+  !hasAny ? (
+    <p class="lead">攻略記事を準備中です。</p>
+  ) : (
+    <div class="wiki-hub-guide-filter" data-guide-filter-root>
+      <div class="wiki-hub-topic-filter" role="tablist" aria-label="記事の種類">
+        {
+          TOPICS.map((topic) => {
+            const count = guides.filter((g) => guideHubListTopic(g) === topic).length;
+            return (
+              <button
+                type="button"
+                role="tab"
+                class:list={['wiki-hub-topic-btn', { 'is-active': topic === DEFAULT_TOPIC }]}
+                data-topic={topic}
+                aria-selected={topic === DEFAULT_TOPIC}
+                disabled={count === 0}
+              >
+                {topic}
+              </button>
+            );
+          })
+        }
+      </div>
+
+      {
+        TOPICS.map((topic) => {
+          const topicGuides = guidesForTopic(topic);
+          const isDefault = topic === DEFAULT_TOPIC;
+          return (
+            <div
+              class="wiki-hub-topic-panel"
+              data-topic-panel={topic}
+              role="tabpanel"
+              hidden={!isDefault}
+            >
+              {
+                topicGuides.length === 0 ? (
+                  <p class="wiki-hub-topic-empty">このカテゴリの記事はまだありません。</p>
+                ) : (
+                  <ul class="wiki-hub-guide-grid">
+                    {
+                      topicGuides.map((guide) => {
+                        const href = guidePath(game, guide.id);
+                        const thumbSrc = guideThumbSrc(game, guide.id);
+                        const updatedLabel = guide.data.updatedAt.toLocaleDateString(
+                          'ja-JP',
+                          dateFormat,
+                        );
+                        return (
+                          <li>
+                            <a href={href} class="wiki-hub-guide-card">
+                              <img
+                                src={thumbSrc}
+                                alt=""
+                                width={640}
+                                height={360}
+                                class="wiki-hub-guide-thumb"
+                                loading="lazy"
+                                decoding="async"
+                              />
+                              <p class="wiki-hub-guide-title">{guide.data.title}</p>
+                              <p class="wiki-hub-guide-date">
+                                <span class="wiki-hub-guide-date-label">更新:</span>{' '}
+                                <time datetime={guide.data.updatedAt.toISOString()}>
+                                  {updatedLabel}
+                                </time>
+                              </p>
+                            </a>
+                          </li>
+                        );
+                      })
+                    }
+                  </ul>
+                )
+              }
+            </div>
+          );
+        })
+      }
+    </div>
+  )
+}
+
+{
+  hasAny && (
+    <script>
+      const root = document.querySelector('[data-guide-filter-root]');
+      if (root) {
+        const buttons = root.querySelectorAll<HTMLButtonElement>('[data-topic]');
+        const panels = root.querySelectorAll<HTMLElement>('[data-topic-panel]');
+
+        const activate = (topic: string) => {
+          buttons.forEach((btn) => {
+            const active = btn.dataset.topic === topic;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-selected', String(active));
+          });
+          panels.forEach((panel) => {
+            const show = panel.dataset.topicPanel === topic;
+            panel.hidden = !show;
+          });
+        };
+
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (btn.disabled || !btn.dataset.topic) return;
+            activate(btn.dataset.topic);
+          });
+        });
+      }
+    </script>
+  )
+}

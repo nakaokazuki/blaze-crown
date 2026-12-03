@@ -1,0 +1,83 @@
+---
+import {
+  formatAchievementDate,
+  loadSiteOperator,
+} from '../../lib/siteOperator';
+
+const profile = loadSiteOperator();
+---
+
+<section class="site-operator-profile" aria-label="運営者プロフィール">
+  <div class="site-operator-profile-inner">
+    <div class="site-operator-avatar-wrap">
+      <div class="site-operator-avatar" aria-hidden={profile.iconSrc ? undefined : true}>
+        {
+          profile.iconSrc ? (
+            <img
+              src={profile.iconSrc}
+              alt=""
+              width={112}
+              height={112}
+              class="site-operator-avatar-img"
+              loading="lazy"
+              decoding="async"
+            />
+          ) : (
+            <div class="site-operator-avatar-placeholder">
+              <span class="site-operator-avatar-placeholder-label">アイコン</span>
+            </div>
+          )
+        }
+      </div>
+    </div>
+    <p class="site-operator-name">{profile.displayName}</p>
+  </div>
+
+  <div class="site-operator-achievements-block">
+    <div class="site-operator-achievements-heading">
+      <span class="site-operator-achievements-heading-line" aria-hidden="true" />
+      <p class="site-operator-achievements-heading-label" id="site-operator-achievements-label">
+        <span class="site-operator-achievements-heading-mark" aria-hidden="true">ー</span>
+        実績
+        <span class="site-operator-achievements-heading-mark" aria-hidden="true">ー</span>
+      </p>
+      <span class="site-operator-achievements-heading-line" aria-hidden="true" />
+    </div>
+
+    {
+      profile.achievements.length > 0 ? (
+        <ul
+          class="site-operator-achievements"
+          aria-labelledby="site-operator-achievements-label"
+        >
+          {
+            profile.achievements.map((item) => {
+              const dateText = formatAchievementDate(item.date, item.dateLabel);
+              const datetime = item.date?.trim();
+              return (
+                <li class="site-operator-record-item">
+                  <div class="site-operator-record">
+                    {
+                      dateText ? (
+                        <time
+                          class="site-operator-record-date"
+                          datetime={datetime}
+                        >
+                          {dateText}
+                        </time>
+                      ) : null
+                    }
+                    <span class="site-operator-record-event">{item.event}</span>
+                    <span class="site-operator-record-result">{item.result}</span>
+                  </div>
+                </li>
+              );
+            })
+        }
+        </ul>
+      ) : (
+        <p class="site-operator-achievements-empty">実績は準備中です。</p>
+      )
+    }
+  </div>
+</section>

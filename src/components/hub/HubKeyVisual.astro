@@ -1,0 +1,69 @@
+---
+import { loadGameMeta } from '../../lib/games';
+
+interface Props {
+  game: string;
+}
+
+const { game } = Astro.props;
+const meta = loadGameMeta(game);
+const showCta = Boolean(meta.downloadUrl || meta.officialSiteUrl);
+---
+
+<section id="section-hub-banner" class="wiki-hub-kv" aria-label="ブレイズクラウン">
+  <div class="wiki-hub-kv-media">
+    <img
+      src={`/games/${game}/banner.png`}
+      alt="ブレイズクラウン（BLAZE CROWN）"
+      width={1200}
+      height={675}
+      class="wiki-hub-kv-img"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="wiki-hub-kv-shade" aria-hidden="true" />
+    {
+      showCta && (
+        <div class="wiki-hub-kv-cta">
+          {
+            meta.downloadUrl && (
+              <a
+                href={meta.downloadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="wiki-hub-kv-btn wiki-hub-kv-btn--download"
+              >
+                ダウンロード
+              </a>
+            )
+          }
+          {
+            meta.officialSiteUrl && (
+              <a
+                href={meta.officialSiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="wiki-hub-kv-btn wiki-hub-kv-btn--official"
+              >
+                公式サイト
+              </a>
+            )
+          }
+        </div>
+      )
+    }
+    <svg
+      class="wiki-hub-kv-wave"
+      viewBox="0 0 1440 56"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M0,28 C180,52 360,8 540,32 C720,56 900,12 1080,36 C1260,60 1350,40 1440,28 L1440,56 L0,56 Z"
+        fill="#ffffff"
+      />
+    </svg>
+  </div>
+</section>

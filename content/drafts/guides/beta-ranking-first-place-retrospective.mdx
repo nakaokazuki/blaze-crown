@@ -4,14 +4,12 @@ game: blaze-crown
 category: guide
 tags: [beta, ranking, retrospective]
 publishedAt: 2026-12-02
-updatedAt: 2026-12-02T20:05:00+09:00
-description: BLAZE CROWN（ブレイズクラウン）βのトロフィー稼ぎ。連勝ボーナス・キャラ別トロフィーとの関係、同じデッキ継続・キャラローテ・対戦時間帯のコツ、おすすめ3編成（非公式・連勝ボーナス表は調査中）。
+updatedAt: 2026-12-02T22:20:00+09:00
+description: BLAZE CROWN（ブレイズクラウン）βのトロフィー稼ぎ。連勝ボーナス・キャラ別トロフィーとの勝敗加減表、同じデッキ継続・キャラローテ・対戦時間帯のコツ（非公式）。
 showLead: false
 featured: false
 related: [beta-test-guide, beta-rank3-deck-report]
 ---
-
-import BetaDeckRankBlock from '../../../src/components/guides/BetaDeckRankBlock.astro';
 
 **ブレイズクラウン（BLAZE CROWN）** でなかなかトロフィーが増えないと感じることはありませんか。
 
@@ -30,45 +28,33 @@ import BetaDeckRankBlock from '../../../src/components/guides/BetaDeckRankBlock.
 <table class="wiki-table wiki-table-streak-bonus">
   <thead>
     <tr>
-      <th scope="col">連勝数</th>
-      <th scope="col">2</th>
-      <th scope="col">3</th>
-      <th scope="col">4</th>
-      <th scope="col">5</th>
-      <th scope="col">6</th>
-      <th scope="col">7</th>
-      <th scope="col">8</th>
-      <th scope="col">9</th>
-      <th scope="col">10</th>
-      <th scope="col">11</th>
-      <th scope="col">12</th>
-      <th scope="col">13</th>
-      <th scope="col">14</th>
-      <th scope="col">15</th>
+      <th scope="col">連勝</th>
+      <th scope="col">2連勝</th>
+      <th scope="col">3連勝</th>
+      <th scope="col">4連勝</th>
+      <th scope="col">5連勝</th>
+      <th scope="col">6連勝</th>
+      <th scope="col">7連勝</th>
+      <th scope="col">8連勝</th>
+      <th scope="col">9連勝</th>
+      <th scope="col">10連勝以降</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <th scope="row">ボーナス</th>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
+      <td>+1</td>
+      <td>+2</td>
+      <td>+3</td>
+      <td>+4</td>
+      <td>+5</td>
+      <td>+6</td>
+      <td>+7</td>
+      <td>+8</td>
+      <td>+9</td>
     </tr>
   </tbody>
 </table>
-
-<p class="wiki-side-note mt-1 mb-0">※調査後に追記します。</p>
 
 表を見れば分かるとおり、**連勝数**がトロフィー獲得に与える影響はいちばん大きいです。以下の２つのポイントを押さえると連勝をしやすくなります。
 
@@ -89,6 +75,72 @@ import BetaDeckRankBlock from '../../../src/components/guides/BetaDeckRankBlock.
 
 編成しているキャラごとのトロフィー数は、勝利時にもらえるトロフィーにも影響します。
 
+<div class="wiki-table-scroll">
+  <table class="wiki-table wiki-table-streak-bonus wiki-table-trophy-bands">
+    <thead>
+      <tr>
+        <th scope="col">トロフィー数</th>
+        <th scope="col">0〜</th>
+        <th scope="col">100〜</th>
+        <th scope="col">200〜</th>
+        <th scope="col">300〜</th>
+        <th scope="col">400〜</th>
+        <th scope="col">500〜</th>
+        <th scope="col">600〜</th>
+        <th scope="col">700〜</th>
+        <th scope="col">800〜</th>
+        <th scope="col">900〜</th>
+        <th scope="col">1000〜</th>
+        <th scope="col">1100〜</th>
+        <th scope="col">1250〜</th>
+        <th scope="col">1500〜</th>
+        <th scope="col">2000〜</th>
+        <th scope="col">3000〜</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">勝利</th>
+        <td>+10</td>
+        <td>+10</td>
+        <td>+9</td>
+        <td>+9</td>
+        <td>+8</td>
+        <td>+8</td>
+        <td>+7</td>
+        <td>+7</td>
+        <td>+6</td>
+        <td>+6</td>
+        <td>+5</td>
+        <td>+5</td>
+        <td>+5</td>
+        <td>+5</td>
+        <td>+5</td>
+        <td>+5</td>
+      </tr>
+      <tr>
+        <th scope="row">敗北</th>
+        <td>±0</td>
+        <td>-1</td>
+        <td>-1</td>
+        <td>-2</td>
+        <td>-2</td>
+        <td>-3</td>
+        <td>-3</td>
+        <td>-4</td>
+        <td>-4</td>
+        <td>-5</td>
+        <td>-5</td>
+        <td>-7</td>
+        <td>-9</td>
+        <td>-10</td>
+        <td>-12</td>
+        <td>-15</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
 - 使用しているキャラのトロフィーが増えるほど、**勝利時の獲得は減りやすく**なる
 - **全キャラを満遍なく使う**と偏りを抑えられ、効率よくトロフィーを増やしやすい
 - 特定のトロフィー数を超えると、獲得の減少が止まる。全キャラをその水準まで上げたあとは、同じキャラを使い続けてもこの面でのデメリットはなくなる
@@ -98,72 +150,6 @@ import BetaDeckRankBlock from '../../../src/components/guides/BetaDeckRankBlock.
 トロフィーを効率よく上げるには、**相性のいいスキルカードとキャラ**を組み合わせた構成が重要です。
 
 ブレクラは要素が多く、**一から強いデッキを考え出すのは難しい**です。なので上位プレイヤーの構成や攻略サイトで紹介されている構成の中から自分に合う構成を見つけると効率的です。
-
-### おすすめデッキ①
-
-<div class="wiki-deck-top5-detail wiki-deck-top5-detail--plain">
-
-<div class="not-prose">
-
-<BetaDeckRankBlock
-  rank={3}
-  hideRankHeader
-  formation={[
-    ['tsubaki', null, null],
-    [null, null, null],
-    [null, 'leonis', 'dan'],
-  ]}
-/>
-
-</div>
-
-</div>
-
-[ツバキ・レオニス・ダン｜ランキングマッチ上位デッキの評価・立ち回り](/games/blaze-crown/guides/beta-rank3-deck-report/)
-
-### おすすめデッキ②
-
-<div class="wiki-deck-top5-detail wiki-deck-top5-detail--plain">
-
-<div class="not-prose">
-
-<BetaDeckRankBlock
-  rank={3}
-  hideRankHeader
-  formation={[
-    [null, null, null],
-    ['leonis', 'zaphiel', null],
-    ['murasame', null, null],
-  ]}
-/>
-
-</div>
-
-</div>
-
-[ザフィール・ムラサメ・レオニス｜ランキングマッチ上位デッキの評価・立ち回り](/games/blaze-crown/guides/ranking-deck-zaphiel-murasame-leonis/)
-
-### おすすめデッキ③
-
-<div class="wiki-deck-top5-detail wiki-deck-top5-detail--plain">
-
-<div class="not-prose">
-
-<BetaDeckRankBlock
-  rank={4}
-  hideRankHeader
-  formation={[
-    [null, null, 'alfard'],
-    ['zaphiel', null, null],
-    [null, 'noel', null],
-  ]}
-/>
-
-</div>
-
-</div>
-
-[ノエル・ザフィール・アルファルド｜ランキングマッチ上位デッキの評価・立ち回り](/games/blaze-crown/guides/ranking-deck-noel-zaphiel-alfard/)
 
 ## まとめ
 

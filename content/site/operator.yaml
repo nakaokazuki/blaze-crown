@@ -1,0 +1,10 @@
+# 運営者情報ページ用（about）。アイコンは public/ 配下のパス（例: /site/operator.png）
+displayName: かずま
+# iconSrc: /site/operator.png
+achievements:
+  - date: 2026-12-01
+    event: βテスト ランキングマッチ
+    result: 1位
+  - date: 2026-11-28
+    event: βテスター限定大会
+    result: 優勝

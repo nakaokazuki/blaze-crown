@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import { guidePath } from '../../lib/paths';
+import { guideThumbSrc } from '../../lib/guideThumb';
+
+interface Props {
+  game: string;
+}
+
+const { game } = Astro.props;
+
+const guides = (await getCollection('guides'))
+  .filter((g) => g.data.game === game)
+  .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
+---
+
+<section class="wiki-home-articles" aria-label="攻略記事">
+  {
+    guides.length === 0 ? (
+      <p class="wiki-home-empty">記事を準備中です。</p>
+    ) : (
+      <ul class="wiki-home-article-list">
+        {
+          guides.map((guide) => {
+            const href = guidePath(game, guide.id);
+            const thumbSrc = guideThumbSrc(game, guide.id);
+            return (
+              <li>
+                <a href={href} class="wiki-home-article-row">
+                  <img
+                    src={thumbSrc}
+                    alt=""
+                    width={640}
+                    height={360}
+                    class="wiki-home-article-thumb"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <p class="wiki-home-article-title">{guide.data.title}</p>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    )
+  }
+</section>

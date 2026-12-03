@@ -8,6 +8,11 @@ const game = DEFAULT_GAME;
 const meta = loadGameMeta(game);
 ---
 
-<GameHubLayout title={SEO_HOME_TITLE} appendSiteName={false} description={meta.description}>
+<GameHubLayout
+  title={SEO_HOME_TITLE}
+  appendSiteName={false}
+  description={meta.description}
+  whiteBackground
+>
   <GameHubView game={game} />
 </GameHubLayout>
