@@ -33,6 +33,12 @@
 - Build: `npm run build` / Output: `dist`（`@astrojs/cloudflare` は使わない）
 - `wrangler.jsonc` … `pages_build_output_dir: ./dist`（Workers の Astro 自動 SSR 設定を避ける）
 
+### デプロイ・プレビュー（2026-12-04）
+
+- **本番は Pages の `main` のみ**見る（`blaze-crown.com`）。
+- Cursor の `cursor/*` ブランチ Preview で **clone 30分超・build「—」** は異常。Retry してもダメなら **無視して main を Retry**。
+- `blazecrown_fankit_*` は Git から除外済み（clone 軽量化）。技能画像は `public/games/blaze-crown/skills/` にコミット済み。ローカルでファンキットから追記する時は `npm run assets:copy-fankit-skills`。
+
 ### Workers 側の Git 連携について（2026-12-03）
 
 - Deploy が `npx wrangler deploy` の **Workers** プロジェクトは、ビルドログに `@astrojs/cloudflare`・IMAGES・SESSION が出て **Failed** になりやすい（リポジトリは静的 SSG のみ）。

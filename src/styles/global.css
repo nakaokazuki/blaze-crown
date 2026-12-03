@@ -1682,7 +1682,7 @@
   }
 
   .wiki-char-grid--tier-chips {
-    @apply grid w-full grid-cols-4 gap-2 sm:flex sm:flex-wrap sm:gap-3.5;
+    @apply grid w-full grid-cols-4 gap-2 sm:gap-3.5 lg:grid-cols-6 lg:gap-4;
   }
 
   .wiki-char-grid--tier-chips > li {
