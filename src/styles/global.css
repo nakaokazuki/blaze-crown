@@ -530,6 +530,23 @@
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
     }
+
+    /* 横長表はラッパーでスクロール（table の display:block だと列が潰れる） */
+    .article-prose .wiki-table-scroll {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+
+    .article-prose .wiki-table-scroll table {
+      display: table;
+      width: max-content;
+      max-width: none;
+      overflow: visible;
+    }
   }
 
   /* 記事冒頭型目次（toc-002） */
@@ -1055,11 +1072,16 @@
 
   .wiki-table-streak-bonus th,
   .wiki-table-streak-bonus td {
-    @apply px-1 py-1 text-center sm:px-1.5 sm:py-1.5;
+    @apply px-1 py-1 text-center align-middle sm:px-1.5 sm:py-1.5;
+  }
+
+  .article-prose .wiki-table-streak-bonus th,
+  .article-prose .wiki-table-streak-bonus td {
+    @apply align-middle;
   }
 
   .wiki-table-streak-bonus th[scope='row'] {
-    @apply w-auto min-w-[4.25rem] whitespace-nowrap bg-[#f7f9fc] text-left font-bold;
+    @apply w-auto min-w-[4.25rem] whitespace-nowrap bg-[#f7f9fc] px-1.5 py-1 text-left align-middle font-bold;
   }
 
   .wiki-table-streak-bonus th[scope='col'] {
@@ -1071,11 +1093,17 @@
   }
 
   .wiki-table-streak-bonus td {
-    @apply min-h-[1.75rem] min-w-[1.75rem] whitespace-nowrap;
+    @apply min-h-[1.75rem] min-w-[1.75rem] whitespace-nowrap text-center align-middle;
   }
 
   .wiki-table-scroll {
-    @apply max-w-full overflow-x-auto;
+    @apply my-4 max-w-full overflow-x-auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  .wiki-table-scroll .wiki-table {
+    @apply my-0;
   }
 
   .wiki-table-scroll .wiki-table-streak-bonus thead tr {
