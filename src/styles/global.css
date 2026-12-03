@@ -99,12 +99,16 @@
 
   /* 本文パネル内：見出しはタグでサイズを統一（h1 36px / h2 24px / h3 18px） */
   .content-panel h1 {
-    @apply text-[36px] font-bold leading-snug text-[var(--g8-text)];
+    @apply font-bold leading-snug text-[var(--g8-text)] sm:text-[36px];
+    /* スマホ: 1行に約18文字入るよう文字サイズを合わせる（sm以上は36px） */
+    font-size: calc((100vw - 4rem) / 18);
   }
 
   .content-panel h2 {
-    @apply mb-3 block w-full rounded-sm border-0 px-3 py-2 text-2xl font-bold leading-snug text-white;
+    @apply mb-3 block w-full rounded-sm border-0 px-3 py-2 font-bold leading-snug text-white sm:text-2xl;
     background-color: var(--g8-h2-bg);
+    /* スマホ: 左右 padding(px-3×2) を差し引き、1行に約18文字 */
+    font-size: calc((100vw - 5.5rem) / 18);
   }
 
   .content-panel h3 {
@@ -169,8 +173,9 @@
   }
 
   .content-panel .article-prose h2 {
-    @apply mt-8 border-0 text-2xl leading-snug text-white;
+    @apply mt-8 border-0 leading-snug text-white sm:text-2xl;
     background-color: var(--g8-h2-bg);
+    font-size: calc((100vw - 5.5rem) / 18);
   }
 
   .content-panel .article-prose h3 {
