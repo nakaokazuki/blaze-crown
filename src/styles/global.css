@@ -1081,7 +1081,7 @@
   }
 
   .wiki-table-streak-bonus th[scope='row'] {
-    @apply w-auto min-w-[4.25rem] whitespace-nowrap bg-[#f7f9fc] px-1.5 py-1 text-left align-middle font-bold;
+    @apply w-auto min-w-[4.25rem] whitespace-nowrap bg-[#f7f9fc] px-1.5 py-1 text-center align-middle font-bold;
   }
 
   .wiki-table-streak-bonus th[scope='col'] {
