@@ -1,15 +1,17 @@
 ---
 import '../styles/global.css';
-import { SITE_NAME, SITE_TITLE_SUFFIX, DEFAULT_GAME, WIKI_BRAND_TITLE } from '../lib/constants';
+import { SITE_NAME, SITE_TITLE_PREFIX, DEFAULT_GAME, WIKI_BRAND_TITLE } from '../lib/constants';
 interface Props {
   title: string;
   description?: string;
   /** false のとき title をそのまま document の title に使う（TOPの SEO 用など） */
-  appendSiteName?: boolean;
+  appendSiteName?: boolean; // true で SITE_TITLE_PREFIX を先頭に付与
   /** ゲーム攻略 chrome を表示（Game8 風ヘッダー） */
   wikiChrome?: boolean;
   game?: string;
   noindex?: boolean;
+  /** ページ全体の背景を白に統一（TOP など） */
+  whiteBackground?: boolean;
 }
 
 const {
@@ -19,15 +21,13 @@ const {
   wikiChrome = true,
   game = DEFAULT_GAME,
   noindex = false,
+  whiteBackground = false,
 } = Astro.props;
-const fullTitle = !appendSiteName
-  ? title
-  : title === SITE_TITLE_SUFFIX
-    ? title
-    : `${title} | ${SITE_TITLE_SUFFIX}`;
+const fullTitle = !appendSiteName ? title : `${SITE_TITLE_PREFIX}${title}`;
 const gameLogoSrc = `/games/${game}/logo.png`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
+const showDraftGuidesNav = import.meta.env.DEV && wikiChrome;
 ---
 
 <!doctype html>
@@ -54,7 +54,7 @@ const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
       rel="stylesheet"
     />
   </head>
-  <body class="flex min-h-screen flex-col">
+  <body class:list={['flex min-h-screen flex-col', whiteBackground && 'site-body-white']}>
     <a href="#main" class="skip-link">本文へスキップ</a>
 
     {
@@ -73,9 +73,18 @@ const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
                 />
                 <span class="game-header-text">
                   <span class="game-header-title">{WIKI_BRAND_TITLE}</span>
-                  <span class="game-header-sub">【非公式】ファンサイト</span>
+                  <span class="game-header-sub">【非公式】攻略サイト</span>
                 </span>
               </a>
+              {
+                showDraftGuidesNav && (
+                  <nav class="game-header-utils" aria-label="開発用ナビ">
+                    <a href="/drafts/" class="game-header-util-link">
+                      下書き一覧
+                    </a>
+                  </nav>
+                )
+              }
             </div>
           </div>
         </header>
@@ -90,15 +99,22 @@ const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
       )
     }
 
-    <main id="main" class:list={['page-shell', wikiChrome && 'page-shell-wiki']}>
+    <main
+      id="main"
+      class:list={[
+        'page-shell',
+        wikiChrome && 'page-shell-wiki',
+        whiteBackground && 'page-shell-wiki-white',
+      ]}
+    >
       <slot />
     </main>
 
-    <footer class="site-footer">
+    <footer class:list={['site-footer', whiteBackground && 'site-footer-white']}>
       <div class="site-footer-inner flex flex-wrap gap-x-5 gap-y-2">
         <a href="/privacy/">プライバシー</a>
         <a href="/about/">運営者情報</a>
-        <span>非公式ファンサイト</span>
+        <span>非公式攻略サイト</span>
       </div>
     </footer>
     {
