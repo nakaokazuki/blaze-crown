@@ -132,7 +132,9 @@
   }
 
   .lead {
-    @apply text-[15px] leading-relaxed text-[var(--g8-text)];
+    @apply leading-relaxed text-[var(--g8-text)] sm:text-[15px];
+    /* スマホ: 見出し以外の本文は1行約28文字 */
+    font-size: calc((100vw - 4rem) / 28);
   }
 
   .btn-primary {
@@ -165,6 +167,14 @@
     @apply prose-th:border prose-th:border-[var(--g8-border)] prose-th:bg-[var(--g8-table-th)] prose-th:text-[var(--g8-text)];
     @apply prose-td:border prose-td:border-[var(--g8-border-light)] prose-td:text-[#333];
     @apply prose-code:bg-[#f5f5f5] prose-code:text-[var(--g8-text)];
+    /* スマホ: 見出し以外の本文は1行約28文字（見出しは個別指定を維持） */
+    font-size: calc((100vw - 4rem) / 28);
+  }
+
+  @media (min-width: 640px) {
+    .article-prose {
+      font-size: 1rem;
+    }
   }
 
   /* article-prose 内の見出しもタグサイズを優先 */
