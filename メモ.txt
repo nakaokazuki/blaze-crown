@@ -30,4 +30,11 @@
 ## Pages プロジェクト
 
 - GitHub: `nakaokazuki/blaze-crown`
-- 以前の表示: No URLs enabled / Latest build failed（要確認）
+- Build: `npm run build` / Output: `dist`（`@astrojs/cloudflare` は使わない）
+- `wrangler.jsonc` … `pages_build_output_dir: ./dist`（Workers の Astro 自動 SSR 設定を避ける）
+
+### Workers 側の Git 連携について（2026-12-03）
+
+- Deploy が `npx wrangler deploy` の **Workers** プロジェクトは、ビルドログに `@astrojs/cloudflare`・IMAGES・SESSION が出て **Failed** になりやすい（リポジトリは静的 SSG のみ）。
+- **blaze-crown.com** は **Pages** の Production が正。Workers の赤い Failed は本番に影響しないことがある。
+- 対処: Workers から Git 連携を外す／Pages のみ運用。または Pages を新規作成してドメインを付け替え。

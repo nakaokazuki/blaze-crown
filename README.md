@@ -47,4 +47,6 @@ supabase db push
 
 ## デプロイ
 
-Git を Cloudflare Pages に接続し、ビルドコマンド `npm run build`、出力ディレクトリ `dist` を指定してください。Functions は `functions/` が自動デプロイされます。
+Git を **Cloudflare Pages**（Workers ではない）に接続し、ビルドコマンド `npm run build`、出力ディレクトリ `dist` を指定してください。Functions は `functions/` が自動デプロイされます。
+
+ルートの `wrangler.jsonc` は静的ビルド向け（`pages_build_output_dir`）です。**Workers の Git 連携**（Deploy: `npx wrangler deploy`）だとログに `@astrojs/cloudflare` が出てビルドが落ちることがあります。失敗ログだけが赤い場合は、ドメインが付いている **Pages** 側のデプロイが Success かを確認してください。

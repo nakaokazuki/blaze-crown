@@ -1,0 +1,7 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "blaze-crown",
+  "compatibility_date": "2025-12-03",
+  // 静的 Astro（dist）+ functions/ の Pages 向け。Workers Builds の Astro 自動 SSR 設定を避ける。
+  "pages_build_output_dir": "./dist"
+}
