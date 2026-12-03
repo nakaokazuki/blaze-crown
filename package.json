@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && pagefind --site dist",
+    "build": "astro build && npx pagefind --site dist",
     "preview": "astro preview",
     "astro": "astro",
     "wiki:sync-characters": "node scripts/sync-official-character-wiki.mjs",
@@ -31,11 +31,11 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5",
+    "pagefind": "^1.6.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/js-yaml": "^4.0.9",
-    "pagefind": "^1.6.0",
     "wrangler": "^4.163.0"
   }
 }

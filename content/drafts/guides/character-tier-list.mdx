@@ -1,0 +1,56 @@
+---
+title: キャラクターTier表（βテスト・暫定）
+game: blaze-crown
+category: tier-list
+tags: [beta, tier-list, ranking, character]
+publishedAt: 2026-12-03
+updatedAt: 2026-12-03T19:00:00+09:00
+description: ブレイズクラウン（BLAZE CROWN）βテスト時点のキャラクターTier表。ランキングマッチ向けの参考整理（非公式）。バランス更新で順位は変わり得ます。
+showLead: false
+featured: false
+related: [beta-test-guide, beta-ranking-first-place-retrospective]
+listTopic: 攻略
+---
+
+import CharacterTierListBoard from '../../../src/components/guides/CharacterTierListBoard.astro';
+
+**ブレイズクラウン（BLAZE CROWN）** の**キャラクターTier表**（ランキングマッチ向け）です。
+
+当サイトの**非公式**な整理であり、**βテスト（CBT）終了時点を前提**にした**暫定版**です。パッチや正式版リリース後は Tier が変わる可能性があります。最終的な強さ・相性は**ゲーム内の表示と公式情報**を優先してください。
+
+## この表の見方
+
+| ティア | 目安（β・ランキング向け） |
+|--------|---------------------------|
+| **S** | 環境上位。編成の核にしやすい |
+| **A** | 安定して採用されやすい |
+| **B** | 状況・編成次第で十分戦える |
+| **C** | 使いどころが限定されやすい／要検証 |
+
+個人のプレイスタイル、相手編成、スキル選択で評価は変わります。下表は**仮の並び**です（当サイトのデッキ記事・β体験をもとにした暫定。要修正）。
+
+## Tier一覧（仮・β）
+
+βの **13体** を S〜C に仮割り当てしています。立ち絵サムネ付きで表示します。
+
+<CharacterTierListBoard
+  game="blaze-crown"
+  showUnassigned={false}
+  assignments={{
+    S: ['zaphiel', 'murasame', 'leonis'],
+    A: ['noel', 'alfard', 'tsubaki', 'dan'],
+    B: ['kagetra', 'frei', 'espada', 'suzu'],
+    C: ['lumina', 'fangtian'],
+  }}
+/>
+
+## 評価を入れるときのメモ（運営用）
+
+- ランキングマッチ／フレンド戦のどちらを主眼にするかを冒頭に1行書く。
+- 既存の[デッキ解説記事](/games/blaze-crown/guides/)と矛盾しないよう、**採用例**と **Tier** を分けて書く。
+- 調整パッチ後は `updatedAt` を更新し、変更履歴を1行追記するとよい。
+
+## 関連
+
+- [βテスト攻略｜日程・ランキング・デッキ・参加条件](/games/blaze-crown/guides/beta-test-guide/)
+- [トロフィーの上げ方・効率的にランキング上位を狙うコツ](/games/blaze-crown/guides/beta-ranking-first-place-retrospective/)

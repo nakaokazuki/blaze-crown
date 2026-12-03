@@ -1539,6 +1539,80 @@
     @apply mt-6 text-center text-sm text-[var(--g8-text-muted)];
   }
 
+  .wiki-tier-list-board {
+    @apply my-4 space-y-6;
+  }
+
+  .wiki-tier-block {
+    @apply bg-transparent;
+  }
+
+  .wiki-tier-block-head {
+    @apply mb-2;
+  }
+
+  .wiki-tier-label {
+    @apply m-0 flex flex-wrap items-baseline gap-x-2 gap-y-0 border-0 bg-transparent p-0 font-bold text-[var(--g8-text)];
+  }
+
+  .wiki-tier-block--s .wiki-tier-label-main {
+    @apply text-xl tracking-tight text-[#9a4200] sm:text-2xl;
+  }
+
+  .wiki-tier-block--s .wiki-tier-label-sub {
+    @apply text-sm font-bold text-[var(--g8-text-muted)] sm:text-base;
+  }
+
+  .wiki-tier-block--a .wiki-tier-label-main,
+  .wiki-tier-block--b .wiki-tier-label-main,
+  .wiki-tier-block--c .wiki-tier-label-main {
+    @apply text-lg text-[var(--g8-text)] sm:text-xl;
+  }
+
+  .wiki-tier-char-grid {
+    @apply m-0 flex list-none flex-wrap gap-3 p-0 sm:gap-3.5;
+  }
+
+  .wiki-tier-char-grid--pool {
+    @apply gap-3 sm:gap-3.5;
+  }
+
+  .wiki-tier-char-empty {
+    @apply w-full py-4 text-center text-sm text-[var(--g8-text-muted)];
+  }
+
+  .wiki-tier-char-chip {
+    @apply flex w-[calc(50%-0.375rem)] max-w-[7.25rem] flex-col items-center rounded-lg border border-[var(--g8-border-light)] bg-white p-1.5 text-center no-underline shadow-sm transition-shadow hover:border-[var(--g8-link)] hover:shadow-md sm:w-[6.75rem];
+  }
+
+  .wiki-tier-char-chip:hover .wiki-tier-char-chip-name {
+    @apply text-[var(--g8-link)];
+  }
+
+  .wiki-tier-char-chip-img {
+    @apply aspect-square w-full rounded-md border border-[var(--g8-border-light)] bg-[#f5f5f5] object-contain object-center;
+  }
+
+  .wiki-tier-char-chip-name {
+    @apply mt-1.5 text-xs font-bold leading-tight text-[var(--g8-text)] no-underline;
+  }
+
+  .wiki-tier-char-chip-type {
+    @apply mt-0.5 block text-[10px] font-medium leading-tight text-[var(--g8-text-muted)];
+  }
+
+  .wiki-tier-unassigned {
+    @apply mt-8 bg-transparent p-0;
+  }
+
+  .wiki-tier-unassigned-title {
+    @apply m-0 border-0 bg-transparent p-0 text-base font-bold text-[var(--g8-text)];
+  }
+
+  .wiki-tier-unassigned-lead {
+    @apply mb-3 mt-1 text-sm text-[var(--g8-text-muted)];
+  }
+
   .site-footer-inner {
     @apply w-full max-w-none px-4 py-4 lg:px-6;
     padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));

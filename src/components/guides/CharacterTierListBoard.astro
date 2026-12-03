@@ -1,0 +1,134 @@
+---
+import { loadCharacters } from '../../lib/characters';
+import { characterPath } from '../../lib/paths';
+
+type TierId = 'S' | 'A' | 'B' | 'C';
+
+interface Props {
+  game?: string;
+  assignments?: Partial<Record<TierId, string[]>>;
+  showUnassigned?: boolean;
+}
+
+const TIER_ORDER: TierId[] = ['S', 'A', 'B', 'C'];
+
+const TIER_LABEL: Record<TierId, { main: string; sub?: string }> = {
+  S: { main: 'SS', sub: 'Tier1' },
+  A: { main: 'A' },
+  B: { main: 'B' },
+  C: { main: 'C' },
+};
+
+const { game = 'blaze-crown', assignments = {}, showUnassigned = true } = Astro.props;
+
+const characters = loadCharacters(game);
+const bySlug = new Map(characters.map((c) => [c.slug, c]));
+
+const assignedSlugs = new Set<string>();
+for (const tier of TIER_ORDER) {
+  for (const slug of assignments[tier] ?? []) {
+    assignedSlugs.add(slug);
+  }
+}
+
+const unassigned = characters.filter((c) => c.published && !assignedSlugs.has(c.slug));
+
+const placeholderMemo = '（未定・追記予定）';
+
+function thumbSrc(slug: string): string {
+  return `/games/${game}/characters/${slug}/standing-thumb.png`;
+}
+---
+
+<div class="wiki-tier-list-board not-prose">
+  {
+    TIER_ORDER.map((tier) => {
+      const slugs = assignments[tier] ?? [];
+      const label = TIER_LABEL[tier];
+      return (
+        <section
+          class:list={['wiki-tier-block', `wiki-tier-block--${tier.toLowerCase()}`]}
+          aria-labelledby={`wiki-tier-label-${tier}`}
+        >
+          <div class="wiki-tier-block-head" id={`wiki-tier-label-${tier}`}>
+            <h3 class="wiki-tier-label">
+              <span class="wiki-tier-label-main">{label.main}</span>
+              {label.sub && <span class="wiki-tier-label-sub">{label.sub}</span>}
+            </h3>
+          </div>
+          <ul class="wiki-tier-char-grid" aria-label={`${label.sub ? `${label.main} ${label.sub}` : label.main}のキャラクター`}>
+            {
+              slugs.length === 0 ? (
+                <li class="wiki-tier-char-empty">{placeholderMemo}</li>
+              ) : (
+                slugs.map((slug) => {
+                  const character = bySlug.get(slug);
+                  if (!character) return null;
+                  const href = characterPath(game, slug);
+                  return (
+                    <li>
+                      <a href={href} class="wiki-tier-char-chip">
+                        <img
+                          src={thumbSrc(slug)}
+                          alt=""
+                          width={88}
+                          height={88}
+                          class="wiki-tier-char-chip-img"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <span class="wiki-tier-char-chip-name">{character.name}</span>
+                        {character.roleType && (
+                          <span class="wiki-tier-char-chip-type">{character.roleType}</span>
+                        )}
+                      </a>
+                    </li>
+                  );
+                })
+              )
+            }
+          </ul>
+        </section>
+      );
+    })
+  }
+
+  {
+    showUnassigned && unassigned.length > 0 ? (
+      <section class="wiki-tier-unassigned" aria-labelledby="wiki-tier-unassigned-title">
+        <h3 class="wiki-tier-unassigned-title" id="wiki-tier-unassigned-title">
+          Tier未割当
+        </h3>
+        <p class="wiki-tier-unassigned-lead">
+          下のキャラクターを S〜C に振り分けてください（立ち絵サムネ・タイプ付き）。
+        </p>
+        <ul class="wiki-tier-char-grid wiki-tier-char-grid--pool">
+          {
+            unassigned.map((character) => {
+              const href = characterPath(game, character.slug);
+              return (
+                <li>
+                  <a href={href} class="wiki-tier-char-chip">
+                    <img
+                      src={thumbSrc(character.slug)}
+                      alt=""
+                      width={88}
+                      height={88}
+                      class="wiki-tier-char-chip-img"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="wiki-tier-char-chip-name">{character.name}</span>
+                    {character.roleType && (
+                      <span class="wiki-tier-char-chip-type">{character.roleType}</span>
+                    )}
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </section>
+    ) : null
+  }
+</div>
