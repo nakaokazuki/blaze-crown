@@ -1,25 +1,32 @@
 ---
 import { loadCharacters } from '../../lib/characters';
-import { characterPath } from '../../lib/paths';
+import CharacterTierChip from '../characters/CharacterTierChip.astro';
 
 type TierId = 'S' | 'A' | 'B' | 'C';
 
 interface Props {
   game?: string;
   assignments?: Partial<Record<TierId, string[]>>;
+  /** slug → 表示用文字列（例: `18.2%`）。未指定は「—」 */
+  usageRates?: Record<string, string>;
   showUnassigned?: boolean;
 }
 
 const TIER_ORDER: TierId[] = ['S', 'A', 'B', 'C'];
 
-const TIER_LABEL: Record<TierId, { main: string; sub?: string }> = {
+const TIER_LABEL: Record<TierId, { main: string; sub: string }> = {
   S: { main: 'SS', sub: 'Tier1' },
-  A: { main: 'A' },
-  B: { main: 'B' },
-  C: { main: 'C' },
+  A: { main: 'A', sub: 'Tier2' },
+  B: { main: 'B', sub: 'Tier3' },
+  C: { main: 'C', sub: 'Tier4' },
 };
 
-const { game = 'blaze-crown', assignments = {}, showUnassigned = true } = Astro.props;
+const {
+  game = 'blaze-crown',
+  assignments = {},
+  usageRates = {},
+  showUnassigned = true,
+} = Astro.props;
 
 const characters = loadCharacters(game);
 const bySlug = new Map(characters.map((c) => [c.slug, c]));
@@ -35,8 +42,10 @@ const unassigned = characters.filter((c) => c.published && !assignedSlugs.has(c.
 
 const placeholderMemo = '（未定・追記予定）';
 
-function thumbSrc(slug: string): string {
-  return `/games/${game}/characters/${slug}/standing-thumb.png`;
+function formatUsageRate(slug: string): string {
+  const raw = usageRates[slug]?.trim();
+  if (!raw) return '—%';
+  return raw.includes('%') ? raw : `${raw}%`;
 }
 ---
 
@@ -53,10 +62,14 @@ function thumbSrc(slug: string): string {
           <div class="wiki-tier-block-head" id={`wiki-tier-label-${tier}`}>
             <h3 class="wiki-tier-label">
               <span class="wiki-tier-label-main">{label.main}</span>
-              {label.sub && <span class="wiki-tier-label-sub">{label.sub}</span>}
+              <span class="wiki-tier-label-sep" aria-hidden="true">/</span>
+              <span class="wiki-tier-label-sub">{label.sub}</span>
             </h3>
           </div>
-          <ul class="wiki-tier-char-grid" aria-label={`${label.sub ? `${label.main} ${label.sub}` : label.main}のキャラクター`}>
+          <ul
+            class="wiki-tier-char-grid"
+            aria-label={`${label.main} ${label.sub}のキャラクター`}
+          >
             {
               slugs.length === 0 ? (
                 <li class="wiki-tier-char-empty">{placeholderMemo}</li>
@@ -64,24 +77,14 @@ function thumbSrc(slug: string): string {
                 slugs.map((slug) => {
                   const character = bySlug.get(slug);
                   if (!character) return null;
-                  const href = characterPath(game, slug);
                   return (
                     <li>
-                      <a href={href} class="wiki-tier-char-chip">
-                        <img
-                          src={thumbSrc(slug)}
-                          alt=""
-                          width={88}
-                          height={88}
-                          class="wiki-tier-char-chip-img"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <span class="wiki-tier-char-chip-name">{character.name}</span>
-                        {character.roleType && (
-                          <span class="wiki-tier-char-chip-type">{character.roleType}</span>
-                        )}
-                      </a>
+                      <CharacterTierChip
+                        character={character}
+                        game={game}
+                        showUsage
+                        usageLabel={formatUsageRate(slug)}
+                      />
                     </li>
                   );
                 })
@@ -104,28 +107,16 @@ function thumbSrc(slug: string): string {
         </p>
         <ul class="wiki-tier-char-grid wiki-tier-char-grid--pool">
           {
-            unassigned.map((character) => {
-              const href = characterPath(game, character.slug);
-              return (
-                <li>
-                  <a href={href} class="wiki-tier-char-chip">
-                    <img
-                      src={thumbSrc(character.slug)}
-                      alt=""
-                      width={88}
-                      height={88}
-                      class="wiki-tier-char-chip-img"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <span class="wiki-tier-char-chip-name">{character.name}</span>
-                    {character.roleType && (
-                      <span class="wiki-tier-char-chip-type">{character.roleType}</span>
-                    )}
-                  </a>
-                </li>
-              );
-            })
+            unassigned.map((character) => (
+              <li>
+                <CharacterTierChip
+                  character={character}
+                  game={game}
+                  showUsage
+                  usageLabel={formatUsageRate(character.slug)}
+                />
+              </li>
+            ))
           }
         </ul>
       </section>

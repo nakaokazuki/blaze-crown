@@ -1,10 +1,10 @@
 ---
-title: キャラクターTier表（βテスト・暫定）
+title: キャラTier表｜ランキング・育成優先度
 game: blaze-crown
 category: tier-list
 tags: [beta, tier-list, ranking, character]
 publishedAt: 2026-12-03
-updatedAt: 2026-12-03T19:00:00+09:00
+updatedAt: 2026-12-03T20:30:00+09:00
 description: ブレイズクラウン（BLAZE CROWN）βテスト時点のキャラクターTier表。ランキングマッチ向けの参考整理（非公式）。バランス更新で順位は変わり得ます。
 showLead: false
 featured: false
@@ -14,24 +14,11 @@ listTopic: 攻略
 
 import CharacterTierListBoard from '../../../src/components/guides/CharacterTierListBoard.astro';
 
-**ブレイズクラウン（BLAZE CROWN）** の**キャラクターTier表**（ランキングマッチ向け）です。
+**ブレイズクラウン（BLAZE CROWN）** のキャラクターTier表はシーズン変更時のバランス調整のたびに変動します。
 
-当サイトの**非公式**な整理であり、**βテスト（CBT）終了時点を前提**にした**暫定版**です。パッチや正式版リリース後は Tier が変わる可能性があります。最終的な強さ・相性は**ゲーム内の表示と公式情報**を優先してください。
+この記事では全13キャラをSS〜Cで格付けし、ランキングマッチの使用率、育成優先度をまとめました。オーブとコインをどのカードに使うか迷った時の参考にしてください。
 
-## この表の見方
-
-| ティア | 目安（β・ランキング向け） |
-|--------|---------------------------|
-| **S** | 環境上位。編成の核にしやすい |
-| **A** | 安定して採用されやすい |
-| **B** | 状況・編成次第で十分戦える |
-| **C** | 使いどころが限定されやすい／要検証 |
-
-個人のプレイスタイル、相手編成、スキル選択で評価は変わります。下表は**仮の並び**です（当サイトのデッキ記事・β体験をもとにした暫定。要修正）。
-
-## Tier一覧（仮・β）
-
-βの **13体** を S〜C に仮割り当てしています。立ち絵サムネ付きで表示します。
+## キャラTier表
 
 <CharacterTierListBoard
   game="blaze-crown"
@@ -44,11 +31,136 @@ import CharacterTierListBoard from '../../../src/components/guides/CharacterTier
   }}
 />
 
-## 評価を入れるときのメモ（運営用）
+### キャラTier表はどうやって決めてる？
 
-- ランキングマッチ／フレンド戦のどちらを主眼にするかを冒頭に1行書く。
-- 既存の[デッキ解説記事](/games/blaze-crown/guides/)と矛盾しないよう、**採用例**と **Tier** を分けて書く。
-- 調整パッチ後は `updatedAt` を更新し、変更履歴を1行追記するとよい。
+キャラTier表は次の3つの軸で総合的に評価しています。
+
+- **汎用性**：多くのデッキに採用されるか。主軸を問わず採用できるキャラほど高評価。
+- **実績**：現環境での採用率。採用しているプレイヤーの順位。
+- **調整の影響**：直近のバランス調整で強化されたのか、弱体化されたのか。弱体化後も採用され続けているキャラは、評価を据え置きにする。
+
+### ランキングマッチ使用率の測定方法は？
+
+シーズン１開始時以降にマッチした相手プレイヤーのデッキを記録し測定しています。Botは測定に含めていません。
+
+<div class="wiki-tier-measurement-log not-prose" aria-label="使用率の測定履歴">
+  <p class="wiki-tier-measurement-log-title">測定履歴</p>
+  <p class="wiki-tier-measurement-log-range">⚪︎月⚪︎日〜⚪︎月⚪︎日 ⚪︎戦</p>
+</div>
+
+## 育成優先度
+
+育成にはオーブとコインが必要になります。全キャラのLvをMaxにするのは多くのアイテムが必要になるため育成優先度を決めることで効率的にゲームを進めることができます。
+
+<div class="wiki-grow-priority-flow not-prose" role="img" aria-label="育成優先度の目安：Tier順位、次に汎用性、次に未育成">
+  <p class="wiki-grow-priority-flow-kicker">育成優先度の目安</p>
+  <div class="wiki-grow-priority-flow-track">
+    <span class="wiki-grow-priority-flow-item wiki-grow-priority-flow-item--tier">Tier順位</span>
+    <span class="wiki-grow-priority-flow-chevron" aria-hidden="true">&gt;</span>
+    <span class="wiki-grow-priority-flow-item wiki-grow-priority-flow-item--versatile">汎用性</span>
+    <span class="wiki-grow-priority-flow-chevron" aria-hidden="true">&gt;</span>
+    <span class="wiki-grow-priority-flow-item wiki-grow-priority-flow-item--unraised">未育成</span>
+  </div>
+</div>
+
+- **Tier1から育成する**：Tier1はデッキに採用することが多い。
+- **汎用性が高いキャラを育成する**：[レオニス](/games/blaze-crown/characters/leonis/)や[エスパーダ](/games/blaze-crown/characters/espada/)は汎用性が高く、多くのデッキに入りやすい。
+- **未育成**：Tier表はバランス調整で変化するため、未育成のキャラを育てておくと次のシーズンに備えられる。
+
+### キャラのレベル別の性能
+
+育成でHP、固有パッシブ、カスタムパッシブ、スキルカードとスペシャルカードのレベル上限がアップします。
+
+HPはキャラによって変化するため[キャラ別のページ](/#section-characters)を確認してください。
+
+<div class="wiki-table-scroll">
+  <table class="wiki-table wiki-recruit-table wiki-table-passive-lv wiki-table-card-cap">
+    <thead>
+      <tr>
+        <th scope="col">キャラLv</th>
+        <th scope="col">2</th>
+        <th scope="col">5</th>
+        <th scope="col">9</th>
+        <th scope="col">10</th>
+        <th scope="col">12</th>
+        <th scope="col">15</th>
+        <th scope="col">18</th>
+        <th scope="col">20</th>
+        <th scope="col">21</th>
+        <th scope="col">24</th>
+        <th scope="col">25</th>
+        <th scope="col">27</th>
+        <th scope="col">30</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">固有パッシブ</th>
+        <td></td>
+        <td>1</td>
+        <td></td>
+        <td>2</td>
+        <td></td>
+        <td>3</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>4</td>
+        <td></td>
+        <td>5</td>
+      </tr>
+      <tr>
+        <th scope="row">カスタムパッシブ枠</th>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td class="wiki-table-passive-lv-unlock">解放</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+      <tr>
+        <th scope="row">スキルカードLv</th>
+        <td>2</td>
+        <td></td>
+        <td>3</td>
+        <td></td>
+        <td>4</td>
+        <td>5</td>
+        <td>6</td>
+        <td></td>
+        <td>7</td>
+        <td>8</td>
+        <td></td>
+        <td>9</td>
+        <td>10</td>
+      </tr>
+      <tr>
+        <th scope="row">スペシャルLv</th>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>2</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>3</td>
+        <td></td>
+        <td></td>
+        <td>4</td>
+        <td></td>
+        <td>5</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 ## 関連
 

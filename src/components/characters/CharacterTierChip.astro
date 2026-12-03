@@ -1,0 +1,58 @@
+---
+import type { Character } from '../../lib/characters';
+import { characterPath } from '../../lib/paths';
+
+interface Props {
+  character: Character;
+  game: string;
+  showUsage?: boolean;
+  usageLabel?: string;
+}
+
+const { character, game, showUsage = false, usageLabel = '—%' } = Astro.props;
+
+const href = character.published ? characterPath(game, character.slug) : undefined;
+const thumbSrc = `/games/${game}/characters/${character.slug}/standing-thumb.png`;
+---
+
+{
+  href ? (
+    <a href={href} class="wiki-tier-char-chip">
+      <div class="wiki-tier-char-chip-portrait">
+        {character.roleType && (
+          <span class="wiki-char-portrait-type-badge">{character.roleType}</span>
+        )}
+        <img
+          src={thumbSrc}
+          alt=""
+          width={88}
+          height={88}
+          class="wiki-tier-char-chip-img"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <span class="wiki-tier-char-chip-name">{character.name}</span>
+      {showUsage && <span class="wiki-tier-char-chip-usage">{usageLabel}</span>}
+    </a>
+  ) : (
+    <div class="wiki-tier-char-chip wiki-tier-char-chip--static">
+      <div class="wiki-tier-char-chip-portrait">
+        {character.roleType && (
+          <span class="wiki-char-portrait-type-badge">{character.roleType}</span>
+        )}
+        <img
+          src={thumbSrc}
+          alt=""
+          width={88}
+          height={88}
+          class="wiki-tier-char-chip-img"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <span class="wiki-tier-char-chip-name">{character.name}</span>
+      {showUsage && <span class="wiki-tier-char-chip-usage">{usageLabel}</span>}
+    </div>
+  )
+}

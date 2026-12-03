@@ -1003,6 +1003,36 @@
     @apply px-3 py-2 text-left;
   }
 
+  .wiki-table-passive-lv.wiki-table-card-cap,
+  .wiki-table-card-cap {
+    @apply max-w-none min-w-[36rem];
+  }
+
+  .wiki-table-card-cap tbody th[scope='row'] {
+    @apply min-w-[6.5rem] sm:min-w-[7.25rem];
+  }
+
+  .wiki-table-passive-lv th,
+  .wiki-table-passive-lv td {
+    @apply px-1.5 py-2 text-center align-middle text-[13px] tabular-nums sm:px-2;
+  }
+
+  .wiki-table-passive-lv thead th[scope='col']:not(:first-child) {
+    @apply min-w-[1.75rem] sm:min-w-[2rem];
+  }
+
+  .wiki-table-passive-lv tbody th[scope='row'] {
+    @apply whitespace-nowrap px-2 text-left text-[11px] font-bold leading-snug sm:text-[12px];
+  }
+
+  .wiki-table-passive-lv-muted {
+    @apply font-normal text-[var(--g8-text-muted)];
+  }
+
+  .wiki-table-passive-lv-unlock {
+    @apply font-bold text-[#9a4f00];
+  }
+
   /** 連勝ボーナス・トロフィー帯（横並び・コンパクト） */
   .wiki-table.wiki-table-streak-bonus {
     @apply w-max max-w-none text-xs sm:text-[13px];
@@ -1548,25 +1578,78 @@
   }
 
   .wiki-tier-block-head {
-    @apply mb-2;
+    @apply mb-3;
   }
 
   .wiki-tier-label {
-    @apply m-0 flex flex-wrap items-baseline gap-x-2 gap-y-0 border-0 bg-transparent p-0 font-bold text-[var(--g8-text)];
+    @apply m-0 inline-flex flex-wrap items-baseline gap-x-1.5 gap-y-0 border-0 bg-transparent p-0 pb-2 font-bold;
+    border-bottom: 2px solid var(--g8-border-light);
+  }
+
+  .wiki-tier-block--s .wiki-tier-label {
+    border-bottom-color: #c9a227;
+  }
+
+  .wiki-tier-block--a .wiki-tier-label {
+    border-bottom-color: #e89b00;
+  }
+
+  .wiki-tier-block--b .wiki-tier-label {
+    border-bottom-color: #5a8fd4;
+  }
+
+  .wiki-tier-block--c .wiki-tier-label {
+    border-bottom-color: #999999;
+  }
+
+  .wiki-tier-label-main {
+    @apply text-2xl font-black leading-none tracking-tight sm:text-[1.75rem];
   }
 
   .wiki-tier-block--s .wiki-tier-label-main {
-    @apply text-xl tracking-tight text-[#9a4200] sm:text-2xl;
+    background: linear-gradient(
+      125deg,
+      #6b3d00 0%,
+      #c9a227 45%,
+      #ffd966 70%,
+      #9a4200 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .wiki-tier-block--a .wiki-tier-label-main {
+    background: linear-gradient(125deg, #8a4f00 0%, #ff9900 55%, #ffb11b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .wiki-tier-block--b .wiki-tier-label-main {
+    background: linear-gradient(125deg, #2d5080 0%, #5a8fd4 55%, #8ab4e8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .wiki-tier-block--c .wiki-tier-label-main {
+    background: linear-gradient(125deg, #444444 0%, #888888 55%, #aaaaaa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .wiki-tier-label-sep {
+    @apply text-base font-light text-[var(--g8-border)] opacity-80;
+  }
+
+  .wiki-tier-label-sub {
+    @apply font-mono text-sm font-bold tracking-[0.2em] text-[var(--g8-text-muted)] sm:text-[0.9375rem];
   }
 
   .wiki-tier-block--s .wiki-tier-label-sub {
-    @apply text-sm font-bold text-[var(--g8-text-muted)] sm:text-base;
-  }
-
-  .wiki-tier-block--a .wiki-tier-label-main,
-  .wiki-tier-block--b .wiki-tier-label-main,
-  .wiki-tier-block--c .wiki-tier-label-main {
-    @apply text-lg text-[var(--g8-text)] sm:text-xl;
+    @apply tracking-[0.22em] text-[#7a5a18];
   }
 
   .wiki-tier-char-grid {
@@ -1589,6 +1672,22 @@
     @apply text-[var(--g8-link)];
   }
 
+  .wiki-tier-char-chip--static {
+    @apply cursor-default shadow-none;
+  }
+
+  .wiki-char-grid--tier-chips {
+    @apply w-full;
+  }
+
+  .wiki-tier-char-chip-portrait {
+    @apply relative w-full;
+  }
+
+  .wiki-tier-char-chip-portrait .wiki-char-portrait-type-badge {
+    @apply right-0.5 top-0.5 px-1.5 py-px text-[9px] sm:text-[10px];
+  }
+
   .wiki-tier-char-chip-img {
     @apply aspect-square w-full rounded-md border border-[var(--g8-border-light)] bg-[#f5f5f5] object-contain object-center;
   }
@@ -1597,8 +1696,8 @@
     @apply mt-1.5 text-xs font-bold leading-tight text-[var(--g8-text)] no-underline;
   }
 
-  .wiki-tier-char-chip-type {
-    @apply mt-0.5 block text-[10px] font-medium leading-tight text-[var(--g8-text-muted)];
+  .wiki-tier-char-chip-usage {
+    @apply mt-0.5 block text-[10px] font-medium leading-tight text-[var(--g8-text-muted)] tabular-nums;
   }
 
   .wiki-tier-unassigned {
@@ -1611,6 +1710,56 @@
 
   .wiki-tier-unassigned-lead {
     @apply mb-3 mt-1 text-sm text-[var(--g8-text-muted)];
+  }
+
+  .wiki-tier-measurement-log {
+    @apply mt-4 max-w-md rounded-lg border border-[var(--g8-border-light)] bg-[#f7f8fa] px-3.5 py-3 shadow-sm;
+  }
+
+  .wiki-tier-measurement-log-title {
+    @apply m-0 text-[13px] font-bold leading-snug text-[var(--g8-text)];
+  }
+
+  .wiki-tier-measurement-log-range {
+    @apply m-0 mt-1.5 text-[13px] font-medium leading-relaxed tracking-wide text-[#444] tabular-nums;
+  }
+
+  .wiki-grow-priority-flow {
+    @apply my-4 flex flex-col items-center;
+  }
+
+  .wiki-grow-priority-flow-kicker {
+    @apply m-0 mb-3 w-full text-center text-sm font-bold text-[var(--g8-text)];
+  }
+
+  .wiki-grow-priority-flow-track {
+    @apply flex flex-wrap items-center justify-center gap-y-2;
+  }
+
+  .wiki-grow-priority-flow-item {
+    @apply min-w-[5.75rem] rounded-md border-2 px-4 py-2.5 text-center text-sm font-bold leading-snug sm:min-w-[6.5rem] sm:px-5 sm:py-3;
+  }
+
+  .wiki-grow-priority-flow-item--tier {
+    border-color: #c9a227;
+    background-color: #fff8e1;
+    color: #7a5a18;
+  }
+
+  .wiki-grow-priority-flow-item--versatile {
+    border-color: #5a8fd4;
+    background-color: #eef4fc;
+    color: #2d5080;
+  }
+
+  .wiki-grow-priority-flow-item--unraised {
+    border-color: #9e9e9e;
+    background-color: #f5f5f5;
+    color: #555;
+  }
+
+  .wiki-grow-priority-flow-chevron {
+    @apply px-2.5 text-lg font-normal leading-none text-[var(--g8-text-muted)] sm:px-3;
   }
 
   .site-footer-inner {
