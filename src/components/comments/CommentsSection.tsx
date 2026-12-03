@@ -11,9 +11,8 @@ export default function CommentsSection({ articleId }: Props) {
 
   return (
     <div id="comments">
-      <h2 className="section-title mb-6 border-0 pb-0 text-xl">コメント</h2>
       <CommentList comments={comments} loading={loading} error={error} />
-      <div className="mt-8 border-t-2 border-zinc-200 pt-8">
+      <div className="mt-6 border-t-2 border-zinc-200 pt-6">
         <CommentForm articleId={articleId} onSubmitted={() => void refresh()} />
       </div>
     </div>
