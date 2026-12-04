@@ -735,6 +735,15 @@
     text-decoration: underline;
   }
 
+  .recruit-important-mark {
+    @apply ml-2 inline-block align-middle rounded-sm px-1.5 py-0.5 text-[10px] font-bold leading-none tracking-wide text-white;
+    background: #d32f2f;
+  }
+
+  .recruit-important-note {
+    @apply ml-1.5 inline align-middle text-[10px] font-bold leading-none text-[#d32f2f];
+  }
+
   .wiki-game-info-links a {
     @apply text-[var(--g8-link)] no-underline hover:underline;
   }
@@ -1647,7 +1656,17 @@
   }
 
   .site-operator-avatar-wrap {
-    @apply relative mb-4;
+    /* 内側アイコン 7rem + p-1×2 → 枠(::before inset -6px)が正円になるよう正方形で固定 */
+    @apply relative mx-auto mb-4;
+    width: calc(7rem + 0.5rem);
+    height: calc(7rem + 0.5rem);
+  }
+
+  @media (min-width: 640px) {
+    .site-operator-avatar-wrap {
+      width: calc(7.5rem + 0.5rem);
+      height: calc(7.5rem + 0.5rem);
+    }
   }
 
   .site-operator-avatar-wrap::before {
@@ -1666,16 +1685,16 @@
   }
 
   .site-operator-avatar {
-    @apply relative z-[1] rounded-full bg-white p-1;
+    @apply relative z-[1] box-border flex size-full items-center justify-center overflow-hidden rounded-full bg-white p-1;
   }
 
   .site-operator-avatar-img {
-    @apply block aspect-square h-28 w-28 rounded-full border-2 border-white bg-white object-cover sm:h-[7.5rem] sm:w-[7.5rem];
+    @apply block size-full rounded-full border-2 border-white bg-white object-cover;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
   }
 
   .site-operator-avatar-placeholder {
-    @apply flex h-28 w-28 items-center justify-center rounded-full border-2 border-dashed border-[var(--g8-border)] bg-[var(--g8-heading-bg)] sm:h-[7.5rem] sm:w-[7.5rem];
+    @apply flex size-full items-center justify-center rounded-full border-2 border-dashed border-[var(--g8-border)] bg-[var(--g8-heading-bg)];
   }
 
   .site-operator-avatar-placeholder-label {
@@ -1683,8 +1702,40 @@
   }
 
   .site-operator-name {
-    @apply m-0 text-xl font-bold tracking-tight text-[var(--g8-text)] sm:text-2xl;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+    @apply m-0 mt-0.5 text-base font-bold tracking-wide text-[var(--g8-text)] sm:text-lg;
+  }
+
+  .site-operator-x-chip {
+    @apply inline-flex items-center gap-2 no-underline align-middle;
+    color: var(--g8-text);
+  }
+
+  .site-operator-x-chip:hover {
+    color: var(--g8-link);
+  }
+
+  .site-operator-x-chip-mark {
+    @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#111] text-white sm:h-9 sm:w-9;
+  }
+
+  .site-operator-x-chip-mark svg {
+    @apply h-[0.95rem] w-[0.95rem] sm:h-4 sm:w-4;
+  }
+
+  .site-operator-x-chip-handle {
+    @apply text-[15px] font-bold tracking-wide sm:text-base;
+    font-family:
+      'Helvetica Neue',
+      Helvetica,
+      Arial,
+      'Hiragino Kaku Gothic ProN',
+      'Hiragino Sans',
+      Meiryo,
+      sans-serif;
+  }
+
+  .site-operator-x-chip:hover .site-operator-x-chip-handle {
+    @apply underline;
   }
 
   .site-operator-achievements-block {

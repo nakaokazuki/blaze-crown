@@ -14,6 +14,8 @@ export type SiteOperatorAchievement = {
 export type SiteOperatorProfile = {
   displayName: string;
   iconSrc?: string;
+  xHandle?: string;
+  xUrl?: string;
   achievements: SiteOperatorAchievement[];
 };
 
@@ -79,6 +81,8 @@ export function loadSiteOperator(): SiteOperatorProfile {
   return {
     displayName: data.displayName?.trim() || '運営者',
     iconSrc: data.iconSrc?.trim() || undefined,
+    xHandle: data.xHandle?.trim() || undefined,
+    xUrl: data.xUrl?.trim() || undefined,
     achievements,
   };
 }

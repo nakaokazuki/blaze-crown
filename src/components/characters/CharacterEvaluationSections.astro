@@ -1,12 +1,5 @@
 ---
-import DeckFormationGrid from '../guides/DeckFormationGrid.astro';
-import {
-  CHARACTER_DECK_GUIDE_LEAD,
-  getCharacterDeckRecommendations,
-  getDeckGuideLinkLabel,
-} from '../../lib/characterDeckRecommendations';
 import { getCharacterPlayTips } from '../../lib/characterPlayTips';
-import { draftGuidePath, guidePath } from '../../lib/paths';
 
 interface Props {
   game: string;
@@ -14,10 +7,9 @@ interface Props {
   characterName: string;
 }
 
-const { game, slug, characterName } = Astro.props;
+const { slug, characterName } = Astro.props;
 const evaluationHeading = `${characterName}の評価`;
 const placeholder = 'シーズンが始まり次第、追記します。';
-const deckRecommendations = getCharacterDeckRecommendations(slug);
 const playTips = getCharacterPlayTips(slug);
 ---
 
@@ -26,33 +18,7 @@ const playTips = getCharacterPlayTips(slug);
 
   <section id="section-deck" class="wiki-char-eval-block mt-4">
     <h3 class="section-title">おすすめデッキ</h3>
-    {
-      deckRecommendations.length > 0 ? (
-        <ul class="wiki-char-deck-rec-list">
-          {deckRecommendations.map((deck) => (
-            <li class="wiki-char-deck-rec">
-              <DeckFormationGrid rows={deck.formation} />
-              {deck.guideDraftSlug || deck.guideSlug ? (
-                <p class="wiki-char-deck-rec-guide">
-                  {deck.guideLead ?? CHARACTER_DECK_GUIDE_LEAD}{' '}
-                  <a
-                    href={
-                      deck.guideDraftSlug
-                        ? draftGuidePath(deck.guideDraftSlug)
-                        : guidePath(game, deck.guideSlug!)
-                    }
-                  >
-                    {getDeckGuideLinkLabel(deck)}
-                  </a>
-                </p>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p>{placeholder}</p>
-      )
-    }
+    <p>{placeholder}</p>
   </section>
 
   <section id="section-tips" class="wiki-char-eval-block mt-6">
