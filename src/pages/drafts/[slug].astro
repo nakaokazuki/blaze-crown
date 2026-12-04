@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { BETA_RANK3_DECK_TOC } from '../../lib/betaRank3DeckToc';
 
 export async function getStaticPaths() {
   const drafts = await getCollection('draftGuides');
@@ -12,6 +13,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const inPageToc = entry.id === 'beta-rank3-deck-report' ? BETA_RANK3_DECK_TOC : undefined;
 ---
 
 <ArticleLayout
@@ -23,6 +25,7 @@ const { Content } = await render(entry);
   publishedAt={entry.data.publishedAt}
   showLead={entry.data.showLead}
   draftPreview={true}
+  inPageToc={inPageToc}
 >
   <Content />
 </ArticleLayout>

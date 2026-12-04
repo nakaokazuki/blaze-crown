@@ -8,7 +8,7 @@ export type TrophySeason = {
   rankings: TrophyRankingRow[];
 };
 
-/** 終了シーズンごとに配列へ追加（プルダウン表示はここがソース） */
+/** SEASON0（β）の順位データ。将来シーズンを足す場合は別ページまたは配列拡張で対応 */
 export const TROPHY_SEASONS: TrophySeason[] = [
   {
     id: '0',

@@ -6,7 +6,7 @@ import {
   getDeckGuideLinkLabel,
 } from '../../lib/characterDeckRecommendations';
 import { getCharacterPlayTips } from '../../lib/characterPlayTips';
-import { guidePath } from '../../lib/paths';
+import { draftGuidePath, guidePath } from '../../lib/paths';
 
 interface Props {
   game: string;
@@ -32,10 +32,18 @@ const playTips = getCharacterPlayTips(slug);
           {deckRecommendations.map((deck) => (
             <li class="wiki-char-deck-rec">
               <DeckFormationGrid rows={deck.formation} />
-              {deck.guideSlug ? (
+              {deck.guideDraftSlug || deck.guideSlug ? (
                 <p class="wiki-char-deck-rec-guide">
                   {deck.guideLead ?? CHARACTER_DECK_GUIDE_LEAD}{' '}
-                  <a href={guidePath(game, deck.guideSlug)}>{getDeckGuideLinkLabel(deck)}</a>
+                  <a
+                    href={
+                      deck.guideDraftSlug
+                        ? draftGuidePath(deck.guideDraftSlug)
+                        : guidePath(game, deck.guideSlug!)
+                    }
+                  >
+                    {getDeckGuideLinkLabel(deck)}
+                  </a>
                 </p>
               ) : null}
             </li>

@@ -1,0 +1,26 @@
+---
+import { guideSlugForThumb, guideThumbSrc } from '../../lib/guideThumb';
+
+interface Props {
+  game: string;
+  /** ArticleLayout の slug（下書きは draft- 付き） */
+  slug: string;
+  title: string;
+}
+
+const { game, slug, title } = Astro.props;
+const src = guideThumbSrc(game, guideSlugForThumb(slug));
+---
+
+<figure class="article-guide-thumb-wrap">
+  <img
+    src={src}
+    alt=""
+    class="article-guide-thumb"
+    width={640}
+    height={360}
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption class="sr-only">{title}のサムネイル</figcaption>
+</figure>

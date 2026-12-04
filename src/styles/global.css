@@ -95,20 +95,31 @@
 
   .content-panel {
     @apply rounded border border-[var(--g8-border)] bg-[var(--g8-surface)] p-4 shadow-sm sm:p-5;
+    container-type: inline-size;
   }
 
-  /* 本文パネル内：見出しはタグでサイズを統一（h1 36px / h2 24px / h3 18px） */
+  /* 本文パネル内：h1 / h2 は同サイズ（h3 は text-lg） */
   .content-panel h1 {
-    @apply font-bold leading-snug text-[var(--g8-text)] sm:text-[36px];
-    /* スマホ: 1行に約18文字入るよう文字サイズを合わせる（sm以上は36px） */
-    font-size: calc((100vw - 4rem) / 18);
+    @apply font-bold leading-snug text-[var(--g8-text)];
   }
 
   .content-panel h2 {
-    @apply mb-3 block w-full rounded-sm border-0 px-3 py-2 font-bold leading-snug text-white sm:text-2xl;
+    @apply mb-3 block w-full rounded-sm border-0 px-3 py-2 font-bold leading-snug text-white;
     background-color: var(--g8-h2-bg);
-    /* スマホ: 左右 padding(px-3×2) を差し引き、1行に約18文字 */
-    font-size: calc((100vw - 5.5rem) / 18);
+  }
+
+  .content-panel h1,
+  .content-panel h2 {
+    /* スマホ: 1行に約18文字（h1 と同じ字号） */
+    font-size: calc((100vw - 4rem) / 18);
+  }
+
+  @container (min-width: 640px) {
+    .content-panel h1,
+    .content-panel h2 {
+      /* PC: パネル幅に合わせ 1行に約32文字 */
+      font-size: calc(100cqw / 32);
+    }
   }
 
   .content-panel h3 {
@@ -133,8 +144,13 @@
 
   .lead {
     @apply leading-relaxed text-[var(--g8-text)] sm:text-[15px];
-    /* スマホ: 見出し以外の本文は1行約24文字 */
-    font-size: calc((100vw - 4rem) / 24);
+  }
+
+  @media (max-width: 639px) {
+    .lead {
+      /* スマホ: 1行約24文字 */
+      font-size: calc((100vw - 4rem) / 24);
+    }
   }
 
   .btn-primary {
@@ -177,15 +193,26 @@
     }
   }
 
-  /* article-prose 内の見出しもタグサイズを優先 */
+  /* article-prose 内の h1 / h2 もパネル見出しと同じ字号 */
   .content-panel .article-prose h1 {
-    @apply text-[36px] leading-snug;
+    @apply leading-snug;
   }
 
   .content-panel .article-prose h2 {
-    @apply mt-8 border-0 leading-snug text-white sm:text-2xl;
+    @apply mt-8 border-0 leading-snug text-white;
     background-color: var(--g8-h2-bg);
-    font-size: calc((100vw - 5.5rem) / 18);
+  }
+
+  .content-panel .article-prose h1,
+  .content-panel .article-prose h2 {
+    font-size: calc((100vw - 4rem) / 18);
+  }
+
+  @container (min-width: 640px) {
+    .content-panel .article-prose h1,
+    .content-panel .article-prose h2 {
+      font-size: calc(100cqw / 32);
+    }
   }
 
   .content-panel .article-prose h3 {
@@ -206,6 +233,14 @@
 
   .article-last-updated time {
     @apply font-semibold text-[#555];
+  }
+
+  .article-guide-thumb-wrap {
+    @apply mt-3 w-full;
+  }
+
+  .article-guide-thumb {
+    @apply aspect-video w-full rounded-sm border border-[var(--g8-border)] bg-[#0d1528] object-cover;
   }
 
   .skip-link {
@@ -1065,6 +1100,25 @@
     @apply font-bold text-[#9a4f00];
   }
 
+  /** スキル／スペシャル育成コスト（レベル列・数値はセル中央） */
+  .wiki-table.wiki-table-level-cost th,
+  .wiki-table.wiki-table-level-cost td {
+    @apply px-1.5 py-2 text-center align-middle text-[13px] tabular-nums sm:px-2;
+  }
+
+  .wiki-table.wiki-table-level-cost th[scope='row'] {
+    @apply whitespace-nowrap bg-[#f7f9fc] font-bold text-[var(--g8-text)];
+  }
+
+  .article-prose .wiki-table.wiki-table-level-cost th,
+  .article-prose .wiki-table.wiki-table-level-cost td {
+    @apply align-middle text-center;
+  }
+
+  .wiki-table-level-cost thead th[scope='col']:not(:first-child) {
+    @apply min-w-[2rem] sm:min-w-[2.25rem];
+  }
+
   /** 連勝ボーナス・トロフィー帯（横並び・コンパクト） */
   .wiki-table.wiki-table-streak-bonus {
     @apply w-max max-w-none text-xs sm:text-[13px];
@@ -1245,26 +1299,8 @@
       radial-gradient(circle at 100% 0%, rgba(255, 120, 0, 0.15), transparent 40%);
   }
 
-  .wiki-season-beta-memorial__head {
-    @apply relative m-0 flex justify-center;
-  }
-
-  .wiki-season-beta-memorial__select {
-    @apply w-auto max-w-full cursor-pointer rounded-lg border border-[#ffb11b]/45 bg-[#1a1410] px-3 py-1.5 text-center text-sm font-bold text-[#ffd89a] sm:text-base;
-    font-family: 'Quicksand', sans-serif;
-    box-shadow: inset 0 0 0 1px rgba(255, 200, 100, 0.1);
-  }
-
-  .wiki-season-beta-memorial__select:focus-visible {
-    @apply outline-2 outline-offset-2 outline-[var(--color-focus)];
-  }
-
-  .wiki-season-beta-panel.is-hidden {
-    @apply hidden;
-  }
-
   .wiki-season-beta-memorial__period {
-    @apply relative mt-2 mb-0 text-center text-sm text-[#d8d0c0] sm:text-[0.95rem];
+    @apply relative mt-0 mb-0 text-center text-sm text-[#d8d0c0] sm:text-[0.95rem];
   }
 
   .wiki-season-beta-memorial__period-label {

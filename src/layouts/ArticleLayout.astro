@@ -2,6 +2,7 @@
 import BaseLayout from './BaseLayout.astro';
 import WikiLayout from './WikiLayout.astro';
 import LastUpdated from '../components/article/LastUpdated.astro';
+import GuideArticleThumbnail from '../components/article/GuideArticleThumbnail.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
 import CommentsSection from '../components/comments/CommentsSection';
 import { articleId, guidesIndexPath } from '../lib/paths';
@@ -63,6 +64,7 @@ const guideItems = await getGuidesSortedByUpdate(game);
           </nav>
           <h1 class="page-title">{title}</h1>
           <LastUpdated date={updatedAt} publishedAt={publishedAt} />
+          <GuideArticleThumbnail game={game} slug={slug} title={title} />
           {showLead && <p class="lead">{description}</p>}
         </header>
 

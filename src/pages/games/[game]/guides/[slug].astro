@@ -1,7 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
 import ArticleLayout from '../../../../layouts/ArticleLayout.astro';
-import { BETA_RANK3_DECK_TOC } from '../../../../lib/betaRank3DeckToc';
 import { BETA_RANKING_TROPHY_GUIDE_TOC } from '../../../../lib/betaRankingTrophyGuideToc';
 import { BETA_TEST_GUIDE_TOC } from '../../../../lib/betaTestGuideToc';
 
@@ -20,11 +19,7 @@ const inPageToc =
     ? BETA_TEST_GUIDE_TOC
     : entry.id === 'beta-ranking-first-place-retrospective'
       ? BETA_RANKING_TROPHY_GUIDE_TOC
-      : entry.id === 'beta-rank3-deck-report' ||
-          entry.id === 'ranking-deck-zaphiel-murasame-leonis' ||
-          entry.id === 'ranking-deck-noel-zaphiel-alfard'
-        ? BETA_RANK3_DECK_TOC
-        : undefined;
+      : undefined;
 ---
 
 <ArticleLayout

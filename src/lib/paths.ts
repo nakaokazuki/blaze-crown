@@ -26,6 +26,10 @@ export function guidePath(game: string, slug: string): string {
   return `/games/${game}/guides/${slug}/`;
 }
 
+export function draftGuidePath(slug: string): string {
+  return `/drafts/${slug}/`;
+}
+
 /** Supabase / API 用の記事 ID */
 export function articleId(game: string, slug: string): string {
   return `${game}/guides/${slug}`;
