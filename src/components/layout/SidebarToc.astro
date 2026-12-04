@@ -15,17 +15,17 @@ const links = [
 ];
 ---
 
-<nav class="toc-002" aria-label="目次">
-  <div>目次</div>
-  <ol>
+<nav class="bg_index" aria-label="目次">
+  <h2>目次</h2>
+  <ul>
     {
       links.map((link) => (
         <li>
           <a href={link.href} class:list={[{ 'is-current': current === link.id }]}>
-            {link.label}
+            ▼{link.label}
           </a>
         </li>
       ))
     }
-  </ol>
+  </ul>
 </nav>

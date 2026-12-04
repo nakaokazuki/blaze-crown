@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { guidePath } from '../../lib/paths';
 import { guideThumbSrc } from '../../lib/guideThumb';
 import { guideHubListTopic, type HubListTopic } from '../../lib/guideListTopic';
+import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   game: string;
@@ -21,16 +22,26 @@ const dateFormat: Intl.DateTimeFormatOptions = {
   timeZone: 'Asia/Tokyo',
 };
 
+type GuideEntry = CollectionEntry<'guides'>;
+
 const guides = (await getCollection('guides'))
   .filter((g) => g.data.game === game)
   .sort((a, b) => b.data.updatedAt.valueOf() - a.data.updatedAt.valueOf());
 
-function guidesForTopic(topic: HubListTopic) {
-  return guides.filter((g) => guideHubListTopic(g) === topic).slice(0, limit);
+function guidesForTopic(topic: HubListTopic): GuideEntry[] {
+  return guides.filter((g) => guideHubListTopic(g) === topic);
+}
+
+function chunkGuides(items: GuideEntry[], size: number): GuideEntry[][] {
+  if (items.length === 0) return [];
+  const pages: GuideEntry[][] = [];
+  for (let i = 0; i < items.length; i += size) {
+    pages.push(items.slice(i, i + size));
+  }
+  return pages;
 }
 
 const hasAny = guides.length > 0;
-const defaultGuides = guidesForTopic(DEFAULT_TOPIC);
 ---
 
 {
@@ -41,7 +52,7 @@ const defaultGuides = guidesForTopic(DEFAULT_TOPIC);
       <div class="wiki-hub-topic-filter" role="tablist" aria-label="記事の種類">
         {
           TOPICS.map((topic) => {
-            const count = guides.filter((g) => guideHubListTopic(g) === topic).length;
+            const count = guidesForTopic(topic).length;
             return (
               <button
                 type="button"
@@ -61,7 +72,9 @@ const defaultGuides = guidesForTopic(DEFAULT_TOPIC);
       {
         TOPICS.map((topic) => {
           const topicGuides = guidesForTopic(topic);
+          const pages = chunkGuides(topicGuides, limit);
           const isDefault = topic === DEFAULT_TOPIC;
+          const hasPager = pages.length > 1;
           return (
             <div
               class="wiki-hub-topic-panel"
@@ -73,40 +86,73 @@ const defaultGuides = guidesForTopic(DEFAULT_TOPIC);
                 topicGuides.length === 0 ? (
                   <p class="wiki-hub-topic-empty">このカテゴリの記事はまだありません。</p>
                 ) : (
-                  <ul class="wiki-hub-guide-grid">
+                  <div class="wiki-hub-guide-pages" data-guide-pages>
                     {
-                      topicGuides.map((guide) => {
-                        const href = guidePath(game, guide.id);
-                        const thumbSrc = guideThumbSrc(game, guide.id);
-                        const updatedLabel = guide.data.updatedAt.toLocaleDateString(
-                          'ja-JP',
-                          dateFormat,
-                        );
-                        return (
-                          <li>
-                            <a href={href} class="wiki-hub-guide-card">
-                              <img
-                                src={thumbSrc}
-                                alt=""
-                                width={640}
-                                height={360}
-                                class="wiki-hub-guide-thumb"
-                                loading="lazy"
-                                decoding="async"
-                              />
-                              <p class="wiki-hub-guide-title">{guide.data.title}</p>
-                              <p class="wiki-hub-guide-date">
-                                <span class="wiki-hub-guide-date-label">更新:</span>{' '}
-                                <time datetime={guide.data.updatedAt.toISOString()}>
-                                  {updatedLabel}
-                                </time>
-                              </p>
-                            </a>
-                          </li>
-                        );
-                      })
+                      pages.map((pageGuides, pageIndex) => (
+                        <div
+                          class="wiki-hub-guide-page"
+                          data-guide-page={String(pageIndex)}
+                          hidden={pageIndex !== 0}
+                        >
+                          <ul class="wiki-hub-guide-grid">
+                            {
+                              pageGuides.map((guide) => {
+                                const href = guidePath(game, guide.id);
+                                const thumbSrc = guideThumbSrc(game, guide.id);
+                                const updatedLabel = guide.data.updatedAt.toLocaleDateString(
+                                  'ja-JP',
+                                  dateFormat,
+                                );
+                                return (
+                                  <li>
+                                    <a href={href} class="wiki-hub-guide-card">
+                                      <img
+                                        src={thumbSrc}
+                                        alt=""
+                                        width={640}
+                                        height={360}
+                                        class="wiki-hub-guide-thumb"
+                                        loading="lazy"
+                                        decoding="async"
+                                      />
+                                      <p class="wiki-hub-guide-title">{guide.data.title}</p>
+                                      <p class="wiki-hub-guide-date">
+                                        <span class="wiki-hub-guide-date-label">更新:</span>{' '}
+                                        <time datetime={guide.data.updatedAt.toISOString()}>
+                                          {updatedLabel}
+                                        </time>
+                                      </p>
+                                    </a>
+                                  </li>
+                                );
+                              })
+                            }
+                          </ul>
+                        </div>
+                      ))
                     }
-                  </ul>
+                    {
+                      hasPager && (
+                        <nav class="wiki-side-guide-pager" aria-label="攻略記事一覧のページ">
+                          {
+                            pages.map((_, pageIndex) => (
+                              <button
+                                type="button"
+                                class:list={[
+                                  'wiki-side-guide-pager-btn',
+                                  { 'is-active': pageIndex === 0 },
+                                ]}
+                                data-guide-pager={pageIndex}
+                                aria-current={pageIndex === 0 ? 'page' : undefined}
+                              >
+                                {pageIndex + 1}
+                              </button>
+                            ))
+                          }
+                        </nav>
+                      )
+                    }
+                  </div>
                 )
               }
             </div>
@@ -125,6 +171,42 @@ const defaultGuides = guidesForTopic(DEFAULT_TOPIC);
         const buttons = root.querySelectorAll<HTMLButtonElement>('[data-topic]');
         const panels = root.querySelectorAll<HTMLElement>('[data-topic-panel]');
 
+        function setGuidePage(panel: HTMLElement, pageIndex: number) {
+          const wrap = panel.querySelector<HTMLElement>('[data-guide-pages]');
+          if (!wrap) return;
+          const pages = wrap.querySelectorAll<HTMLElement>('[data-guide-page]');
+          const pagerBtns = wrap.querySelectorAll<HTMLButtonElement>('[data-guide-pager]');
+          const max = pages.length - 1;
+          const current = Math.max(0, Math.min(pageIndex, max));
+          panel.dataset.guidePage = String(current);
+          pages.forEach((page) => {
+            const idx = Number(page.dataset.guidePage);
+            page.hidden = idx !== current;
+          });
+          pagerBtns.forEach((btn) => {
+            const p = Number(btn.dataset.guidePager);
+            const active = p === current;
+            btn.classList.toggle('is-active', active);
+            if (active) btn.setAttribute('aria-current', 'page');
+            else btn.removeAttribute('aria-current');
+          });
+        }
+
+        function resetGuidePage(panel: HTMLElement) {
+          setGuidePage(panel, 0);
+        }
+
+        panels.forEach((panel) => {
+          const wrap = panel.querySelector<HTMLElement>('[data-guide-pages]');
+          if (!wrap) return;
+          wrap.querySelectorAll<HTMLButtonElement>('[data-guide-pager]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              setGuidePage(panel, Number(btn.dataset.guidePager));
+            });
+          });
+          resetGuidePage(panel);
+        });
+
         const activate = (topic: string) => {
           buttons.forEach((btn) => {
             const active = btn.dataset.topic === topic;
@@ -134,6 +216,7 @@ const defaultGuides = guidesForTopic(DEFAULT_TOPIC);
           panels.forEach((panel) => {
             const show = panel.dataset.topicPanel === topic;
             panel.hidden = !show;
+            if (show) resetGuidePage(panel);
           });
         };
 

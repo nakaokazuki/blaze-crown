@@ -14,15 +14,15 @@ const defaultItems: InPageTocItem[] = [
 const { items = defaultItems } = Astro.props;
 ---
 
-<nav class="toc-002 mt-2" aria-label="目次">
-  <div>目次</div>
-  <ol>
+<nav class="bg_index" aria-label="目次">
+  <h2>目次</h2>
+  <ul>
     {
       items.map((item) => (
         <li>
-          <a href={item.href}>{item.label}</a>
+          <a href={item.href}>▼{item.label}</a>
         </li>
       ))
     }
-  </ol>
+  </ul>
 </nav>

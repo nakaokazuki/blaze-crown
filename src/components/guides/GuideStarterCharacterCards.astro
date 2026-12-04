@@ -1,0 +1,17 @@
+---
+import CharacterGrid from '../characters/CharacterGrid.astro';
+import { loadCharacters } from '../../lib/characters';
+
+interface Props {
+  slugs: string[];
+  game?: string;
+}
+
+const { slugs, game = 'blaze-crown' } = Astro.props;
+const all = loadCharacters(game);
+const characters = slugs
+  .map((slug) => all.find((c) => c.slug === slug))
+  .filter((c) => c != null);
+---
+
+<CharacterGrid characters={characters} game={game} variant="compact" />
