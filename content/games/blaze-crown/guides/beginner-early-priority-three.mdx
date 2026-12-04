@@ -1,0 +1,110 @@
+---
+title: 初心者が最初にやるべきこと3選｜序盤の優先順位・バトルのコツ
+game: blaze-crown
+category: guide
+tags: [beginner, guide, growth, farming]
+publishedAt: 2026-12-04
+updatedAt: 2026-12-04T19:05:00+09:00
+description: ブレイズクラウン（BLAZE CROWN）の序盤で優先すべき行動を3つに整理。編成・アリーナ・育成の順と、倒す順番・エナジー管理・スペシャル条件などのバトルのコツを非公式にまとめ。
+showLead: false
+featured: false
+related: [beta-test-guide, bronze-orb-acquisition-guide, skill-card-special-growth-guide]
+listTopic: 攻略
+---
+
+import GuideStarterCharacterCards from '../../../../src/components/guides/GuideStarterCharacterCards.astro';
+import GuideSkillExampleCards from '../../../../src/components/guides/GuideSkillExampleCards.astro';
+
+**BLAZE CROWN**ではキャラやスキルカード、スペシャルの育成が重要です。育成に必要となるアイテムは手に入りにくいものもあり、序盤の育成には注意が必要です。この記事では初心者に向けた気をつけること、やるべきことをまとめます。
+
+<h2 id="beginner-priority-do">最初にやるべきこと</h2>
+
+<h3 id="beginner-step-roster">1. キャラの編成</h3>
+
+最初のバトルで使用するデッキを選択します。どのキャラにしたらいいか迷う人は、公式でも紹介されている**ダン・ルミナ・フレイ**のデッキがおすすめです。
+
+<GuideStarterCharacterCards slugs={['dan', 'lumina', 'frei']} />
+
+最初から強いデッキを使いたい人は、[キャラTier表（下書き）](/drafts/character-tier-list/)を参考にしてみてください。
+
+<h3 id="beginner-step-arena">2. アリーナでバトル</h3>
+
+実際にバトルすることによって、自分に合ってるキャラや好きなキャラが見つかってきます。どんどんプレイしていきましょう！
+
+また、アリーナでバトルすることによって、育成に必要な**コイン**・**オーブ**を入手することができます。
+
+<h3 id="beginner-step-growth">3. キャラ、スキルカード、スペシャルの育成</h3>
+
+バトルで勝利するには、**キャラ**・**スキルカード**・**スペシャル**の育成が重要です。
+まずはバトルへの影響が大きいキャラのレベルを上げることをお勧めします。
+
+<h2 id="beginner-battle-tips">バトルのコツ</h2>
+
+<h3 id="beginner-battle-kill-order">倒す順番を決める</h3>
+
+苦手なキャラが相手の構成にいる場合は、優先的に倒すとバトルを有利に進められます。
+
+ターンが経過するごとにダメージが増加するスキルカードやスペシャルを持つキャラを、序盤に倒すことも重要です。
+
+<GuideSkillExampleCards
+  skills={[
+    { char: 'lumina', name: 'フォーチュンカード' },
+    { char: 'frei', name: 'アベンジャー' },
+    { char: 'frei', name: 'リベンジソード' },
+  ]}
+/>
+
+<h3 id="beginner-battle-energy">エナジー管理を徹底する</h3>
+
+ターンごとに獲得できるエナジー数は変化します。
+保有できるエナジーは最大**12**なので、超えて無駄にしないように注意しましょう。
+
+<div class="wiki-table-scroll">
+  <table class="wiki-table wiki-recruit-table wiki-table-level-cost">
+    <thead>
+      <tr>
+        <th scope="col">ターン</th>
+        <th scope="col">1</th>
+        <th scope="col">2</th>
+        <th scope="col">3</th>
+        <th scope="col">4</th>
+        <th scope="col">5</th>
+        <th scope="col">6</th>
+        <th scope="col">7</th>
+        <th scope="col">8</th>
+        <th scope="col">9</th>
+        <th scope="col">10</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">回復量</th>
+        <td>5</td>
+        <td>4</td>
+        <td>4</td>
+        <td>4</td>
+        <td>4</td>
+        <td>4</td>
+        <td>4</td>
+        <td>6</td>
+        <td>6</td>
+        <td>6</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+エナジーを獲得できるスキルカードやスペシャルがあります。それぞれ獲得できるエナジー数は異なるため注意が必要です。
+
+<GuideSkillExampleCards
+  skills={[
+    { char: 'lumina', name: 'フォーチュンカード' },
+    { char: 'fangtian', name: 'パワーチャージ' },
+    { char: 'suzu', name: '招き猫' },
+    { char: 'zaphiel', name: 'グランドバジェット' },
+  ]}
+/>
+
+<h3 id="beginner-battle-special">スペシャルの条件を意識する</h3>
+
+キャラによってスペシャル解放の条件が異なります。スペシャルは非常に強力なため、相手のスペシャルを解放しないで立ち回りつつ、自分のスペシャルを解放することが重要です。

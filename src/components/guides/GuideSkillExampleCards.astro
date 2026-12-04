@@ -1,0 +1,49 @@
+---
+import { characterSkillHref } from '../../lib/characterSkillAnchor';
+import { getSkillImageSrc } from '../../lib/characterSkillImage';
+
+interface SkillExample {
+  char: string;
+  name: string;
+}
+
+interface Props {
+  skills: SkillExample[];
+  game?: string;
+}
+
+const { skills, game = 'blaze-crown' } = Astro.props;
+---
+
+<ul class="wiki-tier-char-grid wiki-guide-skill-chip-grid not-prose" aria-label="スキル例">
+  {
+    skills.map((skill) => {
+      const href = characterSkillHref(game, skill.char, skill.name);
+      const imageSrc = getSkillImageSrc(skill.name);
+      return (
+        <li>
+          <a href={href} class="wiki-tier-char-chip">
+            <div class="wiki-tier-char-chip-portrait">
+              {
+                imageSrc ? (
+                  <img
+                    src={imageSrc}
+                    alt=""
+                    width={88}
+                    height={88}
+                    class="wiki-tier-char-chip-img"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <div class="wiki-tier-char-chip-img wiki-tier-char-chip-img--empty" aria-hidden="true" />
+                )
+              }
+            </div>
+            <span class="wiki-tier-char-chip-name">{skill.name}</span>
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>

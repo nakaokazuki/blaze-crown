@@ -1,17 +1,49 @@
 ---
-import CharacterGrid from '../characters/CharacterGrid.astro';
+import CharacterTierChip from '../characters/CharacterTierChip.astro';
+import DeckFormationGrid from './DeckFormationGrid.astro';
 import { loadCharacters } from '../../lib/characters';
+
+type FormationRows = [(string | null)[], (string | null)[], (string | null)[]];
 
 interface Props {
   slugs: string[];
+  /** チップ表示するキャラ（省略時は slugs すべて） */
+  chipSlugs?: string[];
+  /** 3×3 マスへの配置（省略時は slugs を斜め3マスに配置） */
+  formation?: FormationRows;
   game?: string;
 }
 
-const { slugs, game = 'blaze-crown' } = Astro.props;
+const { slugs, chipSlugs, formation: formationProp, game = 'blaze-crown' } = Astro.props;
+
 const all = loadCharacters(game);
-const characters = slugs
+
+const chipSlugList = chipSlugs ?? slugs;
+const chipCharacters = chipSlugList
   .map((slug) => all.find((c) => c.slug === slug))
   .filter((c) => c != null);
+
+function defaultFormation(deckSlugs: string[]): FormationRows {
+  const [first, second, third] = deckSlugs;
+  return [
+    [first ?? null, null, null],
+    [null, second ?? null, null],
+    [null, null, third ?? null],
+  ];
+}
+
+const formation = formationProp ?? defaultFormation(slugs);
 ---
 
-<CharacterGrid characters={characters} game={game} variant="compact" />
+<div class="wiki-starter-deck-layout not-prose">
+  <ul class="wiki-starter-deck-chips" aria-label="おすすめキャラ">
+    {
+      chipCharacters.map((c) => (
+        <li>
+          <CharacterTierChip character={c} game={game} showUsage={false} />
+        </li>
+      ))
+    }
+  </ul>
+  <DeckFormationGrid rows={formation} game={game} labelsOnly sideLabel="敵側" />
+</div>
