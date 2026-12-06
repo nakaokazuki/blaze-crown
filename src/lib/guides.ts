@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import { loadCharacters, type Character } from './characters';
+import { guideSidebarListTopic, type SidebarListTopic } from './guideListTopic';
 import { characterPath, guidePath } from './paths';
 
 export type GuideListItem = {
@@ -9,6 +10,7 @@ export type GuideListItem = {
   publishedAt: Date;
   updatedAt: Date;
   description?: string;
+  listTopic: SidebarListTopic;
 };
 
 function toListItem(g: Awaited<ReturnType<typeof getCollection<'guides'>>>[number]): GuideListItem {
@@ -19,6 +21,7 @@ function toListItem(g: Awaited<ReturnType<typeof getCollection<'guides'>>>[numbe
     publishedAt: g.data.publishedAt,
     updatedAt: g.data.updatedAt,
     description: g.data.description,
+    listTopic: guideSidebarListTopic(g),
   };
 }
 
@@ -32,6 +35,7 @@ function characterToListItem(game: string, c: Character): GuideListItem {
     publishedAt,
     updatedAt: publishedAt,
     description: c.detail,
+    listTopic: 'キャラ評価',
   };
 }
 

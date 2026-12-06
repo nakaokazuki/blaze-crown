@@ -4,7 +4,7 @@ game: blaze-crown
 category: guide
 tags: [beginner, guide, growth, farming]
 publishedAt: 2026-12-04
-updatedAt: 2026-12-04T19:05:00+09:00
+updatedAt: 2026-12-06T23:40:00+09:00
 description: ブレイズクラウン（BLAZE CROWN）の序盤で優先すべき行動を3つに整理。編成・アリーナ・育成の順と、倒す順番・エナジー管理・スペシャル条件などのバトルのコツを非公式にまとめ。
 showLead: false
 featured: false
@@ -23,7 +23,14 @@ import GuideSkillExampleCards from '../../../../src/components/guides/GuideSkill
 
 最初のバトルで使用するデッキを選択します。どのキャラにしたらいいか迷う人は、公式でも紹介されている**ダン・ルミナ・フレイ**のデッキがおすすめです。
 
-<GuideStarterCharacterCards slugs={['dan', 'lumina', 'frei']} />
+<GuideStarterCharacterCards
+  slugs={['dan', 'lumina', 'frei']}
+  formation={[
+    [null, null, 'dan'],
+    [null, 'lumina', 'frei'],
+    [null, null, null],
+  ]}
+/>
 
 最初から強いデッキを使いたい人は、[キャラTier表（下書き）](/drafts/character-tier-list/)を参考にしてみてください。
 

@@ -1,0 +1,51 @@
+---
+import CharacterHpRankGrid from '../characters/CharacterHpRankGrid.astro';
+import CharacterTierChip from '../characters/CharacterTierChip.astro';
+import { loadCharacters } from '../../lib/characters';
+import { getCharacterStatRankings } from '../../lib/characterStatRankings';
+
+interface Props {
+  game?: string;
+}
+
+const { game = 'blaze-crown' } = Astro.props;
+const spdRows = getCharacterStatRankings(game, 'SPD');
+const characters = loadCharacters(game);
+const characterBySlug = new Map(characters.map((c) => [c.slug, c]));
+
+type RankTone = 's' | 'a' | 'b' | 'c';
+
+function rankTone(rank: number): RankTone {
+  if (rank === 1) return 's';
+  if (rank === 2) return 'a';
+  if (rank === 3) return 'b';
+  return 'c';
+}
+---
+
+<h3 id="stat-rank-hp">HPランキング</h3>
+<CharacterHpRankGrid game={game} showHp />
+
+<h3 id="stat-rank-spd">SPDランキング</h3>
+<ol class="wiki-stat-rank-grid not-prose" aria-label="SPDランキング">
+  {
+    spdRows.map((row) => {
+      const character = characterBySlug.get(row.slug);
+      if (!character) return null;
+      const tone = rankTone(row.rank);
+      return (
+        <li class:list={['wiki-stat-rank-item', `wiki-stat-rank-item--${tone}`]}>
+          <p class="wiki-stat-rank-label">
+            <span class="wiki-stat-rank-label-main">{row.rank}位</span>
+          </p>
+          <CharacterTierChip
+            character={character}
+            game={game}
+            showUsage
+            usageLabel={`SPD ${row.value}`}
+          />
+        </li>
+      );
+    })
+  }
+</ol>

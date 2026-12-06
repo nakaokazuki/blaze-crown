@@ -1,0 +1,65 @@
+---
+import CharacterTierChip from './CharacterTierChip.astro';
+import { loadCharacters } from '../../lib/characters';
+import { getCharacterStatRankings } from '../../lib/characterStatRankings';
+
+interface Props {
+  game?: string;
+  /** true のときカード下に HP 数値を表示 */
+  showHp?: boolean;
+  /** false のとき順位ラベルを出さない（並びは HP 順のまま） */
+  showRank?: boolean;
+  class?: string;
+}
+
+const {
+  game = 'blaze-crown',
+  showHp = false,
+  showRank = true,
+  class: className = '',
+} = Astro.props;
+const rows = getCharacterStatRankings(game, 'HP');
+const characters = loadCharacters(game);
+const characterBySlug = new Map(characters.map((c) => [c.slug, c]));
+
+type RankTone = 's' | 'a' | 'b' | 'c';
+
+function rankTone(rank: number): RankTone {
+  if (rank === 1) return 's';
+  if (rank === 2) return 'a';
+  if (rank === 3) return 'b';
+  return 'c';
+}
+---
+
+<ol class:list={['wiki-stat-rank-grid', 'not-prose', className]} aria-label="キャラ一覧（HP順）">
+  {
+    rows.map((row) => {
+      const character = characterBySlug.get(row.slug);
+      if (!character?.published) return null;
+      const tone = rankTone(row.rank);
+      return (
+        <li
+          class:list={[
+            'wiki-stat-rank-item',
+            showRank && `wiki-stat-rank-item--${tone}`,
+          ]}
+        >
+          {
+            showRank ? (
+              <p class="wiki-stat-rank-label">
+                <span class="wiki-stat-rank-label-main">{row.rank}位</span>
+              </p>
+            ) : null
+          }
+          <CharacterTierChip
+            character={character}
+            game={game}
+            showUsage={showHp}
+            usageLabel={showHp ? `HP ${row.value}` : undefined}
+          />
+        </li>
+      );
+    })
+  }
+</ol>

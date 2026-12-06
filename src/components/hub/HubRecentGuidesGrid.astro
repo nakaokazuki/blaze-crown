@@ -1,9 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
-import { guidePath } from '../../lib/paths';
+import { loadCharacters } from '../../lib/characters';
+import { getGuidesSortedByUpdate, type GuideListItem } from '../../lib/guides';
 import { guideThumbSrc } from '../../lib/guideThumb';
-import { guideHubListTopic, type HubListTopic } from '../../lib/guideListTopic';
-import type { CollectionEntry } from 'astro:content';
+import {
+  SIDEBAR_LIST_TOPICS,
+  sidebarTopicSortRank,
+  type SidebarListTopic,
+} from '../../lib/guideListTopic';
 
 interface Props {
   game: string;
@@ -12,8 +15,8 @@ interface Props {
 
 const { game, limit = 6 } = Astro.props;
 
-const TOPICS: HubListTopic[] = ['攻略', '記録', 'お知らせ'];
-const DEFAULT_TOPIC: HubListTopic = '攻略';
+const TOPICS = SIDEBAR_LIST_TOPICS;
+const DEFAULT_TOPIC: SidebarListTopic = '攻略';
 
 const dateFormat: Intl.DateTimeFormatOptions = {
   year: 'numeric',
@@ -22,26 +25,40 @@ const dateFormat: Intl.DateTimeFormatOptions = {
   timeZone: 'Asia/Tokyo',
 };
 
-type GuideEntry = CollectionEntry<'guides'>;
+const allItems = await getGuidesSortedByUpdate(game);
+const characters = loadCharacters(game);
+const characterImageBySlug = new Map(
+  characters.filter((c) => c.published).map((c) => [c.slug, c.imageSrc]),
+);
 
-const guides = (await getCollection('guides'))
-  .filter((g) => g.data.game === game)
-  .sort((a, b) => b.data.updatedAt.valueOf() - a.data.updatedAt.valueOf());
-
-function guidesForTopic(topic: HubListTopic): GuideEntry[] {
-  return guides.filter((g) => guideHubListTopic(g) === topic);
+function itemsForTopic(topic: SidebarListTopic): GuideListItem[] {
+  return allItems
+    .filter((item) => item.listTopic === topic)
+    .sort((a, b) => {
+      const rankDiff = sidebarTopicSortRank(topic, a.slug) - sidebarTopicSortRank(topic, b.slug);
+      if (rankDiff !== 0) return rankDiff;
+      return b.updatedAt.valueOf() - a.updatedAt.valueOf();
+    });
 }
 
-function chunkGuides(items: GuideEntry[], size: number): GuideEntry[][] {
+function chunkItems(items: GuideListItem[], size: number): GuideListItem[][] {
   if (items.length === 0) return [];
-  const pages: GuideEntry[][] = [];
+  const pages: GuideListItem[][] = [];
   for (let i = 0; i < items.length; i += size) {
     pages.push(items.slice(i, i + size));
   }
   return pages;
 }
 
-const hasAny = guides.length > 0;
+function thumbFor(item: GuideListItem): string {
+  if (item.slug.startsWith('character-')) {
+    const characterSlug = item.slug.slice('character-'.length);
+    return characterImageBySlug.get(characterSlug) ?? guideThumbSrc(game, item.slug);
+  }
+  return guideThumbSrc(game, item.slug);
+}
+
+const hasAny = allItems.length > 0;
 ---
 
 {
@@ -52,7 +69,7 @@ const hasAny = guides.length > 0;
       <div class="wiki-hub-topic-filter" role="tablist" aria-label="記事の種類">
         {
           TOPICS.map((topic) => {
-            const count = guidesForTopic(topic).length;
+            const count = itemsForTopic(topic).length;
             return (
               <button
                 type="button"
@@ -71,8 +88,8 @@ const hasAny = guides.length > 0;
 
       {
         TOPICS.map((topic) => {
-          const topicGuides = guidesForTopic(topic);
-          const pages = chunkGuides(topicGuides, limit);
+          const topicItems = itemsForTopic(topic);
+          const pages = chunkItems(topicItems, limit);
           const isDefault = topic === DEFAULT_TOPIC;
           const hasPager = pages.length > 1;
           return (
@@ -83,12 +100,12 @@ const hasAny = guides.length > 0;
               hidden={!isDefault}
             >
               {
-                topicGuides.length === 0 ? (
+                topicItems.length === 0 ? (
                   <p class="wiki-hub-topic-empty">このカテゴリの記事はまだありません。</p>
                 ) : (
                   <div class="wiki-hub-guide-pages" data-guide-pages>
                     {
-                      pages.map((pageGuides, pageIndex) => (
+                      pages.map((pageItems, pageIndex) => (
                         <div
                           class="wiki-hub-guide-page"
                           data-guide-page={String(pageIndex)}
@@ -96,16 +113,15 @@ const hasAny = guides.length > 0;
                         >
                           <ul class="wiki-hub-guide-grid">
                             {
-                              pageGuides.map((guide) => {
-                                const href = guidePath(game, guide.id);
-                                const thumbSrc = guideThumbSrc(game, guide.id);
-                                const updatedLabel = guide.data.updatedAt.toLocaleDateString(
+                              pageItems.map((item) => {
+                                const thumbSrc = thumbFor(item);
+                                const updatedLabel = item.updatedAt.toLocaleDateString(
                                   'ja-JP',
                                   dateFormat,
                                 );
                                 return (
                                   <li>
-                                    <a href={href} class="wiki-hub-guide-card">
+                                    <a href={item.href} class="wiki-hub-guide-card">
                                       <img
                                         src={thumbSrc}
                                         alt=""
@@ -115,10 +131,10 @@ const hasAny = guides.length > 0;
                                         loading="lazy"
                                         decoding="async"
                                       />
-                                      <p class="wiki-hub-guide-title">{guide.data.title}</p>
+                                      <p class="wiki-hub-guide-title">{item.title}</p>
                                       <p class="wiki-hub-guide-date">
                                         <span class="wiki-hub-guide-date-label">更新:</span>{' '}
-                                        <time datetime={guide.data.updatedAt.toISOString()}>
+                                        <time datetime={item.updatedAt.toISOString()}>
                                           {updatedLabel}
                                         </time>
                                       </p>
@@ -133,7 +149,7 @@ const hasAny = guides.length > 0;
                     }
                     {
                       hasPager && (
-                        <nav class="wiki-side-guide-pager" aria-label="攻略記事一覧のページ">
+                        <nav class="wiki-side-guide-pager" aria-label="記事一覧のページ">
                           {
                             pages.map((_, pageIndex) => (
                               <button

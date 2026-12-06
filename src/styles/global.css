@@ -336,6 +336,10 @@
     @apply p-0;
   }
 
+  .wiki-side-guide-topic-head {
+    @apply m-0 border-b-2 border-[#222] bg-transparent px-3 py-2 text-sm font-bold tracking-wide text-[var(--g8-text)];
+  }
+
   .wiki-side-guide-list {
     @apply list-none p-0;
   }
@@ -454,6 +458,83 @@
   .wiki-home-empty {
     @apply text-center text-sm text-white/80;
   }
+
+  .wiki-stat-rank-note {
+    @apply mb-4 text-sm text-[var(--g8-text-muted)];
+  }
+
+  .wiki-stat-rank-grid {
+    @apply m-0 mb-8 grid list-none grid-cols-5 gap-x-2 gap-y-5 p-0 sm:gap-x-3 sm:gap-y-6;
+  }
+
+  .wiki-stat-rank-item {
+    @apply flex min-w-0 flex-col items-center;
+  }
+
+  .wiki-stat-rank-item .wiki-tier-char-chip {
+    @apply w-full max-w-none;
+  }
+
+  .wiki-stat-rank-label {
+    @apply m-0 mb-1.5 inline-flex flex-wrap items-baseline justify-center gap-x-1 gap-y-0 border-0 bg-transparent p-0 pb-1 font-bold;
+    border-bottom: 2px solid var(--g8-border-light);
+  }
+
+  /* 1位=金 / 2位=銀 / 3位=銅 / 4位以降=黒 */
+  .wiki-stat-rank-item--s .wiki-stat-rank-label {
+    border-bottom-color: #c9a227;
+  }
+
+  .wiki-stat-rank-item--a .wiki-stat-rank-label {
+    border-bottom-color: #9aa3ad;
+  }
+
+  .wiki-stat-rank-item--b .wiki-stat-rank-label {
+    border-bottom-color: #b87333;
+  }
+
+  .wiki-stat-rank-item--c .wiki-stat-rank-label {
+    border-bottom-color: #222222;
+  }
+
+  .wiki-stat-rank-label-main {
+    @apply text-xl font-black leading-none tracking-tight sm:text-2xl;
+  }
+
+  .wiki-stat-rank-item--s .wiki-stat-rank-label-main {
+    background: linear-gradient(
+      125deg,
+      #6b3d00 0%,
+      #c9a227 45%,
+      #ffd966 70%,
+      #9a4200 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .wiki-stat-rank-item--a .wiki-stat-rank-label-main {
+    background: linear-gradient(125deg, #5c6570 0%, #b0b8c1 45%, #e8ecf0 70%, #7a8490 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .wiki-stat-rank-item--b .wiki-stat-rank-label-main {
+    background: linear-gradient(125deg, #6b3a14 0%, #b87333 45%, #e0a060 70%, #8a4a1a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .wiki-stat-rank-item--c .wiki-stat-rank-label-main {
+    background: linear-gradient(125deg, #111111 0%, #333333 55%, #555555 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
 
   .wiki-home-article-list {
     @apply m-0 flex list-none flex-col gap-5 p-0;
@@ -824,11 +905,11 @@
   }
 
   .wiki-char-card-type {
-    @apply mt-0.5 text-[11px] leading-snug text-[var(--g8-text-muted)];
+    @apply mt-0.5 text-[13px] leading-snug text-[var(--g8-text-muted)];
   }
 
   .wiki-char-grid--full .wiki-char-card-type {
-    @apply text-xs font-bold text-[#c45c00];
+    @apply text-[14px] font-bold text-[#c45c00];
   }
 
   .wiki-char-card-meta {
@@ -880,7 +961,7 @@
   }
 
   .wiki-char-portrait-type-badge {
-    @apply absolute right-1 top-1 z-10 rounded-full bg-[#d32f2f] px-2.5 py-0.5 text-[11px] font-bold leading-tight text-white shadow-sm;
+    @apply absolute right-1 top-1 z-10 rounded-full bg-[#d32f2f] px-3 py-0.5 text-[13px] font-bold leading-tight text-white shadow-sm;
   }
 
   .wiki-char-lead {
@@ -1499,11 +1580,11 @@
         2px
     );
 
-    @apply my-4 flex flex-wrap items-start gap-4 sm:gap-5;
+    @apply mx-auto my-4 flex w-fit max-w-full flex-col items-center justify-center gap-3;
   }
 
   .wiki-starter-deck-chips {
-    @apply m-0 flex list-none flex-row flex-wrap gap-3 p-0 sm:gap-3.5;
+    @apply m-0 flex list-none flex-row flex-nowrap gap-3 p-0 sm:gap-3.5;
   }
 
   .wiki-starter-deck-chips .wiki-tier-char-chip {
@@ -1939,7 +2020,7 @@
   }
 
   .wiki-char-grid--tier-chips .wiki-tier-char-chip-portrait .wiki-char-portrait-type-badge {
-    @apply px-1 text-[8px] sm:px-1.5 sm:text-[10px];
+    @apply px-1.5 text-[10px] sm:px-2 sm:text-[12px];
   }
 
   .wiki-tier-char-chip-portrait {
@@ -1947,7 +2028,7 @@
   }
 
   .wiki-tier-char-chip-portrait .wiki-char-portrait-type-badge {
-    @apply right-0.5 top-0.5 px-1.5 py-px text-[9px] sm:text-[10px];
+    @apply right-0.5 top-0.5 px-2 py-0.5 text-[11px] sm:text-[12px];
   }
 
   .wiki-tier-char-chip-img {

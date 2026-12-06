@@ -13,8 +13,10 @@ const guideSchema = z.object({
   showLead: z.boolean().default(true),
   featured: z.boolean().default(false),
   related: z.array(z.string()).default([]),
-  /** TOP一覧のタブ（攻略・記録・お知らせ）。省略時は攻略 */
-  listTopic: z.enum(['攻略', '記録', 'お知らせ']).default('攻略'),
+  /** 記事一覧のジャンル。省略時は攻略 */
+  listTopic: z
+    .enum(['攻略', '入手方法', 'キャラ評価', '記録', 'お知らせ'])
+    .default('攻略'),
 });
 
 const siteSchema = z.object({

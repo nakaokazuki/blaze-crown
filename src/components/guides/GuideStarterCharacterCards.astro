@@ -36,6 +36,7 @@ const formation = formationProp ?? defaultFormation(slugs);
 ---
 
 <div class="wiki-starter-deck-layout not-prose">
+  <DeckFormationGrid rows={formation} game={game} labelsOnly sideLabel="敵側" />
   <ul class="wiki-starter-deck-chips" aria-label="おすすめキャラ">
     {
       chipCharacters.map((c) => (
@@ -45,5 +46,4 @@ const formation = formationProp ?? defaultFormation(slugs);
       ))
     }
   </ul>
-  <DeckFormationGrid rows={formation} game={game} labelsOnly sideLabel="敵側" />
 </div>

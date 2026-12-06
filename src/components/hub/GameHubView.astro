@@ -1,14 +1,12 @@
 ---
 import HubRecentGuidesGrid from './HubRecentGuidesGrid.astro';
-import { loadCharacters } from '../../lib/characters';
-import CharacterGrid from '../characters/CharacterGrid.astro';
+import CharacterHpRankGrid from '../characters/CharacterHpRankGrid.astro';
 
 interface Props {
   game: string;
 }
 
 const { game } = Astro.props;
-const characters = loadCharacters(game);
 ---
 
 <div class="wiki-hub-page">
@@ -20,7 +18,7 @@ const characters = loadCharacters(game);
 
       <section id="section-characters" class="wiki-stack-block wiki-hub-section">
         <h2 class="section-title">キャラ一覧</h2>
-        <CharacterGrid characters={characters} game={game} variant="compact" />
+        <CharacterHpRankGrid game={game} showRank={false} />
       </section>
     </div>
   </div>
