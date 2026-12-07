@@ -1631,8 +1631,20 @@
   }
 
   .wiki-starter-deck-layout {
-    /** Tierチップ1枚の高さ（.wiki-tier-char-chip と同じ内訳） */
-    --wiki-starter-chip-w: 6.75rem;
+    /**
+     * スマホでもダン・ルミナ・フレイの3枚が本文幅内で1行に収まるよう、
+     * チップ幅を max 6.75rem からコンテナ幅に合わせて可変縮小する。
+     */
+    container-type: inline-size;
+    --wiki-starter-chip-gap: 0.5rem;
+    --wiki-starter-chip-max-w: 6.75rem;
+    --wiki-starter-chips-track: calc(
+      3 * var(--wiki-starter-chip-max-w) + 2 * var(--wiki-starter-chip-gap)
+    );
+    --wiki-starter-chip-w: min(
+      var(--wiki-starter-chip-max-w),
+      calc((100cqi - 2 * var(--wiki-starter-chip-gap)) / 3)
+    );
     --wiki-starter-chip-pad: 0.375rem;
     --wiki-starter-chip-img: calc(var(--wiki-starter-chip-w) - 2 * var(--wiki-starter-chip-pad) - 2px);
     --wiki-starter-chip-height: calc(
@@ -1640,20 +1652,36 @@
         2px
     );
 
-    @apply mx-auto my-4 flex w-fit max-w-full flex-col items-center justify-center gap-3;
+    @apply mx-auto my-4 flex w-full max-w-full flex-col items-center justify-center gap-3;
+  }
+
+  @media (min-width: 640px) {
+    .wiki-starter-deck-layout {
+      --wiki-starter-chip-gap: 0.875rem;
+    }
   }
 
   .wiki-starter-deck-chips {
-    @apply m-0 flex list-none flex-row flex-nowrap gap-3 p-0 sm:gap-3.5;
+    @apply m-0 grid w-full list-none grid-cols-3 p-0;
+    gap: var(--wiki-starter-chip-gap);
+    max-width: var(--wiki-starter-chips-track);
+  }
+
+  .wiki-starter-deck-chips > li {
+    @apply min-w-0;
   }
 
   .wiki-starter-deck-chips .wiki-tier-char-chip {
-    width: var(--wiki-starter-chip-w);
-    @apply max-w-none shrink-0;
+    width: 100%;
+    @apply box-border max-w-none;
+  }
+
+  .wiki-starter-deck-chips .wiki-tier-char-chip-portrait .wiki-char-portrait-type-badge {
+    @apply px-1.5 text-[10px] sm:px-2 sm:text-[12px];
   }
 
   .wiki-starter-deck-layout .wiki-formation-wrap {
-    @apply my-0;
+    @apply my-0 max-w-full;
   }
 
   .wiki-formation-grid--with-side {
@@ -1668,15 +1696,15 @@
 
   /**
    * 3 行の合計高さ＝キャラカード1枚分
-   * 列幅＝6 全角文字（13px）がギリギリ入る幅
+   * 列幅＝6 全角文字（13px）が上限。狭い画面では等分縮小。
    */
   .wiki-starter-deck-layout .wiki-formation-board--rect {
     display: grid;
     box-sizing: border-box;
     height: var(--wiki-starter-chip-height);
     width: fit-content;
-    max-width: 100%;
-    grid-template-columns: repeat(3, calc(6em + 4px));
+    max-width: calc(100% - 1.25rem);
+    grid-template-columns: repeat(3, minmax(0, calc(6em + 4px)));
     grid-template-rows: repeat(3, minmax(0, 1fr));
     gap: 6px;
     font-size: 13px;
