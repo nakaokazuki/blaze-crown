@@ -998,7 +998,8 @@
   }
 
   .wiki-char-page-intro {
-    @apply mb-0 mt-0;
+    /* サムネ下〜リード上を、リード下〜ヘッダー下線（pb-4）と同じ余白に */
+    @apply mb-0 mt-4;
   }
 
   .wiki-char-deck-rec-list {
