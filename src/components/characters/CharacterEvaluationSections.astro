@@ -1,4 +1,5 @@
 ---
+import { getCharacterDifficulty } from '../../lib/characterDifficulty';
 import { getCharacterPlayTips } from '../../lib/characterPlayTips';
 
 interface Props {
@@ -10,19 +11,29 @@ interface Props {
 const { slug, characterName } = Astro.props;
 const evaluationHeading = `${characterName}の評価`;
 const placeholder = 'シーズンが始まり次第、追記します。';
+const difficulty = getCharacterDifficulty(slug);
 const playTips = getCharacterPlayTips(slug);
 ---
 
 <section id="section-evaluation" class="wiki-char-section wiki-char-wiki-full mt-8">
   <h2 class="section-title">{evaluationHeading}</h2>
 
-  <section id="section-deck" class="wiki-char-eval-block mt-4">
+  {
+    difficulty && (
+      <div id="section-difficulty" class="wiki-char-difficulty mt-4">
+        <p class="wiki-char-difficulty-level">{difficulty.level}</p>
+        <p class="wiki-char-difficulty-reason">{difficulty.reason}</p>
+      </div>
+    )
+  }
+
+  <section id="section-deck" class:list={['wiki-char-eval-block', difficulty ? 'mt-6' : 'mt-4']}>
     <h3 class="section-title">おすすめデッキ</h3>
     <p>{placeholder}</p>
   </section>
 
   <section id="section-tips" class="wiki-char-eval-block mt-6">
     <h3 class="section-title">使い方のコツ</h3>
-    {playTips ? <p set:html={playTips} /> : <p>{placeholder}</p>}
+    {playTips ? <div class="wiki-char-play-tips" set:html={playTips} /> : <p>{placeholder}</p>}
   </section>
 </section>

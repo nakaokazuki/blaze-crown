@@ -671,9 +671,39 @@
   #section-basic-info,
   #section-review,
   #section-deck,
+  #section-difficulty,
   #section-tips,
   .wiki-char-section {
     scroll-margin-top: 7rem;
+  }
+
+  .wiki-char-difficulty-level {
+    @apply m-0 text-base font-black tracking-wide text-[#c45c00] sm:text-lg;
+  }
+
+  .wiki-char-difficulty-reason {
+    @apply m-0 mt-1.5 text-sm leading-relaxed text-[#555];
+  }
+
+  .wiki-char-play-tips {
+    @apply text-[var(--g8-text)] leading-relaxed;
+  }
+
+  .wiki-char-play-tips > p {
+    @apply m-0;
+  }
+
+  .wiki-char-play-tips > p + p,
+  .wiki-char-play-tips > p + ul {
+    @apply mt-3;
+  }
+
+  .wiki-char-play-tips ul {
+    @apply m-0 list-disc space-y-2.5 pl-5;
+  }
+
+  .wiki-char-play-tips li {
+    @apply leading-relaxed;
   }
 
   @media (max-width: 1023px) {
