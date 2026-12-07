@@ -15,7 +15,11 @@ interface Props {
 const { game, limit = 6 } = Astro.props;
 
 /** TOP ではキャラ個別ページ（評価と性能）を記事カードとして出さない */
-const TOPICS = SIDEBAR_LIST_TOPICS.filter((topic) => topic !== 'キャラ評価');
+/** 「記録」はタブに出さず「その他」へまとめる */
+const TOPICS = SIDEBAR_LIST_TOPICS.filter(
+  (topic) => topic !== 'キャラ評価' && topic !== '記録',
+);
+const ALWAYS_IN_MORE: readonly SidebarListTopic[] = ['記録'];
 const DEFAULT_TOPIC: SidebarListTopic = '攻略';
 const MORE_TOPIC = 'その他';
 
@@ -53,6 +57,11 @@ function thumbFor(item: GuideListItem): string {
   return guideThumbSrc(game, item.slug);
 }
 
+const alwaysInMoreCount = ALWAYS_IN_MORE.reduce(
+  (sum, topic) => sum + itemsForTopic(topic).length,
+  0,
+);
+const showMoreByDefault = alwaysInMoreCount > 0;
 const hasAny = allItems.length > 0;
 ---
 
@@ -60,7 +69,12 @@ const hasAny = allItems.length > 0;
   !hasAny ? (
     <p class="lead">攻略記事を準備中です。</p>
   ) : (
-    <div class="wiki-hub-guide-filter" data-guide-filter-root data-guide-page-size={String(limit)}>
+    <div
+      class="wiki-hub-guide-filter"
+      data-guide-filter-root
+      data-guide-page-size={String(limit)}
+      data-always-in-more={ALWAYS_IN_MORE.join(',')}
+    >
       <div class="wiki-hub-topic-filter" data-topic-filter>
         <div class="wiki-hub-topic-tabs" role="tablist" aria-label="記事の種類" data-topic-tabs>
           {
@@ -81,7 +95,7 @@ const hasAny = allItems.length > 0;
             })
           }
         </div>
-        <div class="wiki-hub-topic-more" data-topic-more hidden>
+        <div class="wiki-hub-topic-more" data-topic-more hidden={!showMoreByDefault}>
           <button
             type="button"
             role="tab"
@@ -96,17 +110,19 @@ const hasAny = allItems.length > 0;
       </div>
 
       {
-        TOPICS.map((topic) => {
+        [...TOPICS, ...ALWAYS_IN_MORE].map((topic) => {
           const topicItems = itemsForTopic(topic);
           const pages = chunkItems(topicItems, limit);
           const isDefault = topic === DEFAULT_TOPIC;
+          const isMoreOnly = ALWAYS_IN_MORE.includes(topic);
           const hasPager = pages.length > 1;
           return (
             <div
               class="wiki-hub-topic-panel"
               data-topic-panel={topic}
+              data-topic-more-only={isMoreOnly ? '' : undefined}
               role="tabpanel"
-              hidden={!isDefault}
+              hidden={isMoreOnly || !isDefault}
             >
               {
                 topicItems.length === 0 ? (
@@ -211,6 +227,10 @@ const hasAny = allItems.length > 0;
       if (root) {
         const MORE_TOPIC = 'その他';
         const pageSize = Number(root.dataset.guidePageSize || '6') || 6;
+        const alwaysInMore = (root.dataset.alwaysInMore || '')
+          .split(',')
+          .map((topic) => topic.trim())
+          .filter(Boolean);
         const filter = root.querySelector<HTMLElement>('[data-topic-filter]');
         const tabsWrap = root.querySelector<HTMLElement>('[data-topic-tabs]');
         const moreWrap = root.querySelector<HTMLElement>('[data-topic-more]');
@@ -222,11 +242,13 @@ const hasAny = allItems.length > 0;
           ...root.querySelectorAll<HTMLButtonElement>('[data-topic-tabs] [data-topic]'),
         ];
         const topicPanels = [
-          ...root.querySelectorAll<HTMLElement>('[data-topic-panel]:not([data-topic-panel="その他"])'),
+          ...root.querySelectorAll<HTMLElement>(
+            '[data-topic-panel]:not([data-topic-panel="その他"]):not([data-topic-more-only])',
+          ),
         ];
         const allButtons = [...topicButtons, ...(moreBtn ? [moreBtn] : [])];
         const GAP = 8;
-        let overflowTopics: string[] = [];
+        let overflowTopics: string[] = [...alwaysInMore];
         let activeTopic = topicButtons.find((btn) => btn.classList.contains('is-active'))?.dataset
           .topic;
 
@@ -353,7 +375,8 @@ const hasAny = allItems.length > 0;
         function layoutTopicTabs() {
           if (!filter || !tabsWrap || !moreWrap || !moreBtn) return;
 
-          moreWrap.hidden = true;
+          const forceMore = alwaysInMore.length > 0;
+          moreWrap.hidden = !forceMore;
           topicButtons.forEach((btn) => {
             btn.hidden = false;
           });
@@ -363,18 +386,13 @@ const hasAny = allItems.length > 0;
           topicButtons.forEach((btn, index) => {
             total += btn.offsetWidth + (index > 0 ? GAP : 0);
           });
+          if (forceMore) total += moreWrap.offsetWidth + GAP;
 
           if (total <= available) {
-            overflowTopics = [];
-            morePages &&
-              morePages.querySelectorAll('[data-guide-page], .wiki-side-guide-pager').forEach((el) => {
-                el.remove();
-              });
-            if (moreEmpty) moreEmpty.hidden = false;
+            overflowTopics = [...alwaysInMore];
+            rebuildMorePanel();
             if (activeTopic === MORE_TOPIC) {
-              const fallback =
-                topicButtons.find((btn) => !btn.disabled)?.dataset.topic || topicButtons[0]?.dataset.topic;
-              if (fallback) activate(fallback);
+              activate(MORE_TOPIC);
             } else if (activeTopic) {
               activate(activeTopic);
             }
@@ -402,13 +420,14 @@ const hasAny = allItems.length > 0;
           overflow.forEach((btn) => {
             btn.hidden = true;
           });
-          overflowTopics = overflow
+          const widthOverflow = overflow
             .map((btn) => btn.dataset.topic)
             .filter((topic): topic is string => Boolean(topic));
+          overflowTopics = [...alwaysInMore, ...widthOverflow.filter((t) => !alwaysInMore.includes(t))];
 
           rebuildMorePanel();
 
-          if (activeTopic && overflowTopics.includes(activeTopic)) {
+          if (activeTopic && widthOverflow.includes(activeTopic)) {
             activate(MORE_TOPIC);
           } else if (activeTopic === MORE_TOPIC) {
             activate(MORE_TOPIC);

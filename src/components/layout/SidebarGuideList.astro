@@ -8,8 +8,13 @@ interface Props {
 
 const { items } = Astro.props;
 
+const TOPIC_LABEL: Partial<Record<(typeof SIDEBAR_LIST_TOPICS)[number], string>> = {
+  記録: 'その他',
+};
+
 const grouped = SIDEBAR_LIST_TOPICS.map((topic) => ({
   topic,
+  label: TOPIC_LABEL[topic] ?? topic,
   items: items
     .filter((item) => item.listTopic === topic)
     .sort((a, b) => {
@@ -34,7 +39,7 @@ const grouped = SIDEBAR_LIST_TOPICS.map((topic) => ({
       ) : (
         grouped.map((group) => (
           <div class="wiki-side-guide-topic">
-            <p class="wiki-side-guide-topic-head">{group.topic}</p>
+            <p class="wiki-side-guide-topic-head">{group.label}</p>
             <ul class="wiki-side-guide-list">
               {
                 group.items.map((item) => (
