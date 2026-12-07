@@ -1599,19 +1599,74 @@
     @apply font-bold;
   }
 
+  /**
+   * スキル例カード：スマホでも3枚は1行に収める。
+   * 4枚以上は狭い画面で2列、sm以上は枚数に応じて横並び。
+   * （.wiki-tier-char-grid の flex-wrap を上書き）
+   */
   .wiki-guide-skill-chip-grid {
-    @apply my-3 justify-center;
+    container-type: inline-size;
+    display: grid;
+    width: 100%;
+    max-width: calc(3 * 7.5rem + 2 * 0.875rem);
+    margin-inline: auto;
+    margin-block: 0.75rem;
+    padding: 0;
+    list-style: none;
+    gap: 0.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  /** 「ライトニングピアース」など10文字が1行で入る幅 */
+  .wiki-guide-skill-chip-grid:has(> li:nth-child(4)) {
+    max-width: calc(4 * 7.5rem + 3 * 0.875rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 640px) {
+    .wiki-guide-skill-chip-grid {
+      gap: 0.875rem;
+    }
+
+    .wiki-guide-skill-chip-grid:has(> li:nth-child(4)) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .wiki-guide-skill-chip-grid > li {
+    min-width: 0;
+  }
+
   .wiki-guide-skill-chip-grid .wiki-tier-char-chip {
-    width: calc(10em + 0.75rem);
+    container-type: inline-size;
+    width: 100%;
     max-width: none;
+    box-sizing: border-box;
+    padding: 0.25rem;
     font-size: 12px;
   }
 
+  @media (min-width: 640px) {
+    .wiki-guide-skill-chip-grid .wiki-tier-char-chip {
+      padding: 0.375rem;
+    }
+  }
+
+  /** 「フォーチュンカード」等がカード幅内で1行に収まるよう字号を可変 */
   .wiki-guide-skill-chip-grid .wiki-tier-char-chip-name {
-    @apply mt-1.5 whitespace-nowrap text-[12px] leading-tight;
+    margin-top: 0.25rem;
+    white-space: nowrap;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    font-size: clamp(0.5rem, 11cqi, 0.75rem);
+    font-weight: 700;
+  }
+
+  @media (min-width: 640px) {
+    .wiki-guide-skill-chip-grid .wiki-tier-char-chip-name {
+      margin-top: 0.375rem;
+      letter-spacing: normal;
+      font-size: 12px;
+    }
   }
 
   .wiki-tier-char-chip-img--empty {

@@ -15,7 +15,7 @@ interface Props {
 const { skills, game = 'blaze-crown' } = Astro.props;
 ---
 
-<ul class="wiki-tier-char-grid wiki-guide-skill-chip-grid not-prose" aria-label="スキル例">
+<ul class="wiki-guide-skill-chip-grid not-prose" aria-label="スキル例">
   {
     skills.map((skill) => {
       const href = characterSkillHref(game, skill.char, skill.name);
