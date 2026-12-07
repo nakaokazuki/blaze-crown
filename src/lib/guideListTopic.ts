@@ -2,13 +2,21 @@ import type { CollectionEntry } from 'astro:content';
 
 export type SidebarListTopic = '攻略' | '入手方法' | 'キャラ評価' | '記録' | 'お知らせ';
 
-/** TOP・サイドバー共通のジャンル順 */
-export type HubListTopic = SidebarListTopic;
+/** TOP 記事タブ用（キャラ評価＝キャラページは TOP に出さない） */
+export type HubListTopic = Exclude<SidebarListTopic, 'キャラ評価'>;
 
 export const SIDEBAR_LIST_TOPICS: readonly SidebarListTopic[] = [
   '攻略',
   '入手方法',
   'キャラ評価',
+  '記録',
+  'お知らせ',
+] as const;
+
+/** TOP の記事ジャンル（キャラページはキャラ一覧で案内） */
+export const HUB_LIST_TOPICS: readonly HubListTopic[] = [
+  '攻略',
+  '入手方法',
   '記録',
   'お知らせ',
 ] as const;
@@ -61,7 +69,8 @@ export function guideSidebarListTopic(entry: CollectionEntry<'guides'>): Sidebar
   return SLUG_LIST_TOPIC[entry.id] ?? '攻略';
 }
 
-/** TOP タブ用（サイドバーと同じジャンル） */
+/** TOP タブ用（キャラ評価は TOP 非表示のため攻略へフォールバック） */
 export function guideHubListTopic(entry: CollectionEntry<'guides'>): HubListTopic {
-  return guideSidebarListTopic(entry);
+  const topic = guideSidebarListTopic(entry);
+  return topic === 'キャラ評価' ? '攻略' : topic;
 }
