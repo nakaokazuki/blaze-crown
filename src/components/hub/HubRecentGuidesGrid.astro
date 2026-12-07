@@ -1,11 +1,10 @@
 ---
-import { loadCharacters } from '../../lib/characters';
 import { getGuidesSortedByUpdate, type GuideListItem } from '../../lib/guides';
 import { guideThumbSrc } from '../../lib/guideThumb';
 import {
-  SIDEBAR_LIST_TOPICS,
+  HUB_LIST_TOPICS,
   sidebarTopicSortRank,
-  type SidebarListTopic,
+  type HubListTopic,
 } from '../../lib/guideListTopic';
 
 interface Props {
@@ -15,8 +14,8 @@ interface Props {
 
 const { game, limit = 6 } = Astro.props;
 
-const TOPICS = SIDEBAR_LIST_TOPICS;
-const DEFAULT_TOPIC: SidebarListTopic = '攻略';
+const TOPICS = HUB_LIST_TOPICS;
+const DEFAULT_TOPIC: HubListTopic = '攻略';
 const MORE_TOPIC = 'その他';
 
 const dateFormat: Intl.DateTimeFormatOptions = {
@@ -26,15 +25,11 @@ const dateFormat: Intl.DateTimeFormatOptions = {
   timeZone: 'Asia/Tokyo',
 };
 
-const allItems = await getGuidesSortedByUpdate(game);
-const characters = loadCharacters(game);
-const characterThumbBySlug = new Map(
-  characters
-    .filter((c) => c.published)
-    .map((c) => [c.slug, `/games/${game}/characters/${c.slug}/standing-thumb.png`]),
+const allItems = (await getGuidesSortedByUpdate(game)).filter(
+  (item) => item.listTopic !== 'キャラ評価' && !item.slug.startsWith('character-'),
 );
 
-function itemsForTopic(topic: SidebarListTopic): GuideListItem[] {
+function itemsForTopic(topic: HubListTopic): GuideListItem[] {
   return allItems
     .filter((item) => item.listTopic === topic)
     .sort((a, b) => {
@@ -54,15 +49,7 @@ function chunkItems(items: GuideListItem[], size: number): GuideListItem[][] {
 }
 
 function thumbFor(item: GuideListItem): string {
-  const fromGuide = guideThumbSrc(game, item.slug);
-  const isDefaultBanner =
-    fromGuide.endsWith('/banner.png') || fromGuide.endsWith('/banner-card.webp');
-  if (!isDefaultBanner) return fromGuide;
-  if (item.slug.startsWith('character-')) {
-    const characterSlug = item.slug.slice('character-'.length);
-    return characterThumbBySlug.get(characterSlug) ?? fromGuide;
-  }
-  return fromGuide;
+  return guideThumbSrc(game, item.slug);
 }
 
 const hasAny = allItems.length > 0;
