@@ -464,7 +464,7 @@
   }
 
   .wiki-stat-rank-grid {
-    @apply m-0 mb-8 grid list-none grid-cols-5 gap-x-2 gap-y-5 p-0 sm:gap-x-3 sm:gap-y-6;
+    @apply m-0 mb-8 grid list-none grid-cols-3 gap-x-2 gap-y-5 p-0 sm:grid-cols-5 sm:gap-x-3 sm:gap-y-6;
   }
 
   .wiki-stat-rank-item {
