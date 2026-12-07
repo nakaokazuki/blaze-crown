@@ -17,6 +17,7 @@ const { game, limit = 6 } = Astro.props;
 
 const TOPICS = SIDEBAR_LIST_TOPICS;
 const DEFAULT_TOPIC: SidebarListTopic = '攻略';
+const MORE_TOPIC = 'その他';
 
 const dateFormat: Intl.DateTimeFormatOptions = {
   year: 'numeric',
@@ -71,7 +72,7 @@ const hasAny = allItems.length > 0;
   !hasAny ? (
     <p class="lead">攻略記事を準備中です。</p>
   ) : (
-    <div class="wiki-hub-guide-filter" data-guide-filter-root>
+    <div class="wiki-hub-guide-filter" data-guide-filter-root data-guide-page-size={String(limit)}>
       <div class="wiki-hub-topic-filter" data-topic-filter>
         <div class="wiki-hub-topic-tabs" role="tablist" aria-label="記事の種類" data-topic-tabs>
           {
@@ -95,21 +96,14 @@ const hasAny = allItems.length > 0;
         <div class="wiki-hub-topic-more" data-topic-more hidden>
           <button
             type="button"
+            role="tab"
             class="wiki-hub-topic-btn wiki-hub-topic-more-btn"
+            data-topic={MORE_TOPIC}
             data-topic-more-btn
-            aria-haspopup="menu"
-            aria-expanded="false"
-            aria-controls="wiki-hub-topic-more-menu"
+            aria-selected="false"
           >
-            その他
+            {MORE_TOPIC}
           </button>
-          <div
-            id="wiki-hub-topic-more-menu"
-            class="wiki-hub-topic-more-menu"
-            data-topic-more-menu
-            role="menu"
-            hidden
-          ></div>
         </div>
       </div>
 
@@ -205,6 +199,19 @@ const hasAny = allItems.length > 0;
           );
         })
       }
+
+      <div
+        class="wiki-hub-topic-panel"
+        data-topic-panel={MORE_TOPIC}
+        role="tabpanel"
+        hidden
+      >
+        <div class="wiki-hub-guide-pages" data-guide-pages data-topic-more-pages>
+          <p class="wiki-hub-topic-empty" data-topic-more-empty hidden>
+            このカテゴリの記事はまだありません。
+          </p>
+        </div>
+      </div>
     </div>
   )
 }
@@ -212,22 +219,35 @@ const hasAny = allItems.length > 0;
 {
   hasAny && (
     <script>
-      const root = document.querySelector('[data-guide-filter-root]');
+      const root = document.querySelector<HTMLElement>('[data-guide-filter-root]');
       if (root) {
+        const MORE_TOPIC = 'その他';
+        const pageSize = Number(root.dataset.guidePageSize || '6') || 6;
         const filter = root.querySelector<HTMLElement>('[data-topic-filter]');
         const tabsWrap = root.querySelector<HTMLElement>('[data-topic-tabs]');
         const moreWrap = root.querySelector<HTMLElement>('[data-topic-more]');
         const moreBtn = root.querySelector<HTMLButtonElement>('[data-topic-more-btn]');
-        const moreMenu = root.querySelector<HTMLElement>('[data-topic-more-menu]');
-        const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-topic-tabs] [data-topic]')];
-        const panels = root.querySelectorAll<HTMLElement>('[data-topic-panel]');
+        const morePanel = root.querySelector<HTMLElement>(`[data-topic-panel="${MORE_TOPIC}"]`);
+        const morePages = morePanel?.querySelector<HTMLElement>('[data-topic-more-pages]');
+        const moreEmpty = morePanel?.querySelector<HTMLElement>('[data-topic-more-empty]');
+        const topicButtons = [
+          ...root.querySelectorAll<HTMLButtonElement>('[data-topic-tabs] [data-topic]'),
+        ];
+        const topicPanels = [
+          ...root.querySelectorAll<HTMLElement>('[data-topic-panel]:not([data-topic-panel="その他"])'),
+        ];
+        const allButtons = [...topicButtons, ...(moreBtn ? [moreBtn] : [])];
         const GAP = 8;
+        let overflowTopics: string[] = [];
+        let activeTopic = topicButtons.find((btn) => btn.classList.contains('is-active'))?.dataset
+          .topic;
 
         function setGuidePage(panel: HTMLElement, pageIndex: number) {
           const wrap = panel.querySelector<HTMLElement>('[data-guide-pages]');
           if (!wrap) return;
           const pages = wrap.querySelectorAll<HTMLElement>('[data-guide-page]');
           const pagerBtns = wrap.querySelectorAll<HTMLButtonElement>('[data-guide-pager]');
+          if (pages.length === 0) return;
           const max = pages.length - 1;
           const current = Math.max(0, Math.min(pageIndex, max));
           panel.dataset.guidePage = String(current);
@@ -248,7 +268,7 @@ const hasAny = allItems.length > 0;
           setGuidePage(panel, 0);
         }
 
-        panels.forEach((panel) => {
+        topicPanels.forEach((panel) => {
           const wrap = panel.querySelector<HTMLElement>('[data-guide-pages]');
           if (!wrap) return;
           wrap.querySelectorAll<HTMLButtonElement>('[data-guide-pager]').forEach((btn) => {
@@ -259,47 +279,117 @@ const hasAny = allItems.length > 0;
           resetGuidePage(panel);
         });
 
-        function closeMoreMenu() {
-          if (!moreBtn || !moreMenu) return;
-          moreMenu.hidden = true;
-          moreBtn.setAttribute('aria-expanded', 'false');
-        }
-
-        function openMoreMenu() {
-          if (!moreBtn || !moreMenu || moreWrap?.hidden) return;
-          moreMenu.hidden = false;
-          moreBtn.setAttribute('aria-expanded', 'true');
-        }
-
-        function syncMoreActive() {
-          if (!moreBtn || !moreMenu) return;
-          const activeTopic = buttons.find((btn) => btn.classList.contains('is-active'))?.dataset.topic;
-          const overflowHidden = buttons.some((btn) => btn.hidden && btn.dataset.topic === activeTopic);
-          moreBtn.classList.toggle('is-active', Boolean(overflowHidden));
-          moreMenu.querySelectorAll<HTMLButtonElement>('[data-topic-menu-item]').forEach((item) => {
-            const on = item.dataset.topicMenuItem === activeTopic;
-            item.classList.toggle('is-active', on);
+        function collectOverflowCards(): HTMLLIElement[] {
+          const cards: HTMLLIElement[] = [];
+          overflowTopics.forEach((topic) => {
+            const panel = root.querySelector<HTMLElement>(`[data-topic-panel="${topic}"]`);
+            if (!panel) return;
+            panel.querySelectorAll<HTMLLIElement>('.wiki-hub-guide-grid > li').forEach((li) => {
+              cards.push(li.cloneNode(true) as HTMLLIElement);
+            });
           });
+          return cards;
         }
+
+        function rebuildMorePanel() {
+          if (!morePanel || !morePages || !moreEmpty) return;
+
+          morePages.querySelectorAll('[data-guide-page], .wiki-side-guide-pager').forEach((el) => {
+            el.remove();
+          });
+
+          const cards = collectOverflowCards();
+          if (cards.length === 0) {
+            moreEmpty.hidden = false;
+            return;
+          }
+
+          moreEmpty.hidden = true;
+          const pageCount = Math.ceil(cards.length / pageSize);
+
+          for (let pageIndex = 0; pageIndex < pageCount; pageIndex++) {
+            const page = document.createElement('div');
+            page.className = 'wiki-hub-guide-page';
+            page.dataset.guidePage = String(pageIndex);
+            page.hidden = pageIndex !== 0;
+
+            const grid = document.createElement('ul');
+            grid.className = 'wiki-hub-guide-grid';
+            const slice = cards.slice(pageIndex * pageSize, pageIndex * pageSize + pageSize);
+            slice.forEach((card) => {
+              const img = card.querySelector('img');
+              if (img) {
+                img.loading = 'lazy';
+                img.removeAttribute('fetchpriority');
+              }
+              grid.appendChild(card);
+            });
+            page.appendChild(grid);
+            morePages.appendChild(page);
+          }
+
+          if (pageCount > 1) {
+            const nav = document.createElement('nav');
+            nav.className = 'wiki-side-guide-pager';
+            nav.setAttribute('aria-label', '記事一覧のページ');
+            for (let pageIndex = 0; pageIndex < pageCount; pageIndex++) {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'wiki-side-guide-pager-btn' + (pageIndex === 0 ? ' is-active' : '');
+              btn.dataset.guidePager = String(pageIndex);
+              if (pageIndex === 0) btn.setAttribute('aria-current', 'page');
+              btn.textContent = String(pageIndex + 1);
+              btn.addEventListener('click', () => setGuidePage(morePanel, pageIndex));
+              nav.appendChild(btn);
+            }
+            morePages.appendChild(nav);
+          }
+
+          resetGuidePage(morePanel);
+        }
+
+        const activate = (topic: string) => {
+          activeTopic = topic;
+          allButtons.forEach((btn) => {
+            const active = btn.dataset.topic === topic;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-selected', String(active));
+          });
+          root.querySelectorAll<HTMLElement>('[data-topic-panel]').forEach((panel) => {
+            const show = panel.dataset.topicPanel === topic;
+            panel.hidden = !show;
+            if (show) resetGuidePage(panel);
+          });
+        };
 
         function layoutTopicTabs() {
-          if (!filter || !tabsWrap || !moreWrap || !moreBtn || !moreMenu) return;
+          if (!filter || !tabsWrap || !moreWrap || !moreBtn) return;
 
-          closeMoreMenu();
           moreWrap.hidden = true;
-          buttons.forEach((btn) => {
+          topicButtons.forEach((btn) => {
             btn.hidden = false;
           });
 
           const available = filter.clientWidth;
           let total = 0;
-          buttons.forEach((btn, index) => {
+          topicButtons.forEach((btn, index) => {
             total += btn.offsetWidth + (index > 0 ? GAP : 0);
           });
 
           if (total <= available) {
-            moreMenu.replaceChildren();
-            syncMoreActive();
+            overflowTopics = [];
+            morePages &&
+              morePages.querySelectorAll('[data-guide-page], .wiki-side-guide-pager').forEach((el) => {
+                el.remove();
+              });
+            if (moreEmpty) moreEmpty.hidden = false;
+            if (activeTopic === MORE_TOPIC) {
+              const fallback =
+                topicButtons.find((btn) => !btn.disabled)?.dataset.topic || topicButtons[0]?.dataset.topic;
+              if (fallback) activate(fallback);
+            } else if (activeTopic) {
+              activate(activeTopic);
+            }
             return;
           }
 
@@ -308,8 +398,8 @@ const hasAny = allItems.length > 0;
           let used = moreWidth;
           let fitCount = 0;
 
-          for (let i = 0; i < buttons.length; i++) {
-            const next = buttons[i].offsetWidth + GAP;
+          for (let i = 0; i < topicButtons.length; i++) {
+            const next = topicButtons[i].offsetWidth + GAP;
             if (used + next <= available) {
               used += next;
               fitCount += 1;
@@ -320,68 +410,31 @@ const hasAny = allItems.length > 0;
 
           if (fitCount === 0) fitCount = 1;
 
-          const overflow = buttons.slice(fitCount);
+          const overflow = topicButtons.slice(fitCount);
           overflow.forEach((btn) => {
             btn.hidden = true;
           });
+          overflowTopics = overflow
+            .map((btn) => btn.dataset.topic)
+            .filter((topic): topic is string => Boolean(topic));
 
-          moreMenu.replaceChildren();
-          overflow.forEach((btn) => {
-            const item = document.createElement('button');
-            item.type = 'button';
-            item.className = 'wiki-hub-topic-more-item';
-            item.dataset.topicMenuItem = btn.dataset.topic ?? '';
-            item.setAttribute('role', 'menuitem');
-            item.textContent = btn.dataset.topic ?? '';
-            item.disabled = btn.disabled;
-            item.addEventListener('click', () => {
-              if (!btn.dataset.topic || btn.disabled) return;
-              activate(btn.dataset.topic);
-              closeMoreMenu();
-            });
-            moreMenu.appendChild(item);
-          });
+          rebuildMorePanel();
 
-          syncMoreActive();
+          if (activeTopic && overflowTopics.includes(activeTopic)) {
+            activate(MORE_TOPIC);
+          } else if (activeTopic === MORE_TOPIC) {
+            activate(MORE_TOPIC);
+          } else if (activeTopic) {
+            activate(activeTopic);
+          }
         }
 
-        const activate = (topic: string) => {
-          buttons.forEach((btn) => {
-            const active = btn.dataset.topic === topic;
-            btn.classList.toggle('is-active', active);
-            btn.setAttribute('aria-selected', String(active));
-          });
-          panels.forEach((panel) => {
-            const show = panel.dataset.topicPanel === topic;
-            panel.hidden = !show;
-            if (show) resetGuidePage(panel);
-          });
-          syncMoreActive();
-        };
-
-        buttons.forEach((btn) => {
+        allButtons.forEach((btn) => {
           btn.addEventListener('click', () => {
             if (btn.disabled || !btn.dataset.topic) return;
-            closeMoreMenu();
+            if (btn.hidden) return;
             activate(btn.dataset.topic);
           });
-        });
-
-        moreBtn?.addEventListener('click', (event) => {
-          event.stopPropagation();
-          if (moreWrap?.hidden) return;
-          if (moreMenu?.hidden) openMoreMenu();
-          else closeMoreMenu();
-        });
-
-        document.addEventListener('click', (event) => {
-          if (!moreWrap || moreWrap.hidden) return;
-          if (moreWrap.contains(event.target as Node)) return;
-          closeMoreMenu();
-        });
-
-        document.addEventListener('keydown', (event) => {
-          if (event.key === 'Escape') closeMoreMenu();
         });
 
         layoutTopicTabs();

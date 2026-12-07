@@ -593,18 +593,6 @@
     @apply relative shrink-0;
   }
 
-  .wiki-hub-topic-more-menu {
-    @apply absolute right-0 top-[calc(100%+0.35rem)] z-20 min-w-[7.5rem] rounded-lg border border-[var(--g8-border)] bg-white py-1 shadow-md;
-  }
-
-  .wiki-hub-topic-more-item {
-    @apply block w-full cursor-pointer border-0 bg-transparent px-3.5 py-2 text-left text-sm font-bold text-[var(--g8-text)] transition hover:bg-[#f3f4f6] hover:text-[var(--g8-link)] disabled:cursor-not-allowed disabled:opacity-45;
-  }
-
-  .wiki-hub-topic-more-item.is-active {
-    @apply bg-[var(--g8-link)] text-white hover:bg-[var(--g8-link)] hover:text-white;
-  }
-
   .wiki-hub-topic-empty {
     @apply m-0 text-sm text-[var(--g8-text-muted)];
   }
