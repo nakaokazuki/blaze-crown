@@ -270,6 +270,11 @@
     @apply aspect-video w-full rounded-sm border border-[var(--g8-border)] bg-[#0d1528] object-cover;
   }
 
+  /* サムネ下〜リード上を、リード下〜ヘッダー下線（pb-4）と同じ余白に */
+  .article-guide-thumb-wrap + .lead {
+    @apply mt-4;
+  }
+
   .skip-link {
     @apply sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:font-bold focus:shadow-lg;
   }
