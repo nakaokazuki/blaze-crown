@@ -459,6 +459,15 @@
     @apply text-center text-sm text-white/80;
   }
 
+  /* TOP キャラ一覧: スマホは従来グリッド、sm以上は HP 順 */
+  .wiki-hub-char-list--mobile {
+    @apply block sm:hidden;
+  }
+
+  .wiki-hub-char-list--desktop {
+    @apply hidden sm:block;
+  }
+
   .wiki-stat-rank-note {
     @apply mb-4 text-sm text-[var(--g8-text-muted)];
   }
@@ -565,15 +574,35 @@
   }
 
   .wiki-hub-topic-filter {
-    @apply flex flex-wrap gap-2;
+    @apply relative flex flex-nowrap items-center gap-2;
+  }
+
+  .wiki-hub-topic-tabs {
+    @apply flex min-w-0 flex-nowrap items-center gap-2;
   }
 
   .wiki-hub-topic-btn {
-    @apply cursor-pointer rounded-full border border-[var(--g8-border)] bg-white px-4 py-1.5 text-sm font-bold text-[var(--g8-text)] shadow-sm transition hover:border-[var(--g8-link)] hover:text-[var(--g8-link)] disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none;
+    @apply shrink-0 cursor-pointer rounded-full border border-[var(--g8-border)] bg-white px-4 py-1.5 text-sm font-bold text-[var(--g8-text)] shadow-sm transition hover:border-[var(--g8-link)] hover:text-[var(--g8-link)] disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none;
   }
 
   .wiki-hub-topic-btn.is-active {
     @apply border-[var(--g8-link)] bg-[var(--g8-link)] text-white hover:border-[var(--g8-link)] hover:text-white;
+  }
+
+  .wiki-hub-topic-more {
+    @apply relative shrink-0;
+  }
+
+  .wiki-hub-topic-more-menu {
+    @apply absolute right-0 top-[calc(100%+0.35rem)] z-20 min-w-[7.5rem] rounded-lg border border-[var(--g8-border)] bg-white py-1 shadow-md;
+  }
+
+  .wiki-hub-topic-more-item {
+    @apply block w-full cursor-pointer border-0 bg-transparent px-3.5 py-2 text-left text-sm font-bold text-[var(--g8-text)] transition hover:bg-[#f3f4f6] hover:text-[var(--g8-link)] disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .wiki-hub-topic-more-item.is-active {
+    @apply bg-[var(--g8-link)] text-white hover:bg-[var(--g8-link)] hover:text-white;
   }
 
   .wiki-hub-topic-empty {

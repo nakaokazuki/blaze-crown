@@ -27,8 +27,10 @@ const dateFormat: Intl.DateTimeFormatOptions = {
 
 const allItems = await getGuidesSortedByUpdate(game);
 const characters = loadCharacters(game);
-const characterImageBySlug = new Map(
-  characters.filter((c) => c.published).map((c) => [c.slug, c.imageSrc]),
+const characterThumbBySlug = new Map(
+  characters
+    .filter((c) => c.published)
+    .map((c) => [c.slug, `/games/${game}/characters/${c.slug}/standing-thumb.png`]),
 );
 
 function itemsForTopic(topic: SidebarListTopic): GuideListItem[] {
@@ -52,10 +54,12 @@ function chunkItems(items: GuideListItem[], size: number): GuideListItem[][] {
 
 function thumbFor(item: GuideListItem): string {
   const fromGuide = guideThumbSrc(game, item.slug);
-  if (!fromGuide.endsWith('/banner.png')) return fromGuide;
+  const isDefaultBanner =
+    fromGuide.endsWith('/banner.png') || fromGuide.endsWith('/banner-card.webp');
+  if (!isDefaultBanner) return fromGuide;
   if (item.slug.startsWith('character-')) {
     const characterSlug = item.slug.slice('character-'.length);
-    return characterImageBySlug.get(characterSlug) ?? fromGuide;
+    return characterThumbBySlug.get(characterSlug) ?? fromGuide;
   }
   return fromGuide;
 }
@@ -68,24 +72,45 @@ const hasAny = allItems.length > 0;
     <p class="lead">攻略記事を準備中です。</p>
   ) : (
     <div class="wiki-hub-guide-filter" data-guide-filter-root>
-      <div class="wiki-hub-topic-filter" role="tablist" aria-label="記事の種類">
-        {
-          TOPICS.map((topic) => {
-            const count = itemsForTopic(topic).length;
-            return (
-              <button
-                type="button"
-                role="tab"
-                class:list={['wiki-hub-topic-btn', { 'is-active': topic === DEFAULT_TOPIC }]}
-                data-topic={topic}
-                aria-selected={topic === DEFAULT_TOPIC}
-                disabled={count === 0}
-              >
-                {topic}
-              </button>
-            );
-          })
-        }
+      <div class="wiki-hub-topic-filter" data-topic-filter>
+        <div class="wiki-hub-topic-tabs" role="tablist" aria-label="記事の種類" data-topic-tabs>
+          {
+            TOPICS.map((topic) => {
+              const count = itemsForTopic(topic).length;
+              return (
+                <button
+                  type="button"
+                  role="tab"
+                  class:list={['wiki-hub-topic-btn', { 'is-active': topic === DEFAULT_TOPIC }]}
+                  data-topic={topic}
+                  aria-selected={topic === DEFAULT_TOPIC}
+                  disabled={count === 0}
+                >
+                  {topic}
+                </button>
+              );
+            })
+          }
+        </div>
+        <div class="wiki-hub-topic-more" data-topic-more hidden>
+          <button
+            type="button"
+            class="wiki-hub-topic-btn wiki-hub-topic-more-btn"
+            data-topic-more-btn
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="wiki-hub-topic-more-menu"
+          >
+            その他
+          </button>
+          <div
+            id="wiki-hub-topic-more-menu"
+            class="wiki-hub-topic-more-menu"
+            data-topic-more-menu
+            role="menu"
+            hidden
+          ></div>
+        </div>
       </div>
 
       {
@@ -115,12 +140,14 @@ const hasAny = allItems.length > 0;
                         >
                           <ul class="wiki-hub-guide-grid">
                             {
-                              pageItems.map((item) => {
+                              pageItems.map((item, itemIndex) => {
                                 const thumbSrc = thumbFor(item);
                                 const updatedLabel = item.updatedAt.toLocaleDateString(
                                   'ja-JP',
                                   dateFormat,
                                 );
+                                // 初期表示（デフォルトジャンルの1ページ目）は遅延読み込みしない
+                                const eager = isDefault && pageIndex === 0;
                                 return (
                                   <li>
                                     <a href={item.href} class="wiki-hub-guide-card">
@@ -130,7 +157,8 @@ const hasAny = allItems.length > 0;
                                         width={640}
                                         height={360}
                                         class="wiki-hub-guide-thumb"
-                                        loading="lazy"
+                                        loading={eager ? 'eager' : 'lazy'}
+                                        fetchpriority={eager && itemIndex === 0 ? 'high' : undefined}
                                         decoding="async"
                                       />
                                       <p class="wiki-hub-guide-title">{item.title}</p>
@@ -186,8 +214,14 @@ const hasAny = allItems.length > 0;
     <script>
       const root = document.querySelector('[data-guide-filter-root]');
       if (root) {
-        const buttons = root.querySelectorAll<HTMLButtonElement>('[data-topic]');
+        const filter = root.querySelector<HTMLElement>('[data-topic-filter]');
+        const tabsWrap = root.querySelector<HTMLElement>('[data-topic-tabs]');
+        const moreWrap = root.querySelector<HTMLElement>('[data-topic-more]');
+        const moreBtn = root.querySelector<HTMLButtonElement>('[data-topic-more-btn]');
+        const moreMenu = root.querySelector<HTMLElement>('[data-topic-more-menu]');
+        const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-topic-tabs] [data-topic]')];
         const panels = root.querySelectorAll<HTMLElement>('[data-topic-panel]');
+        const GAP = 8;
 
         function setGuidePage(panel: HTMLElement, pageIndex: number) {
           const wrap = panel.querySelector<HTMLElement>('[data-guide-pages]');
@@ -225,6 +259,92 @@ const hasAny = allItems.length > 0;
           resetGuidePage(panel);
         });
 
+        function closeMoreMenu() {
+          if (!moreBtn || !moreMenu) return;
+          moreMenu.hidden = true;
+          moreBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        function openMoreMenu() {
+          if (!moreBtn || !moreMenu || moreWrap?.hidden) return;
+          moreMenu.hidden = false;
+          moreBtn.setAttribute('aria-expanded', 'true');
+        }
+
+        function syncMoreActive() {
+          if (!moreBtn || !moreMenu) return;
+          const activeTopic = buttons.find((btn) => btn.classList.contains('is-active'))?.dataset.topic;
+          const overflowHidden = buttons.some((btn) => btn.hidden && btn.dataset.topic === activeTopic);
+          moreBtn.classList.toggle('is-active', Boolean(overflowHidden));
+          moreMenu.querySelectorAll<HTMLButtonElement>('[data-topic-menu-item]').forEach((item) => {
+            const on = item.dataset.topicMenuItem === activeTopic;
+            item.classList.toggle('is-active', on);
+          });
+        }
+
+        function layoutTopicTabs() {
+          if (!filter || !tabsWrap || !moreWrap || !moreBtn || !moreMenu) return;
+
+          closeMoreMenu();
+          moreWrap.hidden = true;
+          buttons.forEach((btn) => {
+            btn.hidden = false;
+          });
+
+          const available = filter.clientWidth;
+          let total = 0;
+          buttons.forEach((btn, index) => {
+            total += btn.offsetWidth + (index > 0 ? GAP : 0);
+          });
+
+          if (total <= available) {
+            moreMenu.replaceChildren();
+            syncMoreActive();
+            return;
+          }
+
+          moreWrap.hidden = false;
+          const moreWidth = moreWrap.offsetWidth;
+          let used = moreWidth;
+          let fitCount = 0;
+
+          for (let i = 0; i < buttons.length; i++) {
+            const next = buttons[i].offsetWidth + GAP;
+            if (used + next <= available) {
+              used += next;
+              fitCount += 1;
+            } else {
+              break;
+            }
+          }
+
+          if (fitCount === 0) fitCount = 1;
+
+          const overflow = buttons.slice(fitCount);
+          overflow.forEach((btn) => {
+            btn.hidden = true;
+          });
+
+          moreMenu.replaceChildren();
+          overflow.forEach((btn) => {
+            const item = document.createElement('button');
+            item.type = 'button';
+            item.className = 'wiki-hub-topic-more-item';
+            item.dataset.topicMenuItem = btn.dataset.topic ?? '';
+            item.setAttribute('role', 'menuitem');
+            item.textContent = btn.dataset.topic ?? '';
+            item.disabled = btn.disabled;
+            item.addEventListener('click', () => {
+              if (!btn.dataset.topic || btn.disabled) return;
+              activate(btn.dataset.topic);
+              closeMoreMenu();
+            });
+            moreMenu.appendChild(item);
+          });
+
+          syncMoreActive();
+        }
+
         const activate = (topic: string) => {
           buttons.forEach((btn) => {
             const active = btn.dataset.topic === topic;
@@ -236,14 +356,41 @@ const hasAny = allItems.length > 0;
             panel.hidden = !show;
             if (show) resetGuidePage(panel);
           });
+          syncMoreActive();
         };
 
         buttons.forEach((btn) => {
           btn.addEventListener('click', () => {
             if (btn.disabled || !btn.dataset.topic) return;
+            closeMoreMenu();
             activate(btn.dataset.topic);
           });
         });
+
+        moreBtn?.addEventListener('click', (event) => {
+          event.stopPropagation();
+          if (moreWrap?.hidden) return;
+          if (moreMenu?.hidden) openMoreMenu();
+          else closeMoreMenu();
+        });
+
+        document.addEventListener('click', (event) => {
+          if (!moreWrap || moreWrap.hidden) return;
+          if (moreWrap.contains(event.target as Node)) return;
+          closeMoreMenu();
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') closeMoreMenu();
+        });
+
+        layoutTopicTabs();
+        if (filter && typeof ResizeObserver !== 'undefined') {
+          const ro = new ResizeObserver(() => layoutTopicTabs());
+          ro.observe(filter);
+        } else {
+          window.addEventListener('resize', layoutTopicTabs);
+        }
       }
     </script>
   )

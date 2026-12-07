@@ -49,6 +49,17 @@ const showDraftGuidesNav = import.meta.env.DEV && wikiChrome;
         <meta name="google-site-verification" content={googleSiteVerification} />
       )
     }
+    {
+      whiteBackground && (
+        <link
+          rel="preload"
+          as="image"
+          href={`/games/${game}/banner-card.webp`}
+          type="image/webp"
+          fetchpriority="high"
+        />
+      )
+    }
     <title>{fullTitle}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
