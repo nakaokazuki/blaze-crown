@@ -1600,9 +1600,8 @@
   }
 
   /**
-   * スキル例カード：スマホでも3枚は1行に収める。
-   * 4枚以上は狭い画面で2列、sm以上は枚数に応じて横並び。
-   * （.wiki-tier-char-grid の flex-wrap を上書き）
+   * スキル例カード：3枚・4枚ともスマホで1行に収める。
+   * 枚数に応じて列数を切り替え、カード幅に合わせてスキル名の字号を可変。
    */
   .wiki-guide-skill-chip-grid {
     container-type: inline-size;
@@ -1619,16 +1618,14 @@
 
   .wiki-guide-skill-chip-grid:has(> li:nth-child(4)) {
     max-width: calc(4 * 7.5rem + 3 * 0.875rem);
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.25rem;
   }
 
   @media (min-width: 640px) {
-    .wiki-guide-skill-chip-grid {
-      gap: 0.875rem;
-    }
-
+    .wiki-guide-skill-chip-grid,
     .wiki-guide-skill-chip-grid:has(> li:nth-child(4)) {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.875rem;
     }
   }
 
@@ -1645,27 +1642,49 @@
     font-size: 12px;
   }
 
+  .wiki-guide-skill-chip-grid:has(> li:nth-child(4)) .wiki-tier-char-chip {
+    padding: 0.125rem;
+  }
+
   @media (min-width: 640px) {
-    .wiki-guide-skill-chip-grid .wiki-tier-char-chip {
+    .wiki-guide-skill-chip-grid .wiki-tier-char-chip,
+    .wiki-guide-skill-chip-grid:has(> li:nth-child(4)) .wiki-tier-char-chip {
       padding: 0.375rem;
     }
   }
 
-  /** 「フォーチュンカード」等がカード幅内で1行に収まるよう字号を可変 */
+  /**
+   * 「フォーチュンカード」「グランドバジェット」等がカード幅内で1行に収まる。
+   * 3枚・4枚ともカード幅基準（cqi）で字号を抑え、はみ出しを防ぐ。
+   */
   .wiki-guide-skill-chip-grid .wiki-tier-char-chip-name {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
     margin-top: 0.25rem;
+    overflow: hidden;
     white-space: nowrap;
-    line-height: 1.2;
-    letter-spacing: -0.03em;
-    font-size: clamp(0.5rem, 11cqi, 0.75rem);
+    text-align: center;
+    line-height: 1.15;
+    letter-spacing: -0.05em;
+    font-size: clamp(0.375rem, 10cqi, 0.75rem);
     font-weight: 700;
   }
 
+  .wiki-guide-skill-chip-grid:has(> li:nth-child(4)) .wiki-tier-char-chip-name {
+    margin-top: 0.125rem;
+    letter-spacing: -0.06em;
+    font-size: clamp(0.375rem, 9.5cqi, 0.75rem);
+  }
+
   @media (min-width: 640px) {
-    .wiki-guide-skill-chip-grid .wiki-tier-char-chip-name {
+    .wiki-guide-skill-chip-grid .wiki-tier-char-chip-name,
+    .wiki-guide-skill-chip-grid:has(> li:nth-child(4)) .wiki-tier-char-chip-name {
       margin-top: 0.375rem;
       letter-spacing: normal;
       font-size: 12px;
+      overflow: visible;
     }
   }
 
