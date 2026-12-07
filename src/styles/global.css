@@ -459,7 +459,7 @@
     @apply text-center text-sm text-white/80;
   }
 
-  /* TOP キャラ一覧: スマホは従来グリッド、sm以上は HP 順 */
+  /* TOP キャラ一覧: スマホは3列チップ、sm以上は HP 順 */
   .wiki-hub-char-list--mobile {
     @apply block sm:hidden;
   }
@@ -2166,7 +2166,7 @@
   }
 
   .wiki-char-grid--tier-chips {
-    @apply grid w-full grid-cols-4 gap-2 sm:gap-3.5 lg:grid-cols-6 lg:gap-4;
+    @apply grid w-full grid-cols-3 gap-2 sm:gap-3.5 sm:grid-cols-4 lg:grid-cols-6 lg:gap-4;
   }
 
   .wiki-char-grid--tier-chips > li {
