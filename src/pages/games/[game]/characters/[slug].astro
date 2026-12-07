@@ -11,6 +11,7 @@ import CharacterWikiBody from '../../../../components/characters/CharacterWikiBo
 import CharacterEvaluationSections from '../../../../components/characters/CharacterEvaluationSections.astro';
 import WikiInPageToc from '../../../../components/layout/WikiInPageToc.astro';
 import LastUpdated from '../../../../components/article/LastUpdated.astro';
+import GuideArticleThumbnail from '../../../../components/article/GuideArticleThumbnail.astro';
 import { buildCharacterPageToc } from '../../../../lib/characterPageToc';
 import { getCharacterPageIntro } from '../../../../lib/characterPageIntro';
 import { WIKI_BRAND_TITLE } from '../../../../lib/constants';
@@ -49,7 +50,7 @@ const pageIntro =
 <GameHubLayout title={pageTitle} description={metaDescription}>
   <WikiLayout rankItems={rankItems} guideItems={guideItems}>
     <article class="wiki-stack content-panel wiki-stack-block">
-      <header class="mb-0 pb-0">
+      <header class="mb-6 border-b border-[#ccc] pb-4">
         <p class="breadcrumb">
           <a href={charactersHubPath(game!)}>キャラ一覧</a>
           <span aria-hidden="true"> › </span>
@@ -57,9 +58,13 @@ const pageIntro =
         </p>
         <h1 class="page-title mt-2 mb-0">{pageTitle}</h1>
         <LastUpdated date={pageUpdatedAt} />
+        <GuideArticleThumbnail
+          game={game!}
+          slug={`character-${character.slug}`}
+          title={pageTitle}
+        />
+        <p class="lead wiki-char-page-intro">{pageIntro}</p>
       </header>
-
-      <p class="lead wiki-char-page-intro">{pageIntro}</p>
 
       <WikiInPageToc items={tocItems} />
 
