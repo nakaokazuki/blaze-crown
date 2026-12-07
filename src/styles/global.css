@@ -2129,16 +2129,33 @@
     @apply tracking-[0.22em] text-[#7a5a18];
   }
 
+  /* キャラ一覧（wiki-char-grid--tier-chips）と同じくスマホ1行3枚 */
   .wiki-tier-char-grid {
-    @apply m-0 flex list-none flex-wrap gap-3 p-0 sm:gap-3.5;
+    @apply m-0 grid w-full list-none grid-cols-3 gap-2 p-0 sm:gap-3.5 sm:grid-cols-4 lg:grid-cols-6 lg:gap-4;
+  }
+
+  .wiki-tier-char-grid > li {
+    @apply min-w-0;
+  }
+
+  .wiki-tier-char-grid .wiki-tier-char-chip {
+    @apply w-full max-w-none p-1 sm:w-full sm:max-w-none sm:p-1.5;
+  }
+
+  .wiki-tier-char-grid .wiki-tier-char-chip-name {
+    @apply text-[10px] leading-tight sm:text-xs;
+  }
+
+  .wiki-tier-char-grid .wiki-tier-char-chip-portrait .wiki-char-portrait-type-badge {
+    @apply px-1.5 text-[10px] sm:px-2 sm:text-[12px];
   }
 
   .wiki-tier-char-grid--pool {
-    @apply gap-3 sm:gap-3.5;
+    @apply gap-2 sm:gap-3.5;
   }
 
   .wiki-tier-char-empty {
-    @apply w-full py-4 text-center text-sm text-[var(--g8-text-muted)];
+    @apply col-span-full py-4 text-center text-sm text-[var(--g8-text-muted)];
   }
 
   .wiki-tier-char-chip {
