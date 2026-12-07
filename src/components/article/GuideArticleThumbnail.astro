@@ -17,9 +17,10 @@ const src = guideThumbSrc(game, guideSlugForThumb(slug));
     src={src}
     alt=""
     class="article-guide-thumb"
-    width={640}
-    height={360}
-    loading="lazy"
+    width={1280}
+    height={720}
+    loading="eager"
+    fetchpriority="high"
     decoding="async"
   />
   <figcaption class="sr-only">{title}のサムネイル</figcaption>
