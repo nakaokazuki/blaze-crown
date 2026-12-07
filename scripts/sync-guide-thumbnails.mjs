@@ -1,6 +1,8 @@
 /**
- * thumbnail/ に置いた PNG（ファイル名 = 記事 title）を
- * public/games/blaze-crown/guides/{slug}/thumb.png へコピーする。
+ * thumbnail/ に置いた画像（ファイル名 = 記事 title）を
+ * public/games/blaze-crown/guides/{slug}/thumb.* へコピーする。
+ *
+ * 攻略 MDX の title に加え、公開キャラの「{name}の評価と性能」→ character-{slug} も対象。
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,6 +11,7 @@ const ROOT = path.join(import.meta.dirname, '..');
 const GAME = 'blaze-crown';
 const THUMB_DIR = path.join(ROOT, 'thumbnail');
 const GUIDES_DIR = path.join(ROOT, 'content', 'games', GAME, 'guides');
+const CHARACTERS_YAML = path.join(ROOT, 'content', 'games', GAME, 'data', 'characters.yaml');
 const OUT_BASE = path.join(ROOT, 'public', 'games', GAME, 'guides');
 
 function normalize(s) {
@@ -29,13 +32,28 @@ function readGuideTitles() {
   return map;
 }
 
+/** characters.yaml の公開キャラ → 「{name}の評価と性能」 */
+function readCharacterEvalTitles(map) {
+  if (!fs.existsSync(CHARACTERS_YAML)) return map;
+  const raw = fs.readFileSync(CHARACTERS_YAML, 'utf8');
+  const blocks = raw.split(/\n(?=  - slug:)/);
+  for (const block of blocks) {
+    const slug = block.match(/^\s*-?\s*slug:\s*(\S+)/m)?.[1];
+    const name = block.match(/^\s*name:\s*(.+)\s*$/m)?.[1]?.trim();
+    const published = /^\s*published:\s*true\s*$/m.test(block);
+    if (!slug || !name || !published) continue;
+    map.set(normalize(`${name}の評価と性能`), `character-${slug}`);
+  }
+  return map;
+}
+
 function main() {
   if (!fs.existsSync(THUMB_DIR)) {
     console.log('thumbnail/ がありません。スキップします。');
     return;
   }
 
-  const titleToSlug = readGuideTitles();
+  const titleToSlug = readCharacterEvalTitles(readGuideTitles());
   const files = fs.readdirSync(THUMB_DIR).filter((f) => /\.(png|jpe?g|webp)$/i.test(f));
 
   if (files.length === 0) {

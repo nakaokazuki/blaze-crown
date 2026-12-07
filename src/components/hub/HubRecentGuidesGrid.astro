@@ -51,11 +51,13 @@ function chunkItems(items: GuideListItem[], size: number): GuideListItem[][] {
 }
 
 function thumbFor(item: GuideListItem): string {
+  const fromGuide = guideThumbSrc(game, item.slug);
+  if (!fromGuide.endsWith('/banner.png')) return fromGuide;
   if (item.slug.startsWith('character-')) {
     const characterSlug = item.slug.slice('character-'.length);
-    return characterImageBySlug.get(characterSlug) ?? guideThumbSrc(game, item.slug);
+    return characterImageBySlug.get(characterSlug) ?? fromGuide;
   }
-  return guideThumbSrc(game, item.slug);
+  return fromGuide;
 }
 
 const hasAny = allItems.length > 0;
