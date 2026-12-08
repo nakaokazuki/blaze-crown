@@ -36,6 +36,43 @@
   border-color: var(--wiki-accent);
 }
 
+.tournament-example {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tournament-example-lead {
+  margin: 0;
+}
+
+.tournament-list-card--example {
+  cursor: default;
+  border-style: dashed;
+  background: color-mix(in srgb, var(--wiki-accent) 6%, #fff);
+}
+
+.tournament-list-card--example:hover {
+  border-color: color-mix(in srgb, var(--wiki-accent) 35%, #e5e7eb);
+}
+
+.tournament-example-badge {
+  display: inline-block;
+  margin: 0 0 0.35rem;
+  padding: 0.1rem 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #92400e;
+  background: #fef3c7;
+  border-radius: 0.25rem;
+}
+
+.tournament-example-bracket-caption {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+}
+
 .tournament-list-thumb {
   width: 4.5rem;
   height: 4.5rem;

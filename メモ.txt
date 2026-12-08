@@ -44,3 +44,29 @@
 - Deploy が `npx wrangler deploy` の **Workers** プロジェクトは、ビルドログに `@astrojs/cloudflare`・IMAGES・SESSION が出て **Failed** になりやすい（リポジトリは静的 SSG のみ）。
 - **blaze-crown.com** は **Pages** の Production が正。Workers の赤い Failed は本番に影響しないことがある。
 - 対処: Workers から Git 連携を外す／Pages のみ運用。または Pages を新規作成してドメインを付け替え。
+
+### ビルド成功後の deploy で Authentication error [10000]（2026-12-08）
+
+ログ例:
+
+- `Success: Build command completed` のあと
+- `Executing user deploy command: npx wrangler pages deploy dist --project-name=blaze-crown`
+- `Authentication error [code: 10000]`（`CLOUDFLARE_API_TOKEN` 経由）
+
+**原因:** Git 連携した **Workers** プロジェクトに「デプロイコマンド」が付いている。トークンに **Cloudflare Pages → Edit** が無いと `wrangler pages deploy` だけ失敗する。
+
+**本番の正:** **Pages** プロジェクト `blaze-crown`（Build `npm run build` / Output `dist`）。こちらはビルド後に自動で `dist` と `functions/` を載せるため、**wrangler pages deploy は不要**。MCP 確認時点でも Pages の deploy は Success、`blaze-crown.com` は active。
+
+**推奨対処（Workers の赤を消す）:**
+
+1. **Workers & Pages** を開く
+2. 一覧で **Workers** 側の `blaze-crown`（Pages ではない）を選ぶ
+3. **Settings → Builds**
+   - **Deploy command** を **空にする**（推奨）または Git 連携を **Disconnect**
+   - 使っていなければビルド用 **CLOUDFLARE_API_TOKEN** も削除
+4. 本番確認は **Pages** の `blaze-crown` → **Deployments** の Success のみ見る
+
+**どうしても Workers から `wrangler pages deploy` したい場合のみ:**
+
+- [API Tokens](https://dash.cloudflare.com/profile/api-tokens) でテンプレート「Edit Cloudflare Workers」ではなく、**Account → Cloudflare Pages → Edit** を含むトークンを作成
+- Workers の Builds 環境変数 `CLOUDFLARE_API_TOKEN` に設定（Pages の Production 環境変数とは別枠）

@@ -1,0 +1,24 @@
+---
+description: Cloudflare・Supabase は MCP で操作する（Pages / DB / 環境変数など）
+alwaysApply: true
+---
+
+# Cloudflare / Supabase（MCP）
+
+このプロジェクトでは次のリモート MCP を使う。
+
+| MCP | URL（設定は `.cursor/mcp.json`） |
+|-----|--------------------------------|
+| **cloudflare** | `https://mcp.cloudflare.com/mcp` — DNS、Workers & Pages、デプロイ、環境変数など |
+| **supabase** | `https://mcp.supabase.com/mcp?project_ref=sdykcozugiqhbouyqcvz` — DB、マイグレーション、Auth 設定など（blaze-crown プロジェクトにスコープ） |
+
+## 手順
+
+1. Cursor **Settings → Tools & MCP** で `cloudflare` / `supabase` が表示されているか確認する。
+2. 未接続なら **Log in** / **Connect** からブラウザで OAuth（Cloudflare 権限・Supabase 組織の承認）。
+3. 接続後は API 操作を **MCP ツール優先**で行う。ローカルには `wrangler`（devDependency）があるが、本番 Pages の設定確認・変更は MCP を使う。
+
+## 補足
+
+- Supabase を読み取り専用にしたい場合は URL に `&read_only=true` を付ける（`.cursor/mcp.json`）。
+- 環境変数の値そのものはリポジトリに書かない。Cloudflare / Supabase ダッシュボードまたは MCP 経由で扱う。
