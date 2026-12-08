@@ -119,13 +119,19 @@ export default function ProfilePanel({ variant = 'popover', onSaved, onClose }: 
           <span className="game-header-profile-label">メールアドレス：</span>
           <span className="game-header-profile-value">{email}</span>
         </p>
-        <div className="game-header-profile-line">
+        <p
+          className={
+            editing
+              ? 'game-header-profile-line game-header-profile-line--edit'
+              : 'game-header-profile-line'
+          }
+        >
           <span className="game-header-profile-label">ユーザー名：</span>
           {editing ? (
-            <div className="game-header-profile-edit">
+            <>
               <input
                 type="text"
-                className="game-header-profile-input"
+                className="game-header-profile-input game-header-profile-input--inline"
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
                 maxLength={32}
@@ -133,7 +139,7 @@ export default function ProfilePanel({ variant = 'popover', onSaved, onClose }: 
                 placeholder="表示名"
                 aria-required={requireUsername}
               />
-              <div className="game-header-profile-edit-actions">
+              <span className="game-header-profile-edit-actions game-header-profile-edit-actions--inline">
                 <button
                   type="button"
                   className="game-header-profile-btn game-header-profile-btn--primary"
@@ -156,8 +162,8 @@ export default function ProfilePanel({ variant = 'popover', onSaved, onClose }: 
                     キャンセル
                   </button>
                 )}
-              </div>
-            </div>
+              </span>
+            </>
           ) : (
             <span className="game-header-profile-value game-header-profile-username-value">
               {username || '未設定'}
@@ -170,7 +176,7 @@ export default function ProfilePanel({ variant = 'popover', onSaved, onClose }: 
               </button>
             </span>
           )}
-        </div>
+        </p>
       </div>
 
       {requireUsername && !editing && (

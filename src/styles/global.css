@@ -325,15 +325,15 @@
   }
 
   .game-header-profile-popover {
-    @apply absolute right-0 top-[calc(100%+0.5rem)] z-50 w-[min(100vw-2rem,20rem)];
+    @apply absolute right-0 top-[calc(100%+0.5rem)] z-50 w-max max-w-[calc(100vw-2rem)];
   }
 
   .game-header-profile-panel {
-    @apply rounded-lg border border-[var(--g8-border)] bg-white p-4 shadow-lg;
+    @apply w-max max-w-[calc(100vw-2rem)] rounded-lg border border-[var(--g8-border)] bg-white p-4 shadow-lg;
   }
 
   .game-header-profile-panel--page {
-    @apply max-w-lg shadow-sm;
+    @apply w-full max-w-lg shadow-sm;
   }
 
   .game-header-profile-panel-head {
@@ -369,36 +369,39 @@
   }
 
   .game-header-profile-line {
-    @apply m-0;
+    @apply m-0 flex w-max max-w-full flex-nowrap items-center gap-0 whitespace-nowrap;
+  }
+
+  .game-header-profile-line--edit {
+    @apply flex-wrap gap-x-2 gap-y-2;
   }
 
   .game-header-profile-label {
-    @apply font-bold;
+    @apply shrink-0 font-bold;
   }
 
   .game-header-profile-value {
-    @apply font-normal;
-    word-break: break-all;
+    @apply min-w-0 font-normal;
   }
 
   .game-header-profile-username-value {
-    @apply inline-flex flex-wrap items-center gap-x-2 gap-y-1;
+    @apply inline-flex shrink-0 flex-nowrap items-center gap-2;
   }
 
   .game-header-profile-change {
     @apply cursor-pointer border-0 bg-transparent p-0 text-xs font-bold text-[var(--g8-link)] underline;
   }
 
-  .game-header-profile-edit {
-    @apply mt-1 flex w-full flex-col gap-2;
-  }
-
   .game-header-profile-input {
-    @apply w-full rounded border border-[var(--g8-border)] bg-white px-2.5 py-2 text-sm text-[var(--g8-text)];
+    @apply min-w-[8rem] rounded border border-[var(--g8-border)] bg-white px-2.5 py-1.5 text-sm text-[var(--g8-text)];
   }
 
-  .game-header-profile-edit-actions {
-    @apply flex flex-wrap gap-2;
+  .game-header-profile-input--inline {
+    @apply w-auto max-w-[12rem] shrink-0;
+  }
+
+  .game-header-profile-edit-actions--inline {
+    @apply inline-flex shrink-0 flex-nowrap items-center gap-2;
   }
 
   .game-header-profile-btn {
@@ -415,8 +418,46 @@
 
   @media (max-width: 640px) {
     .game-header-profile-popover {
-      @apply fixed right-4 left-auto top-[4.25rem] w-[min(100vw-2rem,20rem)];
+      @apply fixed right-4 left-auto top-[4.25rem] w-max max-w-[calc(100vw-2rem)];
     }
+  }
+
+  .admin-site-users-panel {
+    @apply max-w-none p-4 sm:p-6;
+  }
+
+  .admin-site-users-head {
+    @apply mb-3 flex flex-wrap items-center justify-between gap-3;
+  }
+
+  .admin-site-users-lead {
+    @apply mb-4 text-sm leading-relaxed text-[#666];
+  }
+
+  .admin-site-users-lead code {
+    @apply text-xs;
+  }
+
+  .admin-site-users-error {
+    @apply mb-4 text-sm font-bold text-[#c62828];
+  }
+
+  .admin-site-users-table-wrap {
+    @apply max-w-full overflow-x-auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-site-users-table {
+    @apply w-full min-w-[32rem] border-collapse text-left text-sm;
+  }
+
+  .admin-site-users-table th {
+    @apply border-b-2 border-[#222] bg-[var(--g8-heading-bg)] px-3 py-2 font-bold text-[var(--g8-text)];
+  }
+
+  .admin-site-users-table td {
+    @apply border-b border-[var(--g8-border-light)] px-3 py-2.5 align-top text-[var(--g8-text)];
+    word-break: break-all;
   }
 
   .game-header-brand {

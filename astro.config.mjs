@@ -18,6 +18,7 @@ export default defineConfig({
         if (page.includes('/drafts/')) return false;
         if (page.includes('/events/')) return false;
         if (page.includes('/account')) return false;
+        if (page.includes('/admin/')) return false;
         return true;
       },
     }),

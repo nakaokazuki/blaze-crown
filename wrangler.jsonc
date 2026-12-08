@@ -7,6 +7,7 @@
   // 公開キー（Publishable / URL）。ビルド時の import.meta.env と Functions の env に使う。
   "vars": {
     "PUBLIC_SUPABASE_URL": "https://sdykcozugiqhbouyqcvz.supabase.co",
-    "PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_7yzpDfnDCkEa_YUrk52sWw_1ciSE9_C"
+    "PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_7yzpDfnDCkEa_YUrk52sWw_1ciSE9_C",
+    "EVENT_ADMIN_EMAILS": "contact.work0804@gmail.com"
   }
 }
