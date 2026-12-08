@@ -17,10 +17,31 @@ const WIKI_INLINE_KEYWORDS = [
 
 /** スキル／パッシブ／スペシャル効果を表示用の行に整形（「 / 」区切り → 改行、余分な空白を整理） */
 export function formatSkillEffectLines(effect: string): string[] {
-  return effect
+  const lines = effect
     .split(/\s*\/\s*/)
     .map((line) => normalizeSkillEffectLine(line))
     .filter(Boolean);
+
+  return mergeHpAttackStatLines(lines);
+}
+
+/**
+ * 「リトルキャノン：HP87」「攻撃力87」のように分かれた召喚ステータスを
+ * 「リトルキャノン：HP87・攻撃力87」へまとめる
+ */
+function mergeHpAttackStatLines(lines: string[]): string[] {
+  const merged: string[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    const current = lines[i]!;
+    const next = lines[i + 1];
+    if (next && /：HP[0-9０-９]+$/.test(current) && /^攻撃力[0-9０-９]+$/.test(next)) {
+      merged.push(`${current}・${next}`);
+      i += 1;
+      continue;
+    }
+    merged.push(current);
+  }
+  return merged;
 }
 
 function escapeRegExp(value: string): string {
