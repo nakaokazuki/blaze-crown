@@ -270,9 +270,9 @@
     @apply aspect-video w-full rounded-sm border border-[var(--g8-border)] bg-[#0d1528] object-cover;
   }
 
-  /* サムネ下〜リード上を、リード下〜ヘッダー下線（pb-4）と同じ余白に */
+  /* サムネ上下余白を上側（mt-3）に揃える */
   .article-guide-thumb-wrap + .lead {
-    @apply mt-4;
+    @apply mt-3;
   }
 
   .skip-link {
@@ -1021,8 +1021,8 @@
   }
 
   .wiki-char-page-intro {
-    /* サムネ下〜リード上を、リード下〜ヘッダー下線（pb-4）と同じ余白に */
-    @apply mb-0 mt-4;
+    /* サムネ上下余白を上側（mt-3）に揃える */
+    @apply mb-0 mt-3;
   }
 
   .wiki-char-deck-rec-list {
