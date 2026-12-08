@@ -296,28 +296,127 @@
     @apply ml-auto flex shrink-0 flex-wrap items-center justify-end gap-2;
   }
 
-  .game-header-util-link--auth {
-    @apply cursor-pointer border-0 font-[inherit] text-[inherit];
-  }
-
   .game-header-auth-status {
     @apply inline-block min-w-[2rem] text-center text-sm text-[#888];
   }
 
-  .game-header-profile-link {
-    @apply inline-flex max-w-[min(52vw,14rem)] items-center gap-2 rounded border border-[var(--g8-border)] bg-[var(--g8-tab-bg)] px-2 py-1.5 text-sm font-bold text-[var(--g8-link)] no-underline hover:bg-white sm:max-w-none sm:px-3;
+  .game-header-auth-btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-bold leading-none no-underline shadow-sm transition-[background-color,border-color,box-shadow,transform] duration-150;
   }
 
-  .game-header-profile-avatar {
-    @apply size-7 shrink-0 rounded-full object-cover;
+  .game-header-auth-btn:active {
+    @apply scale-[0.98];
   }
 
-  .game-header-profile-avatar--fallback {
-    @apply flex items-center justify-center bg-[#222] text-xs font-bold text-white;
+  .game-header-auth-btn--login {
+    @apply cursor-pointer border-0 border-b-2 border-[#e5a10a] bg-[#ffb11b] font-[inherit] text-[#222] hover:bg-[#ffc44d];
   }
 
-  .game-header-profile-text {
-    @apply truncate;
+  .game-header-auth-btn--profile {
+    @apply border border-[var(--g8-border)] bg-white text-[var(--g8-text)] hover:border-[#ccc] hover:bg-[#fafafa];
+  }
+
+  .game-header-auth-icon {
+    @apply size-[1.125rem] shrink-0 opacity-80;
+  }
+
+  .game-header-auth-wrap {
+    @apply relative;
+  }
+
+  .game-header-profile-popover {
+    @apply absolute right-0 top-[calc(100%+0.5rem)] z-50 w-[min(100vw-2rem,20rem)];
+  }
+
+  .game-header-profile-panel {
+    @apply rounded-lg border border-[var(--g8-border)] bg-white p-4 shadow-lg;
+  }
+
+  .game-header-profile-panel--page {
+    @apply max-w-lg shadow-sm;
+  }
+
+  .game-header-profile-panel-head {
+    @apply mb-3 flex items-start justify-between gap-2 border-b border-[var(--g8-border-light)] pb-2;
+  }
+
+  .game-header-profile-panel-title {
+    @apply m-0 text-sm font-bold text-[var(--g8-text)];
+  }
+
+  .game-header-profile-panel-close {
+    @apply -mr-1 -mt-1 cursor-pointer border-0 bg-transparent px-2 py-0 text-xl leading-none text-[#888] hover:text-[#222];
+  }
+
+  .game-header-profile-panel-stack {
+    @apply flex flex-col gap-3;
+  }
+
+  .game-header-profile-panel-muted {
+    @apply m-0 text-sm text-[#666];
+  }
+
+  .game-header-profile-panel-hint {
+    @apply m-0 mt-2 text-xs leading-relaxed text-[#888];
+  }
+
+  .game-header-profile-panel-message {
+    @apply m-0 mt-2 text-xs font-bold text-[var(--g8-link)];
+  }
+
+  .game-header-profile-fields {
+    @apply flex flex-col gap-2.5 text-sm leading-relaxed text-[var(--g8-text)];
+  }
+
+  .game-header-profile-line {
+    @apply m-0;
+  }
+
+  .game-header-profile-label {
+    @apply font-bold;
+  }
+
+  .game-header-profile-value {
+    @apply font-normal;
+    word-break: break-all;
+  }
+
+  .game-header-profile-username-value {
+    @apply inline-flex flex-wrap items-center gap-x-2 gap-y-1;
+  }
+
+  .game-header-profile-change {
+    @apply cursor-pointer border-0 bg-transparent p-0 text-xs font-bold text-[var(--g8-link)] underline;
+  }
+
+  .game-header-profile-edit {
+    @apply mt-1 flex w-full flex-col gap-2;
+  }
+
+  .game-header-profile-input {
+    @apply w-full rounded border border-[var(--g8-border)] bg-white px-2.5 py-2 text-sm text-[var(--g8-text)];
+  }
+
+  .game-header-profile-edit-actions {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .game-header-profile-btn {
+    @apply cursor-pointer rounded border border-[var(--g8-border)] bg-white px-3 py-1.5 text-xs font-bold text-[var(--g8-text)] hover:bg-[#fafafa] disabled:opacity-50;
+  }
+
+  .game-header-profile-btn--primary {
+    @apply border-[#e5a10a] bg-[#ffb11b] hover:bg-[#ffc44d];
+  }
+
+  .game-header-profile-btn--logout {
+    @apply mt-4 w-full;
+  }
+
+  @media (max-width: 640px) {
+    .game-header-profile-popover {
+      @apply fixed right-4 left-auto top-[4.25rem] w-[min(100vw-2rem,20rem)];
+    }
   }
 
   .game-header-brand {
