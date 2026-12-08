@@ -33,8 +33,7 @@ const BY_SLUG: Record<string, CharacterDifficulty> = {
   },
   murasame: {
     level: '初心者向け',
-    reason:
-      '低コスト技を連打し、陣形を無視して攻められるアタッカー。鬼神乱舞の解放タイミングを意識すれば、基本の攻撃ルートで戦いやすいため。',
+    reason: '陣形無視のスキルが多く苦手な敵を優先的に処理できる。',
   },
   noel: {
     level: '中級者向け',
