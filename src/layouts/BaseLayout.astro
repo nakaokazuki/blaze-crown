@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 import { SITE_NAME, SITE_TITLE_PREFIX, DEFAULT_GAME, WIKI_BRAND_TITLE } from '../lib/constants';
+import { showDraftGuidesNavInSsr } from '../lib/draftNav';
+import HeaderAuth from '../components/auth/HeaderAuth';
 interface Props {
   title: string;
   description?: string;
@@ -27,7 +29,8 @@ const fullTitle = !appendSiteName ? title : `${SITE_TITLE_PREFIX}${title}`;
 const gameLogoSrc = `/games/${game}/logo.png`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
-const showDraftGuidesNav = import.meta.env.DEV && wikiChrome;
+const showDraftGuidesNav = wikiChrome && showDraftGuidesNavInSsr();
+const draftNavLocalhostOnly = wikiChrome && import.meta.env.PROD;
 ---
 
 <!doctype html>
@@ -93,15 +96,23 @@ const showDraftGuidesNav = import.meta.env.DEV && wikiChrome;
                   <span class="game-header-sub">【非公式】攻略サイト</span>
                 </span>
               </a>
-              {
-                showDraftGuidesNav && (
-                  <nav class="game-header-utils" aria-label="開発用ナビ">
-                    <a href="/drafts/" class="game-header-util-link">
-                      下書き一覧
-                    </a>
-                  </nav>
-                )
-              }
+              <div class="game-header-actions">
+                {
+                  wikiChrome && (showDraftGuidesNav || draftNavLocalhostOnly) && (
+                    <nav
+                      class="game-header-utils game-header-utils--draft"
+                      aria-label="開発用ナビ"
+                      hidden={draftNavLocalhostOnly ? true : undefined}
+                      data-local-draft-nav={draftNavLocalhostOnly ? '' : undefined}
+                    >
+                      <a href="/drafts/" class="game-header-util-link">
+                        下書き一覧
+                      </a>
+                    </nav>
+                  )
+                }
+                <HeaderAuth client:idle />
+              </div>
             </div>
           </div>
         </header>
@@ -111,6 +122,7 @@ const showDraftGuidesNav = import.meta.env.DEV && wikiChrome;
             <a href="/" class="site-brand">
               {SITE_NAME}
             </a>
+            <HeaderAuth client:idle />
           </div>
         </header>
       )
@@ -134,6 +146,18 @@ const showDraftGuidesNav = import.meta.env.DEV && wikiChrome;
         <span>非公式攻略サイト</span>
       </div>
     </footer>
+    {
+      draftNavLocalhostOnly && (
+        <script is:inline>
+          {`(function () {
+            var h = location.hostname;
+            if (h !== 'localhost' && h !== '127.0.0.1') return;
+            var nav = document.querySelector('[data-local-draft-nav]');
+            if (nav) nav.hidden = false;
+          })();`}
+        </script>
+      )
+    }
     {
       wikiChrome && (
         <script is:inline>

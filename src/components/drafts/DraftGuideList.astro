@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  drafts: CollectionEntry<'draftGuides'>[];
+}
+
+const { drafts } = Astro.props;
+---
+
+<h1 class="page-title mb-2">下書き一覧（開発のみ）</h1>
+<p class="mb-6 text-sm text-[#666]">
+  <code>content/drafts/guides/</code> の MDX。本番サイトのヘッダーからは出しません。
+</p>
+{
+  drafts.length === 0 ? (
+    <p>下書きがありません。</p>
+  ) : (
+    <ul class="wiki-stack list-none p-0">
+      {
+        drafts.map((entry) => (
+          <li class="content-panel mb-3 p-4">
+            <a class="text-lg font-bold" href={`/drafts/${entry.id}/`}>
+              {entry.data.title}
+            </a>
+            <p class="mt-1 text-sm text-[#666]">{entry.data.description}</p>
+            <p class="mt-2 text-xs text-[#888]">
+              <code>{entry.id}.mdx</code>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  )
+}

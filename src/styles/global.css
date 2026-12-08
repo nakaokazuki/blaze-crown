@@ -292,8 +292,36 @@
     @apply flex w-full max-w-none flex-wrap items-center justify-between gap-3 px-4 py-2 lg:px-6;
   }
 
+  .game-header-actions {
+    @apply ml-auto flex shrink-0 flex-wrap items-center justify-end gap-2;
+  }
+
+  .game-header-util-link--auth {
+    @apply cursor-pointer border-0 font-[inherit] text-[inherit];
+  }
+
+  .game-header-auth-status {
+    @apply inline-block min-w-[2rem] text-center text-sm text-[#888];
+  }
+
+  .game-header-profile-link {
+    @apply inline-flex max-w-[min(52vw,14rem)] items-center gap-2 rounded border border-[var(--g8-border)] bg-[var(--g8-tab-bg)] px-2 py-1.5 text-sm font-bold text-[var(--g8-link)] no-underline hover:bg-white sm:max-w-none sm:px-3;
+  }
+
+  .game-header-profile-avatar {
+    @apply size-7 shrink-0 rounded-full object-cover;
+  }
+
+  .game-header-profile-avatar--fallback {
+    @apply flex items-center justify-center bg-[#222] text-xs font-bold text-white;
+  }
+
+  .game-header-profile-text {
+    @apply truncate;
+  }
+
   .game-header-brand {
-    @apply flex items-center gap-3 no-underline hover:no-underline;
+    @apply flex min-w-0 flex-1 items-center gap-3 no-underline hover:no-underline;
   }
 
   .game-header-logo {
@@ -309,7 +337,11 @@
   }
 
   .game-header-utils {
-    @apply flex gap-2 text-sm font-bold;
+    @apply flex shrink-0 gap-2 text-sm font-bold;
+  }
+
+  .game-header-utils--draft {
+    @apply self-center;
   }
 
   .game-header-util-link {
@@ -1977,6 +2009,108 @@
 
   .site-operator-x-chip:hover .site-operator-x-chip-handle {
     @apply underline;
+  }
+
+  .guild-spotlight-hero {
+    @apply mb-6 flex flex-col items-center gap-4;
+  }
+
+  .guild-spotlight-icon {
+    @apply block size-40 rounded-xl border border-[var(--g8-border)] object-cover;
+  }
+
+  .guild-spotlight-social {
+    @apply flex flex-wrap items-center justify-center gap-3;
+  }
+
+  .guild-spotlight-social-link {
+    @apply no-underline;
+  }
+
+  .guild-spotlight-social-icon {
+    @apply flex h-10 w-10 items-center justify-center rounded-full text-white transition-opacity hover:opacity-90;
+  }
+
+  .guild-spotlight-social-icon svg {
+    @apply h-5 w-5;
+  }
+
+  .guild-spotlight-social-icon--x {
+    @apply bg-[#111];
+  }
+
+  .guild-spotlight-social-icon--youtube {
+    @apply bg-[#ff0000];
+  }
+
+  .guild-member-list {
+    @apply flex flex-col gap-6;
+  }
+
+  .guild-member-card {
+    @apply rounded-lg border border-[var(--g8-border)] bg-white p-4 text-center;
+  }
+
+  .guild-member-card--master {
+    @apply relative overflow-hidden border-2 border-[#e5a10a] bg-gradient-to-b from-[#fff9eb] to-white px-5 py-6 shadow-sm;
+  }
+
+  .guild-member-badge {
+    @apply m-0 mb-3 inline-block rounded-full bg-[#ffb11b] px-3 py-1 text-xs font-bold tracking-wide text-[#222];
+  }
+
+  .guild-member-portrait-wrap {
+    @apply mx-auto mb-2 flex justify-center;
+  }
+
+  .guild-member-portrait-wrap--master {
+    @apply mb-3;
+  }
+
+  .guild-member-portrait {
+    @apply rounded-full border-2 border-white object-cover shadow-md;
+  }
+
+  .guild-member-portrait--sm {
+    @apply size-[5.5rem] border-[var(--g8-border-light)];
+  }
+
+  .guild-member-portrait--placeholder {
+    @apply flex items-center justify-center rounded-full border-2 border-dashed border-[var(--g8-border)] bg-[#fafafa];
+    width: 7.5rem;
+    height: 7.5rem;
+  }
+
+  .guild-member-portrait--sm.guild-member-portrait--placeholder {
+    @apply size-[5.5rem];
+  }
+
+  .guild-member-name {
+    @apply m-0 text-lg font-bold text-[var(--g8-text)];
+  }
+
+  .guild-member-name--master {
+    @apply mt-0;
+  }
+
+  .guild-member-name--sm {
+    @apply mt-2 text-base;
+  }
+
+  .guild-member-note {
+    @apply m-0 mt-2 text-sm leading-relaxed text-[#666];
+  }
+
+  .guild-member-note--sm {
+    @apply mt-1 text-xs;
+  }
+
+  .guild-member-grid {
+    @apply m-0 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 md:grid-cols-4;
+  }
+
+  .guild-member-card--member {
+    @apply h-full p-3;
   }
 
   .site-operator-achievements-block {

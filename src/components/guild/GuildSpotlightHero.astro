@@ -1,0 +1,71 @@
+---
+interface Props {
+  /** 例: /games/blaze-crown/guides/guild-spotlight/icon.webp */
+  iconSrc?: string;
+  iconAlt?: string;
+  xUrl?: string;
+  youtubeUrl?: string;
+}
+
+const {
+  iconSrc,
+  iconAlt = '',
+  xUrl = '#',
+  youtubeUrl = '#',
+} = Astro.props;
+---
+
+<div class="guild-spotlight-hero not-prose">
+  {
+    iconSrc ? (
+      <img
+        src={iconSrc}
+        alt={iconAlt}
+        width={160}
+        height={160}
+        class="guild-spotlight-icon"
+        loading="lazy"
+        decoding="async"
+      />
+    ) : (
+      <div class="guild-spotlight-icon media-placeholder media-placeholder--square" role="img" aria-label="ギルドアイコン（未設定）">
+        <span class="media-placeholder-label">ギルドアイコン<br />（画像を差し替え）</span>
+      </div>
+    )
+  }
+
+  <div class="guild-spotlight-social" aria-label="ギルドの SNS">
+    <a
+      href={xUrl}
+      class="guild-spotlight-social-link"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="X"
+    >
+      <span class="guild-spotlight-social-icon guild-spotlight-social-icon--x" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <path
+            fill="currentColor"
+            d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"
+          />
+        </svg>
+      </span>
+    </a>
+    <a
+      href={youtubeUrl}
+      class="guild-spotlight-social-link"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="YouTube"
+    >
+      <span class="guild-spotlight-social-icon guild-spotlight-social-icon--youtube" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <path
+            fill="currentColor"
+            d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1 31.5 31.5 0 0 0 .5-5.8 31.5 31.5 0 0 0-.5-5.8zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"
+          />
+        </svg>
+      </span>
+    </a>
+  </div>
+</div>

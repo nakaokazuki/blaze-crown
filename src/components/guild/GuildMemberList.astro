@@ -1,0 +1,94 @@
+---
+export type GuildMember = {
+  name: string;
+  /** 一言（任意） */
+  note?: string;
+  portraitSrc?: string;
+  portraitAlt?: string;
+};
+
+interface Props {
+  master: GuildMember;
+  members?: GuildMember[];
+}
+
+const {
+  master,
+  members = [
+    { name: '【メンバー名】' },
+    { name: '【メンバー名】' },
+    { name: '【メンバー名】' },
+  ],
+} = Astro.props;
+---
+
+<div class="guild-member-list not-prose">
+  <article class="guild-member-card guild-member-card--master">
+    <p class="guild-member-badge">ギルドマスター</p>
+    <div class="guild-member-portrait-wrap guild-member-portrait-wrap--master">
+      {
+        master.portraitSrc ? (
+          <img
+            src={master.portraitSrc}
+            alt={master.portraitAlt ?? master.name}
+            width={120}
+            height={120}
+            class="guild-member-portrait"
+            loading="lazy"
+            decoding="async"
+          />
+        ) : (
+          <div
+            class="guild-member-portrait guild-member-portrait--placeholder"
+            role="img"
+            aria-label={master.name ? `${master.name}のアイコン（未設定）` : 'ギルドマスターのアイコン（未設定）'}
+          >
+            <span class="media-placeholder-label">アイコン</span>
+          </div>
+        )
+      }
+    </div>
+    <p class="guild-member-name guild-member-name--master">{master.name.trim() || 'ギルドマスター名'}</p>
+    {master.note && <p class="guild-member-note">{master.note}</p>}
+  </article>
+
+  {
+    members.length > 0 && (
+      <ul class="guild-member-grid">
+        {
+          members.map((member) => (
+            <li>
+              <article class="guild-member-card guild-member-card--member">
+                <div class="guild-member-portrait-wrap">
+                  {
+                    member.portraitSrc ? (
+                      <img
+                        src={member.portraitSrc}
+                        alt={member.portraitAlt ?? member.name}
+                        width={88}
+                        height={88}
+                        class="guild-member-portrait guild-member-portrait--sm"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ) : (
+                      <div
+                        class="guild-member-portrait guild-member-portrait--sm guild-member-portrait--placeholder"
+                        role="img"
+                        aria-label={`${member.name}のアイコン（未設定）`}
+                      >
+                        <span class="media-placeholder-label">アイコン</span>
+                      </div>
+                    )
+                  }
+                </div>
+                <p class="guild-member-name guild-member-name--sm">{member.name}</p>
+                {member.note && <p class="guild-member-note guild-member-note--sm">{member.note}</p>}
+              </article>
+            </li>
+          ))
+        }
+      </ul>
+    )
+  }
+</div>
