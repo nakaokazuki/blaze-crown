@@ -22,6 +22,8 @@ const BY_SLUG: Record<string, string> = {
     '<strong>祈りレベル</strong>を上げることが重要。コストが少なめの技が多いため、手札にあればどんどん使う。特殊効果の付いているスキルが多いため、相手に効果のある特殊効果のスキルがあればすぐに使わずタイミングを読むことが重要。',
   espada:
     '<strong>ライトニングピアース</strong>で<strong>SPD</strong>を上昇させてから、<strong>シールドオーダー</strong>や<strong>ファランクス</strong>のシールドを使用することで、味方を守りやすくなる。また、<strong>ファランクス</strong>は受けるダメージを1回無効化できる強力なスキルだが、コストが3と重いため、使用するタイミングを見極めることが重要。必要のない場面では無理に使用しないようにしよう。',
+  fangtian:
+    '<strong>パワーチャージ</strong>→<strong>紅蓮槍</strong>→<strong>神速突き</strong>の順番がダメージを最大化できる。<strong>大旋風</strong>と<strong>飛将墜撃</strong>は<strong>パワーチャージ</strong>の後に打つことがおすすめです。',
 };
 
 export function getCharacterPlayTips(slug: string): string | undefined {
