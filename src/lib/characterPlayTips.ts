@@ -17,7 +17,7 @@ const BY_SLUG: Record<string, string> = {
   zaphiel:
     '不利な相手や厄介なキャラは、陣形を無視して当てられる<strong>スコーピオンテイル</strong>で狙い撃ちしやすい。必要エナジーが6と重いので、<strong>サンドバイパー</strong>で相手のエナジーを削りつつ自身のエナジーを無駄に使わず、撃ちどきまで溜める<strong>エナジー管理</strong>が重要なキャラ。',
   murasame:
-    '<p>スペシャルが特に強力なため解放できる構成をおすすめする。</p><ul><li><strong>回復スキルを持つキャラとの組み合わせ</strong><br />レオニスの<strong>ロイヤルヒール</strong>やノエルの<strong>ホーリードーム</strong>の効果が受けられる配置にし、回復をする。</li><li><strong>シールドスキルを持つキャラとの組み合わせ</strong><br />ダンの<strong>マグネットアーマー</strong>やノエルの<strong>ビッグドーム</strong>などでムラサメの被ダメを抑える。</li></ul>',
+    '<p>スペシャルが特に強力なため解放できる構成をおすすめする。</p><ul><li><strong>回復スキルを持つキャラとの組み合わせ</strong><br />レオニスの<strong>ロイヤルヒール</strong>やノエルの<strong>ホーリードーム</strong>の効果が受けられる配置にし、回復をする。</li><li><strong>シールドスキルを持つキャラを含む構成</strong><br />ダンの<strong>マグネットアーマー</strong>やノエルの<strong>ビッグドーム</strong>などでムラサメの被ダメを抑える。</li></ul>',
 };
 
 export function getCharacterPlayTips(slug: string): string | undefined {
