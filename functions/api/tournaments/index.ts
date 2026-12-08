@@ -1,6 +1,5 @@
+import { adminClient, json } from '../../lib/eventsShared';
 import {
-  adminClient,
-  json,
   randomSlug,
   requireLogin,
   publicImageUrl,

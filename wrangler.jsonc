@@ -3,5 +3,10 @@
   "name": "blaze-crown",
   "compatibility_date": "2025-12-03",
   // 静的 Astro（dist）+ functions/ の Pages 向け。Workers Builds の Astro 自動 SSR 設定を避ける。
-  "pages_build_output_dir": "./dist"
+  "pages_build_output_dir": "./dist",
+  // 公開キー（Publishable / URL）。ビルド時の import.meta.env と Functions の env に使う。
+  "vars": {
+    "PUBLIC_SUPABASE_URL": "https://sdykcozugiqhbouyqcvz.supabase.co",
+    "PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_7yzpDfnDCkEa_YUrk52sWw_1ciSE9_C"
+  }
 }
