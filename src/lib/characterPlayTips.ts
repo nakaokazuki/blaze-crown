@@ -18,6 +18,8 @@ const BY_SLUG: Record<string, string> = {
     '不利な相手や厄介なキャラは、陣形を無視して攻撃できる<strong>スコーピオンテイル</strong>で狙い撃ちしやすい。ただし、必要エナジーが6と重く、自身のHPが減っていないと大ダメージを与えられないため、終盤まで温存し、勝負を決める一手として使うのがおすすめ。',
   murasame:
     '<p>スペシャルが特に強力なため解放できる構成をおすすめする。</p><ul><li><strong>回復スキルを持つキャラとの組み合わせ</strong><br />レオニスの<strong>ロイヤルヒール</strong>やノエルの<strong>ホーリードーム</strong>の効果が受けられる配置にし、回復をする。</li><li><strong>シールドスキルを持つキャラを含む構成</strong><br />ダンの<strong>マグネットアーマー</strong>やノエルの<strong>ビッグドーム</strong>などでムラサメの被ダメを抑える。</li></ul>',
+  fangtian:
+    '<strong>パワーチャージ</strong>→<strong>紅蓮槍</strong>→<strong>神速突き</strong>の順番がダメージを最大化できる。<strong>大旋風</strong>と<strong>飛将墜撃</strong>は<strong>パワーチャージ</strong>の後に打つことがおすすめです。',
 };
 
 export function getCharacterPlayTips(slug: string): string | undefined {
