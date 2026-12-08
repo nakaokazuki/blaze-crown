@@ -1,0 +1,21 @@
+---
+export async function getStaticPaths() {
+  return [{ params: { game: 'blaze-crown' } }];
+}
+
+import EventLayout from '../../../../layouts/EventLayout.astro';
+import TournamentListApp from '../../../../components/tournaments/TournamentListApp';
+import '../../../../styles/tournament.css';
+
+const { game } = Astro.params;
+const base = `/games/${game}/tournaments`;
+---
+
+<EventLayout
+  title="大会トーナメント一覧"
+  description="非公式の大会トーナメント表を作成・公開できます。"
+  game={game!}
+  hideHero
+>
+  <TournamentListApp client:load game={game!} newHref={`${base}/new/`} viewHrefBase={`${base}/view/`} />
+</EventLayout>

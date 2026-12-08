@@ -2,6 +2,11 @@ import type { CollectionEntry } from 'astro:content';
 
 export type SidebarListTopic = '攻略' | '入手方法' | 'キャラ評価' | '記録' | 'お知らせ';
 
+/** 攻略TOPのタブ（3つ固定） */
+export type HubTabTopic = '攻略' | '入手方法' | 'その他';
+
+export const HUB_TAB_TOPICS: readonly HubTabTopic[] = ['攻略', '入手方法', 'その他'] as const;
+
 /** TOP・サイドバー共通のジャンル順 */
 export type HubListTopic = SidebarListTopic;
 
@@ -64,4 +69,11 @@ export function guideSidebarListTopic(entry: CollectionEntry<'guides'>): Sidebar
 /** TOP タブ用（サイドバーと同じジャンル） */
 export function guideHubListTopic(entry: CollectionEntry<'guides'>): HubListTopic {
   return guideSidebarListTopic(entry);
+}
+
+/** 記事の listTopic → 攻略TOPの3タブへ */
+export function hubTabForListTopic(topic: SidebarListTopic): HubTabTopic {
+  if (topic === '入手方法') return '入手方法';
+  if (topic === '記録' || topic === 'お知らせ') return 'その他';
+  return '攻略';
 }

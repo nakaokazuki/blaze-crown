@@ -11,7 +11,9 @@ npm run dev
 
 http://localhost:4321 で静的ページを確認できます。コメント・**イベント API** は **Cloudflare Pages Functions**（`/api/guide-notes`, `/api/events/...`）のため、`npm run dev` だけでは読み書きは動きません。
 
-イベント: `/games/blaze-crown/events/cbt-paypay-2026-11/`（運営は `EVENT_ADMIN_EMAILS` を Cloudflare に設定）
+非公式イベント（終了後はページ非公開・旧URLは `/` へリダイレクト）。次回開催時は `src/pages/games/[game]/events/` にページを復活させる。
+
+大会トーナメント: `/games/blaze-crown/tournaments/`（作成者のみ編集・勝敗入力）。DB は `supabase/migrations/20251208120000_tournament.sql` を Supabase に適用。API は `npx wrangler pages dev dist` または本番 Pages Functions。
 
 本番同等の API 確認:
 

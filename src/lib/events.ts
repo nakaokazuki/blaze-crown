@@ -1,4 +1,4 @@
-/** 非公式イベント設定（今回開催） */
+/** 非公式イベント設定（終了分 cbt-paypay-2026-11 の公開ページは削除済み。API・次回開催用に残す） */
 export const DEFAULT_EVENT_SLUG = 'cbt-paypay-2026-11';
 
 export const DEFAULT_GAME_FOR_EVENTS = 'blaze-crown';
