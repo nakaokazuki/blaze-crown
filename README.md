@@ -13,8 +13,6 @@ http://localhost:4321 で静的ページを確認できます。コメント・*
 
 非公式イベント（終了後はページ非公開・旧URLは `/` へリダイレクト）。次回開催時は `src/pages/games/[game]/events/` にページを復活させる。
 
-大会トーナメント: `/games/blaze-crown/tournaments/`（作成者のみ編集・勝敗入力）。DB は `supabase/migrations/20251208120000_tournament.sql` を Supabase に適用。API は `npx wrangler pages dev dist` または本番 Pages Functions。
-
 本番同等の API 確認:
 
 ```bash

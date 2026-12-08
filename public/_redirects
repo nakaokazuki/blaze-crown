@@ -7,3 +7,6 @@
 /games/blaze-crown/events/cbt-paypay-2026-11/play/   /   301
 /games/blaze-crown/events/cbt-paypay-2026-11/admin   /   301
 /games/blaze-crown/events/cbt-paypay-2026-11/admin/   /   301
+/games/blaze-crown/tournaments   /   301
+/games/blaze-crown/tournaments/   /   301
+/games/blaze-crown/tournaments/*   /   301

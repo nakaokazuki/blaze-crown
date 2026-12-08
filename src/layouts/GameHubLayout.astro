@@ -8,9 +8,17 @@ interface Props {
   appendSiteName?: boolean;
   game?: string;
   whiteBackground?: boolean;
+  noindex?: boolean;
 }
 
-const { title, description, appendSiteName, game = DEFAULT_GAME, whiteBackground } = Astro.props;
+const {
+  title,
+  description,
+  appendSiteName,
+  game = DEFAULT_GAME,
+  whiteBackground,
+  noindex = false,
+} = Astro.props;
 ---
 
 <BaseLayout
@@ -19,6 +27,7 @@ const { title, description, appendSiteName, game = DEFAULT_GAME, whiteBackground
   appendSiteName={appendSiteName}
   game={game}
   whiteBackground={whiteBackground}
+  noindex={noindex}
 >
   <slot />
 </BaseLayout>
