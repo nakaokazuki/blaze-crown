@@ -1087,6 +1087,10 @@
     @apply min-w-0 flex-1;
   }
 
+  .wiki-char-skill-effect > p + p {
+    @apply mt-1;
+  }
+
   .ad-slot {
     @apply flex w-full items-center justify-center rounded border border-dashed border-[#ccc] bg-[#f5f5f5] px-3 py-4 text-center;
   }

@@ -35,7 +35,8 @@ function decodeHtml(s) {
 }
 
 function stripTags(html) {
-  return decodeHtml(html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+  // タグを空白に置換すると「、<b>火傷</b>を」が「、 火傷 を」になるため削除のみにする
+  return decodeHtml(html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
 }
 
 function formatSkillEffect(html) {

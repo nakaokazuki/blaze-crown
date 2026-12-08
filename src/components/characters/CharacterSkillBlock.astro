@@ -2,6 +2,7 @@
 import type { WikiSkill } from '../../lib/characterWiki';
 import { characterSkillAnchorId } from '../../lib/characterSkillAnchor';
 import { getSkillImageSrc } from '../../lib/characterSkillImage';
+import { formatSkillEffectLines } from '../../lib/formatSkillEffect';
 import CharacterPortrait from './CharacterPortrait.astro';
 
 interface Props {
@@ -11,6 +12,7 @@ interface Props {
 const { skill } = Astro.props;
 const portraitLabel = skill.name ?? 'スキル';
 const skillImageSrc = skill.imageSrc ?? getSkillImageSrc(skill.name);
+const effectLines = skill.effect ? formatSkillEffectLines(skill.effect) : [];
 
 function skillMeta(skill: WikiSkill): string[] {
   const parts: string[] = [];
@@ -42,7 +44,15 @@ function skillMeta(skill: WikiSkill): string[] {
       {skill.name}
     </p>
     <p class="mb-2 text-sm text-[#555]">{skillMeta(skill).join(' · ')}</p>
-    {skill.effect && <p class="m-0 text-[15px] leading-relaxed text-[#333]">{skill.effect}</p>}
+    {
+      effectLines.length > 0 && (
+        <div class="wiki-char-skill-effect m-0 text-[15px] leading-relaxed text-[#333]">
+          {effectLines.map((line) => (
+            <p class="m-0">{line}</p>
+          ))}
+        </div>
+      )
+    }
     {
       skill.unlockCondition && (
         <p class="mt-2 text-sm text-[#666]">
