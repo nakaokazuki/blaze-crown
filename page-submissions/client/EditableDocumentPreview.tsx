@@ -3,14 +3,22 @@ import {
   useEffect,
   useRef,
   useState,
+  type CSSProperties,
   type ClipboardEvent,
   type DragEvent,
-  type ReactNode,
   type RefObject,
 } from 'react';
 import type { PageSubmissionBlock, PageSubmissionDocument } from '../shared/types';
 import { uploadPageSubmissionImage } from './api';
 import { createBlock, moveBlock } from './blockUtils';
+import { DEFAULT_FORMATION_SIDE_LABEL } from '../shared/deckDefaults';
+import {
+  CharacterDeckControls,
+  CharacterDeckView,
+  resolveChipFormationSlots,
+} from './SubmissionCharacterDeck';
+import { SkillCardsControls, SkillCardsView } from './SubmissionSkillCards';
+import { EditableSubmissionTable, SubmissionTableControls } from './SubmissionTable';
 import type { PreviewViewport } from './PreviewViewportSwitch';
 import type { TurnstileHandle } from './TurnstileWidget';
 import { requireTurnstileToken } from './turnstileToken';
@@ -222,104 +230,206 @@ export function EditableDocumentPreview({
     void uploadImages(files, emptyFocused?.id);
   }
 
+  const previewDeviceClass =
+    viewport === 'mobile'
+      ? 'ps-editable-preview-device ps-editable-preview-device--mobile'
+      : 'ps-editable-preview-device ps-editable-preview-device--desktop';
+
+  function renderBlockPreview(block: PageSubmissionBlock) {
+    return (
+      <>
+        {block.kind === 'h2' && (
+          <EditableText
+            tag="h2"
+            className="ps-preview-h2"
+            value={block.text ?? ''}
+            placeholder="見出し（h2）"
+            maxLength={200}
+            onChange={(text) => updateBlockText(block.id, text)}
+            onFocusBlock={() => setFocusedBlockId(block.id)}
+          />
+        )}
+        {block.kind === 'h3' && (
+          <EditableText
+            tag="h3"
+            className="ps-preview-h3"
+            value={block.text ?? ''}
+            placeholder="見出し（h3）"
+            maxLength={200}
+            onChange={(text) => updateBlockText(block.id, text)}
+            onFocusBlock={() => setFocusedBlockId(block.id)}
+          />
+        )}
+        {block.kind === 'paragraph' && (
+          <EditableText
+            tag="p"
+            className="ps-preview-p"
+            value={block.text ?? ''}
+            placeholder="本文を入力"
+            multiline
+            maxLength={5000}
+            onChange={(text) => updateBlockText(block.id, text)}
+            onFocusBlock={() => setFocusedBlockId(block.id)}
+          />
+        )}
+        {block.kind === 'characterDeck' && block.formation && block.chipSlugs && (
+          <div className="ps-preview-deck-block">
+            <CharacterDeckView
+              formation={block.formation}
+              chipSlugs={block.chipSlugs}
+              sideLabel={block.formationSideLabel ?? DEFAULT_FORMATION_SIDE_LABEL}
+            />
+          </div>
+        )}
+        {block.kind === 'skillCards' && block.skills && (
+          <div className="ps-preview-skills-block">
+            <SkillCardsView skills={block.skills} />
+          </div>
+        )}
+        {block.kind === 'table' && (
+          <div className="ps-preview-table-block">
+            <EditableSubmissionTable
+              block={block}
+              onChange={(patch) => updateBlock(block.id, patch)}
+              onFocusBlock={() => setFocusedBlockId(block.id)}
+            />
+          </div>
+        )}
+        {block.kind === 'image' && !block.imageUrl && (
+          <EditableImagePlaceholder
+            blockId={block.id}
+            uploading={uploadingBlockId === block.id}
+            onFocusBlock={() => setFocusedBlockId(block.id)}
+            onFiles={(files) => void uploadImages(files, block.id)}
+          />
+        )}
+        {block.kind === 'image' && block.imageUrl && (
+          <figure className="ps-preview-figure">
+            <img
+              src={block.imageUrl}
+              alt={block.imageAlt ?? ''}
+              className="ps-preview-img"
+              loading="lazy"
+              decoding="async"
+            />
+            <EditableText
+              tag="p"
+              className="ps-preview-caption"
+              value={block.imageAlt ?? ''}
+              placeholder="画像の説明（任意）"
+              maxLength={200}
+              onChange={(text) => updateBlock(block.id, { imageAlt: text })}
+              onFocusBlock={() => setFocusedBlockId(block.id)}
+            />
+          </figure>
+        )}
+      </>
+    );
+  }
+
+  function renderBlockTools(block: PageSubmissionBlock, index: number) {
+    return (
+      <>
+        <EditableBlockTools
+          index={index}
+          total={document.blocks.length}
+          onMoveUp={() =>
+            onChange({ ...document, blocks: moveBlock(document.blocks, block.id, -1) })
+          }
+          onMoveDown={() =>
+            onChange({ ...document, blocks: moveBlock(document.blocks, block.id, 1) })
+          }
+          onRemove={() => removeBlock(block.id)}
+        />
+        {block.kind === 'characterDeck' && block.formation && block.chipSlugs && (
+          <CharacterDeckControls
+            chipSlugs={block.chipSlugs}
+            chipFormationSlots={resolveChipFormationSlots(
+              block.formation,
+              block.chipSlugs,
+              block.chipFormationSlots,
+            )}
+            onChange={(patch) => updateBlock(block.id, patch)}
+          />
+        )}
+        {block.kind === 'skillCards' && block.skills && (
+          <SkillCardsControls
+            skills={block.skills}
+            onChange={(skills) => updateBlock(block.id, { skills })}
+          />
+        )}
+        {block.kind === 'table' && (
+          <SubmissionTableControls block={block} onChange={(patch) => updateBlock(block.id, patch)} />
+        )}
+      </>
+    );
+  }
+
+  const alignRowCount = document.blocks.length + 1;
+  const lastBlockIndex = document.blocks.length - 1;
+  const alignGridStyle = {
+    '--ps-align-rows': alignRowCount,
+  } as CSSProperties;
+  const panelClass = `ps-preview-panel ps-preview-panel--editable ${className}`.trim();
+
   return (
     <div className={`ps-preview-frame ps-preview-frame--${viewport}`}>
-      <article
-        className={`ps-preview-panel ps-preview-panel--editable ${className}`.trim()}
-        onPaste={onArticlePaste}
-        onDrop={onArticleDrop}
-        onDragOver={(e) => {
-          if ((e.target as HTMLElement).closest('[data-ps-image-slot]')) return;
-          e.preventDefault();
-        }}
+      <div
+        className="ps-editable-split ps-editable-split--aligned ps-editable-pair-grid"
+        style={alignGridStyle}
       >
-        <EditableText
-          tag="h1"
-          className="ps-preview-title"
-          value={document.title}
-          placeholder="ページタイトルを入力"
-          maxLength={120}
-          onChange={updateTitle}
+        <article
+          className={`ps-editable-preview-stack ${previewDeviceClass} ${panelClass}`}
+          style={{ gridColumn: 1, gridRow: `1 / span ${alignRowCount}` }}
+          onPaste={onArticlePaste}
+          onDrop={onArticleDrop}
+          onDragOver={(e) => {
+            if ((e.target as HTMLElement).closest('[data-ps-image-slot]')) return;
+            e.preventDefault();
+          }}
+        >
+          <div className="ps-preview-panel-cell ps-preview-panel-cell--title">
+            <EditableText
+              tag="h1"
+              className="ps-preview-title"
+              value={document.title}
+              placeholder="ページタイトルを入力"
+              maxLength={120}
+              onChange={updateTitle}
+            />
+          </div>
+
+          {document.blocks.map((block, index) => (
+            <div
+              key={block.id}
+              className={`ps-preview-panel-cell${
+                index === lastBlockIndex ? ' ps-preview-panel-cell--last' : ''
+              }`}
+            >
+              <div className="ps-editable-block-preview">{renderBlockPreview(block)}</div>
+            </div>
+          ))}
+        </article>
+
+        <div
+          className="ps-editable-pair-tools-gap"
+          style={{ gridColumn: 2, gridRow: 1 }}
+          aria-hidden
         />
 
         {document.blocks.map((block, index) => (
-          <EditableBlockShell
-            key={block.id}
-            index={index}
-            total={document.blocks.length}
-            onMoveUp={() =>
-              onChange({ ...document, blocks: moveBlock(document.blocks, block.id, -1) })
-            }
-            onMoveDown={() =>
-              onChange({ ...document, blocks: moveBlock(document.blocks, block.id, 1) })
-            }
-            onRemove={() => removeBlock(block.id)}
+          <aside
+            key={`tools-${block.id}`}
+            style={{ gridColumn: 2, gridRow: index + 2 }}
+            className={`ps-editable-block-tools ps-editable-block-tools--aligned${
+              focusedBlockId === block.id ? ' ps-editable-block-tools--focused' : ''
+            }`}
+            aria-label="ブロックの編集操作"
           >
-            {block.kind === 'h2' && (
-              <EditableText
-                tag="h2"
-                className="ps-preview-h2"
-                value={block.text ?? ''}
-                placeholder="見出し（h2）"
-                maxLength={200}
-                onChange={(text) => updateBlockText(block.id, text)}
-                onFocusBlock={() => setFocusedBlockId(block.id)}
-              />
-            )}
-            {block.kind === 'h3' && (
-              <EditableText
-                tag="h3"
-                className="ps-preview-h3"
-                value={block.text ?? ''}
-                placeholder="見出し（h3）"
-                maxLength={200}
-                onChange={(text) => updateBlockText(block.id, text)}
-                onFocusBlock={() => setFocusedBlockId(block.id)}
-              />
-            )}
-            {block.kind === 'paragraph' && (
-              <EditableText
-                tag="p"
-                className="ps-preview-p"
-                value={block.text ?? ''}
-                placeholder="本文を入力"
-                multiline
-                maxLength={5000}
-                onChange={(text) => updateBlockText(block.id, text)}
-                onFocusBlock={() => setFocusedBlockId(block.id)}
-              />
-            )}
-            {block.kind === 'image' && !block.imageUrl && (
-              <EditableImagePlaceholder
-                blockId={block.id}
-                uploading={uploadingBlockId === block.id}
-                onFocusBlock={() => setFocusedBlockId(block.id)}
-                onFiles={(files) => void uploadImages(files, block.id)}
-              />
-            )}
-            {block.kind === 'image' && block.imageUrl && (
-              <figure className="ps-preview-figure">
-                <img
-                  src={block.imageUrl}
-                  alt={block.imageAlt ?? ''}
-                  className="ps-preview-img"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <EditableText
-                  tag="p"
-                  className="ps-preview-caption"
-                  value={block.imageAlt ?? ''}
-                  placeholder="画像の説明（任意）"
-                  maxLength={200}
-                  onChange={(text) => updateBlock(block.id, { imageAlt: text })}
-                  onFocusBlock={() => setFocusedBlockId(block.id)}
-                />
-              </figure>
-            )}
-          </EditableBlockShell>
+            {renderBlockTools(block, index)}
+          </aside>
         ))}
-      </article>
+      </div>
 
       <div className="ps-editable-add">
         <button type="button" className="ps-btn" onClick={() => addBlock('h2')}>
@@ -334,6 +444,15 @@ export function EditableDocumentPreview({
         <button type="button" className="ps-btn" onClick={() => addBlock('image')}>
           ＋ 画像
         </button>
+        <button type="button" className="ps-btn" onClick={() => addBlock('table')}>
+          ＋ 表
+        </button>
+        <button type="button" className="ps-btn" onClick={() => addBlock('characterDeck')}>
+          ＋ キャラ編成
+        </button>
+        <button type="button" className="ps-btn" onClick={() => addBlock('skillCards')}>
+          ＋ スキルカード
+        </button>
       </div>
 
       {uploadError && <p className="ps-error m-0 mt-3 px-1 text-xs">{uploadError}</p>}
@@ -342,7 +461,6 @@ export function EditableDocumentPreview({
 }
 
 type ShellProps = {
-  children: ReactNode;
   index: number;
   total: number;
   onMoveUp: () => void;
@@ -422,26 +540,23 @@ function EditableImagePlaceholder({ blockId, uploading, onFocusBlock, onFiles }:
   );
 }
 
-function EditableBlockShell({ children, index, total, onMoveUp, onMoveDown, onRemove }: ShellProps) {
+function EditableBlockTools({ index, total, onMoveUp, onMoveDown, onRemove }: ShellProps) {
   return (
-    <div className="ps-editable-block">
-      <div className="ps-editable-block-actions" aria-label="ブロック操作">
-        <button type="button" className="ps-btn ps-btn--ghost" disabled={index === 0} onClick={onMoveUp}>
-          ↑
-        </button>
-        <button
-          type="button"
-          className="ps-btn ps-btn--ghost"
-          disabled={index === total - 1}
-          onClick={onMoveDown}
-        >
-          ↓
-        </button>
-        <button type="button" className="ps-btn ps-btn--ghost" onClick={onRemove}>
-          削除
-        </button>
-      </div>
-      {children}
+    <div className="ps-editable-block-actions" aria-label="ブロック操作">
+      <button type="button" className="ps-btn ps-btn--ghost" disabled={index === 0} onClick={onMoveUp}>
+        ↑
+      </button>
+      <button
+        type="button"
+        className="ps-btn ps-btn--ghost"
+        disabled={index === total - 1}
+        onClick={onMoveDown}
+      >
+        ↓
+      </button>
+      <button type="button" className="ps-btn ps-btn--ghost" onClick={onRemove}>
+        削除
+      </button>
     </div>
   );
 }

@@ -1,6 +1,13 @@
 ---
 import GameHubLayout from '../../layouts/GameHubLayout.astro';
 import PageSubmissionEditorApp from '../../../page-submissions/client/PageSubmissionEditorApp';
+import { loadCharacters } from '../../lib/characters';
+import { loadSkillCardCatalog } from '../../lib/characterWiki';
+
+const charactersLite = loadCharacters('blaze-crown')
+  .filter((c) => c.published)
+  .map(({ slug, name, roleType }) => ({ slug, name, roleType }));
+const skillCatalog = loadSkillCardCatalog();
 ---
 
 <GameHubLayout
@@ -9,6 +16,6 @@ import PageSubmissionEditorApp from '../../../page-submissions/client/PageSubmis
   noindex
 >
   <div class="ps-workspace-root">
-    <PageSubmissionEditorApp client:load />
+    <PageSubmissionEditorApp client:load characters={charactersLite} skillCatalog={skillCatalog} />
   </div>
 </GameHubLayout>

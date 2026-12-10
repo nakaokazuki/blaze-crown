@@ -63,6 +63,27 @@ export function loadCharacterWiki(slug: string): CharacterWikiEntry | undefined 
   return loadAll().get(slug);
 }
 
+/** 提出エディタ用: スキル名 → 所属キャラ（スキル名は Wiki 上ユニーク） */
+export type SkillCardCatalogItem = {
+  characterSlug: string;
+  skillName: string;
+};
+
+export function loadSkillCardCatalog(): SkillCardCatalogItem[] {
+  const items: SkillCardCatalogItem[] = [];
+  for (const entry of loadAll().values()) {
+    for (const skill of entry.skills) {
+      const name = skill.name?.trim();
+      if (name) items.push({ characterSlug: entry.slug, skillName: name });
+    }
+    const specialName = entry.special?.name?.trim();
+    if (specialName) {
+      items.push({ characterSlug: entry.slug, skillName: specialName });
+    }
+  }
+  return items.sort((a, b) => a.skillName.localeCompare(b.skillName, 'ja'));
+}
+
 export function formatProfileValue(
   value: string | { value: string; note?: string },
 ): { main: string; sub?: string } {

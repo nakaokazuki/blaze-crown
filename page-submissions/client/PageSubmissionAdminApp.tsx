@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { PageSubmissionRow, PageSubmissionStatus } from '../shared/types';
+import type { PageSubmissionCharacterLite, PageSubmissionRow, PageSubmissionStatus } from '../shared/types';
 import { fetchPageSubmission, fetchPageSubmissions, patchPageSubmission } from './api';
 import { DocumentPreview } from './DocumentPreview';
 import { PreviewViewportSwitch, type PreviewViewport } from './PreviewViewportSwitch';

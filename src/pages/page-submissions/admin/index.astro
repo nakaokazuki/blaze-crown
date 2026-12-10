@@ -1,6 +1,11 @@
 ---
 import GameHubLayout from '../../../layouts/GameHubLayout.astro';
 import PageSubmissionAdminApp from '../../../../page-submissions/client/PageSubmissionAdminApp';
+import { loadCharacters } from '../../../lib/characters';
+
+const charactersLite = loadCharacters('blaze-crown')
+  .filter((c) => c.published)
+  .map(({ slug, name, roleType }) => ({ slug, name, roleType }));
 ---
 
 <GameHubLayout
@@ -9,6 +14,6 @@ import PageSubmissionAdminApp from '../../../../page-submissions/client/PageSubm
   noindex
 >
   <div class="wiki-layout wiki-layout--no-sidebar ps-page-shell px-4 py-6 lg:px-6">
-    <PageSubmissionAdminApp client:load />
+    <PageSubmissionAdminApp client:load characters={charactersLite} />
   </div>
 </GameHubLayout>

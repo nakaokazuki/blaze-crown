@@ -1607,8 +1607,8 @@
   }
 
   /**
-   * スキル例カード：3枚・4枚ともスマホで1行に収める。
-   * 枚数に応じて列数を切り替え、カード幅に合わせてスキル名の字号を可変。
+   * スキル例カード：枚数に応じて列数を切り替え（1〜2枚は中央揃え）。
+   * カード幅に合わせてスキル名の字号を可変。
    */
   .wiki-guide-skill-chip-grid {
     container-type: inline-size;
@@ -1620,7 +1620,20 @@
     padding: 0;
     list-style: none;
     gap: 0.5rem;
+    justify-content: center;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* 1枚 */
+  .wiki-guide-skill-chip-grid:not(:has(> li:nth-child(2))) {
+    max-width: 7.5rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* 2枚 */
+  .wiki-guide-skill-chip-grid:has(> li:nth-child(2)):not(:has(> li:nth-child(3))) {
+    max-width: calc(2 * 7.5rem + 0.875rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .wiki-guide-skill-chip-grid:has(> li:nth-child(4)) {

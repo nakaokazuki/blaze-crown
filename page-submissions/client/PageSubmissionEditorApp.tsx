@@ -1,9 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
-import type { PageSubmissionDocument } from '../shared/types';
+import type {
+  PageSubmissionCharacterLite,
+  PageSubmissionDocument,
+  PageSubmissionSkillCatalogItem,
+} from '../shared/types';
+import { CharactersCatalogProvider } from './CharactersCatalog';
+import { SkillCatalogProvider } from './SkillCatalog';
 import { pageSubmissionDocumentSchema } from '../shared/validate';
 import { submitPageSubmission } from './api';
 import { createBlock } from './blockUtils';
 import { EditableDocumentPreview } from './EditableDocumentPreview';
+import { PageSubmissionRulesDialog } from './PageSubmissionRulesDialog';
 import { PageSubmissionSubmitDialog } from './PageSubmissionSubmitDialog';
 import { PreviewViewportSwitch, type PreviewViewport } from './PreviewViewportSwitch';
 import { TurnstileWidget, type TurnstileHandle } from './TurnstileWidget';
@@ -15,9 +22,15 @@ const defaultDocument = (): PageSubmissionDocument => ({
   blocks: [createBlock('h2'), createBlock('paragraph')],
 });
 
-export default function PageSubmissionEditorApp() {
+type EditorProps = {
+  characters: PageSubmissionCharacterLite[];
+  skillCatalog: PageSubmissionSkillCatalogItem[];
+};
+
+export default function PageSubmissionEditorApp({ characters, skillCatalog }: EditorProps) {
   const [document, setDocument] = useState<PageSubmissionDocument>(defaultDocument);
   const [previewViewport, setPreviewViewport] = useState<PreviewViewport>('mobile');
+  const [rulesOpen, setRulesOpen] = useState(false);
   const [submitOpen, setSubmitOpen] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -74,43 +87,54 @@ export default function PageSubmissionEditorApp() {
   }
 
   return (
-    <div className="ps-workspace">
-      <header className="ps-workspace-bar">
-        <PreviewViewportSwitch value={previewViewport} onChange={setPreviewViewport} />
-        <div className="ps-workspace-bar-end">
-          <button type="button" className="btn-primary" onClick={() => setSubmitOpen(true)}>
-            提出する
-          </button>
+    <CharactersCatalogProvider characters={characters}>
+      <SkillCatalogProvider skills={skillCatalog}>
+        <div className="ps-workspace">
+          <header className="ps-workspace-bar">
+            <PreviewViewportSwitch value={previewViewport} onChange={setPreviewViewport} />
+            <div className="ps-workspace-bar-end">
+              <button type="button" className="ps-btn" onClick={() => setRulesOpen(true)}>
+                掲載のルール
+              </button>
+              <button type="button" className="btn-primary" onClick={() => setSubmitOpen(true)}>
+                提出する
+              </button>
+            </div>
+          </header>
+
+          <div className="ps-workspace-body ps-workspace-body--inline-edit">
+            {showLocalApiWarning && (
+              <p className="ps-local-api-warning" role="status">
+                {LOCAL_API_SETUP_MESSAGE}
+              </p>
+            )}
+            <p className="ps-workspace-lead">
+              見た目のまま直接入力できます。「＋ 画像」で枠を追加し、枠をタップまたはドロップで載せられます。
+            </p>
+            <EditableDocumentPreview
+              document={document}
+              onChange={setDocument}
+              viewport={previewViewport}
+              turnstileRef={turnstileRef}
+            />
+          </div>
+
+          {message && <p className="ps-toast">{message}</p>}
+
+          <footer className="ps-workspace-foot">
+            <TurnstileWidget ref={turnstileRef} />
+          </footer>
+
+          <PageSubmissionRulesDialog open={rulesOpen} onClose={() => setRulesOpen(false)} />
+
+          <PageSubmissionSubmitDialog
+            open={submitOpen}
+            submitting={submitting}
+            onClose={() => !submitting && setSubmitOpen(false)}
+            onSubmit={(name, email) => void handleSubmitWithContact(name, email)}
+          />
         </div>
-      </header>
-
-      <div className="ps-workspace-body ps-workspace-body--inline-edit">
-        {showLocalApiWarning && (
-          <p className="ps-local-api-warning" role="status">
-            {LOCAL_API_SETUP_MESSAGE}
-          </p>
-        )}
-        <p className="ps-workspace-lead">見た目のまま直接入力できます。「＋ 画像」で枠を追加し、枠をタップまたはドロップで載せられます。</p>
-        <EditableDocumentPreview
-          document={document}
-          onChange={setDocument}
-          viewport={previewViewport}
-          turnstileRef={turnstileRef}
-        />
-      </div>
-
-      {message && <p className="ps-toast">{message}</p>}
-
-      <footer className="ps-workspace-foot">
-        <TurnstileWidget ref={turnstileRef} />
-      </footer>
-
-      <PageSubmissionSubmitDialog
-        open={submitOpen}
-        submitting={submitting}
-        onClose={() => !submitting && setSubmitOpen(false)}
-        onSubmit={(name, email) => void handleSubmitWithContact(name, email)}
-      />
-    </div>
+      </SkillCatalogProvider>
+    </CharactersCatalogProvider>
   );
 }
