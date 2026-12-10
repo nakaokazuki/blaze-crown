@@ -1,5 +1,10 @@
 import { requireEventAdmin } from '../../functions/lib/eventsShared';
 import {
+  PAGE_SUBMISSION_IMAGE_MAX_BYTES,
+  PAGE_SUBMISSION_MEDIA_BUCKET,
+  PAGE_SUBMISSION_UPLOADS_PER_HOUR,
+} from '../shared/storage';
+import {
   pageSubmissionCreateSchema,
   pageSubmissionPatchSchema,
 } from '../shared/validate';
@@ -166,4 +171,89 @@ export async function handlePatchPageSubmission(
   if (!data) return json({ error: 'not found' }, 404);
 
   return json({ ok: true, submission: data });
+}
+
+export async function handlePostPageSubmissionUpload(
+  request: Request,
+  env: PageSubmissionEnv,
+): Promise<Response> {
+  const supabase = serviceClient(env);
+  if (!supabase) return json({ error: 'server not configured' }, 503);
+
+  const form = await contextFormData(request);
+  if (!form) return json({ error: 'invalid form' }, 400);
+
+  const file = form.get('image');
+  const turnstile_token = form.get('turnstile_token')?.toString();
+  const ip = request.headers.get('CF-Connecting-IP') ?? '0.0.0.0';
+  const secret = env.TURNSTILE_SECRET_KEY;
+
+  if (secret) {
+    if (!turnstile_token || turnstile_token === 'dev-bypass') {
+      return json({ error: '認証（Turnstile）が必要です' }, 400);
+    }
+    const ok = await verifyTurnstile(turnstile_token, secret, ip);
+    if (!ok) return json({ error: '認証に失敗しました' }, 403);
+  }
+
+  if (!(file instanceof File)) return json({ error: '画像ファイルを選択してください' }, 400);
+  if (!file.type.startsWith('image/')) return json({ error: '画像ファイルのみアップロードできます' }, 400);
+  if (file.size > PAGE_SUBMISSION_IMAGE_MAX_BYTES) {
+    return json({ error: '5MB以下の画像にしてください' }, 400);
+  }
+
+  const allowed = new Set(['image/jpeg', 'image/png', 'image/webp']);
+  if (!allowed.has(file.type)) {
+    return json({ error: 'JPEG / PNG / WebP のみ対応しています' }, 400);
+  }
+
+  const ipHash = await hashIp(ip);
+  const hourAgo = new Date(Date.now() - 3_600_000).toISOString();
+  const { count, error: countError } = await supabase
+    .from('page_submission_uploads')
+    .select('*', { count: 'exact', head: true })
+    .eq('ip_hash', ipHash)
+    .gte('created_at', hourAgo);
+
+  if (countError) return json({ error: countError.message }, 500);
+  if ((count ?? 0) >= PAGE_SUBMISSION_UPLOADS_PER_HOUR) {
+    return json({ error: '1時間あたりのアップロード上限に達しました。しばらく待ってからお試しください。' }, 429);
+  }
+
+  const buf = await file.arrayBuffer();
+  const ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
+  const day = new Date().toISOString().slice(0, 10);
+  const storagePath = `${day}/${crypto.randomUUID()}.${ext}`;
+
+  const { error: uploadError } = await supabase.storage
+    .from(PAGE_SUBMISSION_MEDIA_BUCKET)
+    .upload(storagePath, buf, { contentType: file.type, upsert: false });
+
+  if (uploadError) return json({ error: uploadError.message }, 500);
+
+  const { error: logError } = await supabase.from('page_submission_uploads').insert({
+    storage_path: storagePath,
+    ip_hash: ipHash,
+  });
+
+  if (logError) {
+    await supabase.storage.from(PAGE_SUBMISSION_MEDIA_BUCKET).remove([storagePath]);
+    return json({ error: logError.message }, 500);
+  }
+
+  const { data: publicData } = supabase.storage.from(PAGE_SUBMISSION_MEDIA_BUCKET).getPublicUrl(storagePath);
+
+  return json({
+    ok: true,
+    url: publicData.publicUrl,
+    storage_path: storagePath,
+  });
+}
+
+async function contextFormData(request: Request): Promise<FormData | null> {
+  try {
+    return await request.formData();
+  } catch {
+    return null;
+  }
 }

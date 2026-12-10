@@ -1,4 +1,85 @@
 @layer components {
+  .ps-page-shell {
+    @apply min-w-0 max-w-full;
+  }
+
+  .ps-workspace-root {
+    @apply min-w-0 max-w-none;
+  }
+
+  .ps-workspace {
+    @apply flex min-w-0 flex-col;
+    min-height: calc(100dvh - 4.75rem - env(safe-area-inset-top, 0px));
+  }
+
+  .ps-workspace-bar {
+    @apply sticky top-[calc(4.75rem+env(safe-area-inset-top,0px))] z-30 flex shrink-0 items-center gap-2 border-b border-[var(--g8-border-light)] bg-white/95 px-3 py-2 backdrop-blur-sm sm:px-4;
+  }
+
+  .ps-workspace-bar-label {
+    @apply text-[var(--g8-text)];
+  }
+
+  .ps-workspace-bar-end {
+    @apply ml-auto flex shrink-0 flex-wrap items-center justify-end gap-2;
+  }
+
+  .ps-workspace-edit-btn {
+    @apply shrink-0;
+  }
+
+  .ps-workspace-preview-main {
+    @apply flex flex-1 justify-center overflow-y-auto overscroll-y-contain px-3 py-4 sm:px-6 sm:py-8;
+  }
+
+  .ps-workspace-edit-main {
+    @apply flex-1 overflow-y-auto overscroll-y-contain px-3 py-4 pb-8 sm:px-6;
+  }
+
+  .ps-workspace-foot {
+    @apply shrink-0 border-t border-[var(--g8-border-light)] bg-[#fafafa] px-3 py-3 sm:px-4;
+  }
+
+  .ps-turnstile-wrap {
+    @apply flex justify-center;
+  }
+
+  .ps-edit-panel {
+    @apply mx-auto w-full max-w-3xl;
+  }
+
+  .ps-dialog-backdrop {
+    @apply fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-4 sm:items-center;
+  }
+
+  .ps-dialog {
+    @apply w-full max-w-md rounded-xl border border-[var(--g8-border)] bg-white p-5 shadow-xl;
+  }
+
+  .ps-dialog-title {
+    @apply m-0 text-lg font-bold text-[var(--g8-text)];
+  }
+
+  .ps-dialog-lead {
+    @apply mt-2 text-sm text-[#666];
+  }
+
+  .ps-dialog-form {
+    @apply mt-4;
+  }
+
+  .ps-dialog-actions {
+    @apply mt-5 flex flex-wrap justify-end gap-2;
+  }
+
+  .ps-toast {
+    @apply fixed bottom-4 left-1/2 z-40 max-w-[min(24rem,calc(100vw-2rem))] -translate-x-1/2 rounded-lg border border-[var(--g8-border)] bg-white px-4 py-3 text-center text-sm font-bold text-[var(--g8-text)] shadow-lg;
+  }
+
+  .ps-page {
+    @apply min-w-0 max-w-full overflow-x-clip;
+  }
+
   .ps-lead {
     @apply mb-4 text-sm leading-relaxed text-[#666];
   }
@@ -15,8 +96,38 @@
     @apply mt-4 text-sm font-bold text-[var(--g8-link)];
   }
 
-  .ps-editor-form {
-    @apply flex flex-col gap-4;
+  .ps-editor-layout {
+    @apply grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(260px,380px)] lg:items-start;
+  }
+
+  .ps-editor-main {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  .ps-editor-preview-col {
+    @apply min-w-0;
+  }
+
+  @media (min-width: 1024px) {
+    .ps-editor-preview-col {
+      position: sticky;
+      top: calc(4.75rem + env(safe-area-inset-top, 0px));
+      max-height: calc(100vh - 5.5rem - env(safe-area-inset-top, 0px));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .ps-preview-toggle {
+      display: none;
+    }
+  }
+
+  .ps-submit-row {
+    @apply flex justify-stretch lg:col-span-2 lg:justify-end;
+  }
+
+  .ps-submit-btn {
+    @apply w-full justify-center sm:w-auto;
   }
 
   .ps-section-title {
@@ -48,7 +159,7 @@
   }
 
   .ps-btn {
-    @apply cursor-pointer rounded border border-[var(--g8-border)] bg-white px-2.5 py-1 text-xs font-bold text-[var(--g8-text)] hover:bg-[#fafafa] disabled:opacity-50;
+    @apply min-h-10 cursor-pointer rounded border border-[var(--g8-border)] bg-white px-3 py-2 text-xs font-bold text-[var(--g8-text)] hover:bg-[#fafafa] disabled:opacity-50 sm:min-h-0 sm:px-2.5 sm:py-1;
   }
 
   .ps-btn--ghost {
@@ -56,23 +167,98 @@
   }
 
   .ps-add-buttons {
-    @apply mt-3 flex flex-wrap gap-2;
+    @apply mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap;
+  }
+
+  .ps-add-buttons .ps-btn {
+    @apply w-full sm:w-auto;
   }
 
   .ps-preview-head {
-    @apply mb-3 flex items-center justify-between gap-2;
+    @apply mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between;
+  }
+
+  .ps-preview-head-actions {
+    @apply flex flex-wrap items-center gap-2;
+  }
+
+  .ps-preview-viewport {
+    @apply inline-flex rounded border border-[var(--g8-border)] bg-[#f5f5f5] p-0.5;
+  }
+
+  .ps-preview-viewport-btn {
+    @apply min-h-9 cursor-pointer rounded border-0 bg-transparent px-3 py-1.5 text-xs font-bold text-[#666] sm:min-h-0;
+  }
+
+  .ps-preview-viewport-btn--active {
+    @apply bg-white text-[var(--g8-text)] shadow-sm;
+  }
+
+  .ps-preview-frame {
+    @apply mx-auto w-full min-w-0;
+  }
+
+  .ps-preview-frame--mobile {
+    @apply max-w-[390px] rounded-xl border-8 border-[#222] bg-[#222] p-0 shadow-lg;
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.15),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+
+  .ps-preview-frame--mobile .ps-preview-panel {
+    @apply rounded-lg border-0;
+  }
+
+  .ps-preview-frame--mobile .ps-preview-title {
+    @apply text-lg;
+  }
+
+  .ps-preview-frame--mobile .ps-preview-h2 {
+    @apply mt-4 text-[15px];
+  }
+
+  .ps-preview-frame--mobile .ps-preview-h3 {
+    @apply text-[14px];
+  }
+
+  .ps-preview-frame--mobile .ps-preview-p {
+    @apply max-w-none text-sm leading-7;
+  }
+
+  .ps-preview-frame--desktop {
+    @apply w-full max-w-3xl;
+  }
+
+  .ps-preview-frame--desktop .ps-preview-panel {
+    @apply border-[var(--g8-border-light)];
+  }
+
+  .ps-admin-preview-bar {
+    @apply flex justify-start;
+  }
+
+  .ps-image-field-hint {
+    @apply m-0 mb-2 text-xs text-[#888];
+  }
+
+  .ps-image-field-preview {
+    @apply mb-3 flex flex-col items-start gap-2;
+  }
+
+  .ps-image-field-thumb {
+    @apply max-h-40 max-w-full rounded border border-[var(--g8-border)] object-contain;
   }
 
   .ps-preview-panel {
-    @apply rounded border border-[var(--g8-border-light)] bg-white p-4;
+    @apply max-w-full rounded border border-[var(--g8-border-light)] bg-white p-3 sm:p-4;
   }
 
   .ps-preview-title {
-    @apply m-0 mb-4 text-xl font-bold text-[var(--g8-text)];
+    @apply m-0 mb-4 text-lg font-bold break-words text-[var(--g8-text)] sm:text-xl;
   }
 
   .ps-preview-h2 {
-    @apply relative mb-2.5 mt-5 block w-full overflow-hidden border-0 px-[0.8em] py-[0.55em] text-left text-[17px] font-bold leading-snug text-white;
+    @apply relative mb-2.5 mt-5 block w-full max-w-full overflow-hidden border-0 px-[0.8em] py-[0.55em] text-left text-[15px] font-bold leading-snug break-words text-white sm:text-[17px];
     background: linear-gradient(
       105deg,
       var(--g8-h2-gradient-start) 0%,
@@ -89,7 +275,7 @@
   }
 
   .ps-preview-p {
-    @apply m-0 mb-3 leading-7 text-[#333];
+    @apply m-0 mb-3 break-words leading-7 text-[#333];
   }
 
   .ps-preview-figure {
@@ -104,20 +290,29 @@
     @apply mt-1 text-center text-xs text-[#666];
   }
 
-  .ps-submit-row {
-    @apply flex justify-end;
-  }
-
   .ps-admin-toolbar {
-    @apply mb-4 flex flex-wrap items-center justify-between gap-3;
+    @apply mb-4 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between;
   }
 
   .ps-admin-toolbar-actions {
-    @apply flex flex-wrap items-center gap-2;
+    @apply flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center;
+  }
+
+  .ps-admin-toolbar-actions .ps-btn,
+  .ps-admin-toolbar-actions select {
+    @apply w-full sm:w-auto;
   }
 
   .ps-admin-layout {
-    @apply grid gap-4 lg:grid-cols-[minmax(240px,320px)_1fr];
+    @apply grid min-w-0 gap-4 lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)];
+  }
+
+  .ps-admin-detail {
+    @apply min-w-0;
+  }
+
+  .ps-admin-list {
+    @apply min-w-0;
   }
 
   .ps-admin-list-ul {
@@ -133,7 +328,7 @@
   }
 
   .ps-admin-list-title {
-    @apply mt-2 block text-sm font-bold text-[var(--g8-text)];
+    @apply mt-2 block break-words text-sm font-bold text-[var(--g8-text)];
   }
 
   .ps-admin-list-meta {
@@ -157,7 +352,21 @@
   }
 
   .ps-admin-actions {
-    @apply mt-4 flex flex-wrap gap-2;
+    @apply mt-4 grid grid-cols-1 gap-2 sm:flex sm:flex-wrap;
+  }
+
+  .ps-admin-actions .btn-primary,
+  .ps-admin-actions .ps-btn {
+    @apply w-full justify-center sm:w-auto;
+  }
+
+  .content-panel .ps-section-title {
+    @apply break-words;
+  }
+
+  .ps-label input,
+  .ps-label textarea {
+    @apply max-w-full text-base sm:text-sm;
   }
 
   .ps-admin-login {

@@ -23,6 +23,7 @@
 ## API
 
 - `POST /api/page-submissions` — 提出（Turnstile・レート制限）
+- `POST /api/page-submissions/upload` — 画像アップロード（Supabase Storage `page-submission-media`）
 - `GET /api/page-submissions` — 一覧（`EVENT_ADMIN_EMAILS` + Google ログイン）
 - `GET /api/page-submissions/:id` — 詳細（管理者）
 - `PATCH /api/page-submissions/:id` — ステータス更新（管理者）
@@ -30,3 +31,17 @@
 ## 環境変数
 
 既存の Supabase / Turnstile / `EVENT_ADMIN_EMAILS` をそのまま利用します。
+
+## 本番（Cloudflare Pages）
+
+ビルド時（`PUBLIC_*`）と Functions（シークレット）に以下が必要です。
+
+| 変数 | 用途 |
+|------|------|
+| `PUBLIC_SUPABASE_URL` / `PUBLIC_SUPABASE_ANON_KEY` | クライアント・管理ログイン |
+| `PUBLIC_TURNSTILE_SITE_KEY` | 提出・アップロード UI |
+| `SUPABASE_SERVICE_ROLE_KEY` | **Functions のみ（暗号化）** |
+| `TURNSTILE_SECRET_KEY` | **Functions のみ（暗号化）** |
+| `EVENT_ADMIN_EMAILS` | 管理画面 API |
+
+Supabase に `20251210160000_page_submissions.sql` と `20251210173000_page_submission_media.sql` を適用済みであること。

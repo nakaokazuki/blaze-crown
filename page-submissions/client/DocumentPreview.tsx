@@ -1,12 +1,15 @@
 import type { PageSubmissionDocument } from '../shared/types';
+import type { PreviewViewport } from './PreviewViewportSwitch';
 
 type Props = {
   document: PageSubmissionDocument;
+  viewport?: PreviewViewport;
   className?: string;
 };
 
-export function DocumentPreview({ document, className = '' }: Props) {
+export function DocumentPreview({ document, viewport = 'desktop', className = '' }: Props) {
   return (
+    <div className={`ps-preview-frame ps-preview-frame--${viewport}`}>
     <article className={`ps-preview-panel ${className}`.trim()}>
       <h1 className="ps-preview-title">{document.title || '（無題）'}</h1>
       {document.blocks.map((block) => {
@@ -48,5 +51,6 @@ export function DocumentPreview({ document, className = '' }: Props) {
         return null;
       })}
     </article>
+    </div>
   );
 }

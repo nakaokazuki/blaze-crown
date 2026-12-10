@@ -1,6 +1,24 @@
 import type { PageSubmissionDocument, PageSubmissionRow, PageSubmissionStatus } from '../shared/types';
 
 export const PAGE_SUBMISSIONS_API = '/api/page-submissions';
+export const PAGE_SUBMISSIONS_UPLOAD_API = '/api/page-submissions/upload';
+
+export async function uploadPageSubmissionImage(
+  file: File,
+  turnstile_token?: string,
+): Promise<{ url: string }> {
+  const fd = new FormData();
+  fd.append('image', file);
+  if (turnstile_token) fd.append('turnstile_token', turnstile_token);
+
+  const res = await fetch(PAGE_SUBMISSIONS_UPLOAD_API, {
+    method: 'POST',
+    body: fd,
+  });
+  const data = (await res.json()) as { ok?: boolean; url?: string; error?: string };
+  if (!res.ok || !data.url) throw new Error(data.error ?? 'アップロードに失敗しました');
+  return { url: data.url };
+}
 
 export async function submitPageSubmission(payload: {
   submitter_name: string;

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { PageSubmissionRow, PageSubmissionStatus } from '../shared/types';
 import { fetchPageSubmission, fetchPageSubmissions, patchPageSubmission } from './api';
 import { DocumentPreview } from './DocumentPreview';
+import { PreviewViewportSwitch, type PreviewViewport } from './PreviewViewportSwitch';
 import { useAdminSession } from './useAdminSession';
 
 const STATUS_LABEL: Record<PageSubmissionStatus, string> = {
@@ -29,6 +30,7 @@ export default function PageSubmissionAdminApp() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [previewViewport, setPreviewViewport] = useState<PreviewViewport>('desktop');
 
   const loadList = useCallback(async () => {
     if (!accessToken) return;
@@ -101,7 +103,7 @@ export default function PageSubmissionAdminApp() {
   }
 
   return (
-    <div className="ps-admin">
+    <div className="ps-page ps-admin">
       <div className="ps-admin-toolbar content-panel">
         <p className="ps-admin-user m-0 text-sm text-[#666]">
           ログイン中: {session.user.email}
@@ -166,7 +168,14 @@ export default function PageSubmissionAdminApp() {
               <p className="ps-admin-meta text-sm text-[#666]">
                 提出者: {detail.submitter_name}（{detail.submitter_email}） / {formatWhen(detail.created_at)}
               </p>
-              <DocumentPreview document={detail.document} className="mt-4" />
+              <div className="ps-admin-preview-bar mt-4">
+                <PreviewViewportSwitch value={previewViewport} onChange={setPreviewViewport} />
+              </div>
+              <DocumentPreview
+                document={detail.document}
+                viewport={previewViewport}
+                className="mt-3"
+              />
               <label className="ps-label mt-4 block">
                 運営メモ（任意）
                 <textarea
