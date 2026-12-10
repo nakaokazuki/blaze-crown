@@ -36,6 +36,10 @@
     @apply m-0 mb-3 w-full max-w-3xl text-center text-xs text-[#888] sm:text-sm;
   }
 
+  .ps-local-api-warning {
+    @apply m-0 mb-3 w-full max-w-3xl rounded-lg border border-[#f0ad4e] bg-[#fff8e6] px-3 py-2.5 text-left text-xs leading-relaxed text-[#7a5a00] sm:text-sm;
+  }
+
   .ps-workspace-body--inline-edit .ps-preview-frame {
     @apply w-full;
   }
@@ -380,7 +384,11 @@
   }
 
   .ps-editable-add {
-    @apply mt-6 flex flex-wrap gap-2 border-t border-dashed border-[var(--g8-border-light)] pt-4;
+    @apply mx-auto mt-4 flex w-full max-w-3xl flex-wrap gap-2 border-t border-dashed border-[var(--g8-border-light)] pt-4;
+  }
+
+  .ps-preview-frame--mobile .ps-editable-add {
+    @apply max-w-[390px];
   }
 
   .ps-image-placeholder {

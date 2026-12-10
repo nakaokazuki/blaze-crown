@@ -20,6 +20,17 @@
 | `src/pages/page-submissions/` | Astro ページ（本モジュール専用） |
 | `supabase/migrations/*_page_submissions.sql` | DB |
 
+## ローカル開発
+
+| コマンド | できること |
+|----------|------------|
+| `npm run dev` | 画面・プレビューのみ。**提出・アップロード API は動かない**（404） |
+| `npm run dev:api` | `dist` + `functions/` を Wrangler で起動。**提出まで試せる** |
+
+Functions 用シークレットは `.dev.vars`（git 管理外）に `SUPABASE_SERVICE_ROLE_KEY` / `TURNSTILE_SECRET_KEY` などを置く（本番 Pages と同様）。
+
+本番同等の提出確認は **https://blaze-crown.com/page-submissions/** でも可能。
+
 ## API
 
 - `POST /api/page-submissions` — 提出（Turnstile・レート制限）

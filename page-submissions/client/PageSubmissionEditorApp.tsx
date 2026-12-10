@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { PageSubmissionDocument } from '../shared/types';
 import { pageSubmissionDocumentSchema } from '../shared/validate';
 import { submitPageSubmission } from './api';
@@ -7,6 +7,7 @@ import { EditableDocumentPreview } from './EditableDocumentPreview';
 import { PageSubmissionSubmitDialog } from './PageSubmissionSubmitDialog';
 import { PreviewViewportSwitch, type PreviewViewport } from './PreviewViewportSwitch';
 import { TurnstileWidget, type TurnstileHandle } from './TurnstileWidget';
+import { isLocalWithoutPagesFunctions, LOCAL_API_SETUP_MESSAGE } from './localApi';
 import { requireTurnstileToken } from './turnstileToken';
 
 const defaultDocument = (): PageSubmissionDocument => ({
@@ -21,13 +22,24 @@ export default function PageSubmissionEditorApp() {
   const [message, setMessage] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const turnstileRef = useRef<TurnstileHandle>(null);
+  const [showLocalApiWarning, setShowLocalApiWarning] = useState(false);
+
+  useEffect(() => {
+    setShowLocalApiWarning(isLocalWithoutPagesFunctions());
+  }, []);
 
   async function handleSubmitWithContact(name: string, email: string) {
     setMessage(null);
 
+    const emptyImageSlot = document.blocks.some((b) => b.kind === 'image' && !b.imageUrl?.trim());
+
     const parsed = pageSubmissionDocumentSchema.safeParse(document);
     if (!parsed.success) {
-      setMessage('タイトルと本文を入力してください（空の見出し・本文がないか確認）。');
+      setMessage(
+        emptyImageSlot
+          ? '画像枠が空のままです。画像をアップロードするか、その枠を削除してください。'
+          : 'タイトルと本文を入力してください（空の見出し・本文がないか確認）。',
+      );
       setSubmitOpen(false);
       return;
     }
@@ -50,7 +62,12 @@ export default function PageSubmissionEditorApp() {
       setDocument(defaultDocument());
       turnstileRef.current?.reset();
     } catch (err) {
-      setMessage(err instanceof Error ? err.message : '送信に失敗しました');
+      const raw = err instanceof Error ? err.message : '送信に失敗しました';
+      setMessage(
+        raw.includes('expected pattern')
+          ? '送信に失敗しました。メール形式と画面下の認証（Turnstile）を確認してください。'
+          : raw,
+      );
     } finally {
       setSubmitting(false);
     }
@@ -68,6 +85,11 @@ export default function PageSubmissionEditorApp() {
       </header>
 
       <div className="ps-workspace-body ps-workspace-body--inline-edit">
+        {showLocalApiWarning && (
+          <p className="ps-local-api-warning" role="status">
+            {LOCAL_API_SETUP_MESSAGE}
+          </p>
+        )}
         <p className="ps-workspace-lead">見た目のまま直接入力できます。「＋ 画像」で枠を追加し、枠をタップまたはドロップで載せられます。</p>
         <EditableDocumentPreview
           document={document}

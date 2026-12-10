@@ -133,8 +133,13 @@ export function EditableDocumentPreview({
     });
   }
 
-  function appendBlock(kind: PageSubmissionBlock['kind']) {
-    onChange({ ...document, blocks: [...document.blocks, createBlock(kind)] });
+  function addBlock(kind: PageSubmissionBlock['kind']) {
+    setUploadError(null);
+    try {
+      onChange({ ...document, blocks: [...document.blocks, createBlock(kind)] });
+    } catch (e) {
+      setUploadError(e instanceof Error ? e.message : 'ブロックを追加できませんでした');
+    }
   }
 
   const applyImageUrl = useCallback(
@@ -177,7 +182,12 @@ export function EditableDocumentPreview({
         const { url } = await uploadPageSubmissionImage(file, turnstile_token);
         applyImageUrl(url, targetBlockId);
       } catch (e) {
-        setUploadError(e instanceof Error ? e.message : 'アップロードに失敗しました');
+        const msg = e instanceof Error ? e.message : 'アップロードに失敗しました';
+        setUploadError(
+          msg.includes('expected pattern')
+            ? '画像のアップロード API に接続できませんでした。画面下の認証を完了するか、しばらくしてから再度お試しください。'
+            : msg,
+        );
       } finally {
         setUploadingBlockId(null);
       }
@@ -309,24 +319,24 @@ export function EditableDocumentPreview({
             )}
           </EditableBlockShell>
         ))}
-
-        <div className="ps-editable-add">
-          <button type="button" className="ps-btn" onClick={() => appendBlock('h2')}>
-            ＋ 見出し h2
-          </button>
-          <button type="button" className="ps-btn" onClick={() => appendBlock('h3')}>
-            ＋ 見出し h3
-          </button>
-          <button type="button" className="ps-btn" onClick={() => appendBlock('paragraph')}>
-            ＋ 本文
-          </button>
-          <button type="button" className="ps-btn" onClick={() => appendBlock('image')}>
-            ＋ 画像
-          </button>
-        </div>
-
-        {uploadError && <p className="ps-error m-0 mt-3 text-xs">{uploadError}</p>}
       </article>
+
+      <div className="ps-editable-add">
+        <button type="button" className="ps-btn" onClick={() => addBlock('h2')}>
+          ＋ 見出し h2
+        </button>
+        <button type="button" className="ps-btn" onClick={() => addBlock('h3')}>
+          ＋ 見出し h3
+        </button>
+        <button type="button" className="ps-btn" onClick={() => addBlock('paragraph')}>
+          ＋ 本文
+        </button>
+        <button type="button" className="ps-btn" onClick={() => addBlock('image')}>
+          ＋ 画像
+        </button>
+      </div>
+
+      {uploadError && <p className="ps-error m-0 mt-3 px-1 text-xs">{uploadError}</p>}
     </div>
   );
 }

@@ -10,15 +10,38 @@ type Props = {
   onSubmit: (name: string, email: string) => void;
 };
 
+function isLikelyEmail(value: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
 export function PageSubmissionSubmitDialog({ open, submitting, onClose, onSubmit }: Props) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [formError, setFormError] = useState<string | null>(null);
 
   if (!open) return null;
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    onSubmit(name.trim(), email.trim());
+    setFormError(null);
+
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+
+    if (!trimmedName) {
+      setFormError('お名前を入力してください。');
+      return;
+    }
+    if (!trimmedEmail) {
+      setFormError('メールアドレスを入力してください。');
+      return;
+    }
+    if (!isLikelyEmail(trimmedEmail)) {
+      setFormError('メールアドレスの形式を確認してください（例: name@example.com）。');
+      return;
+    }
+
+    onSubmit(trimmedName, trimmedEmail);
   }
 
   return (
@@ -35,29 +58,38 @@ export function PageSubmissionSubmitDialog({ open, submitting, onClose, onSubmit
           運営に提出
         </h2>
         <p className="ps-dialog-lead">連絡先を入力して送信してください。</p>
-        <form onSubmit={(e) => void handleSubmit(e)} className="ps-dialog-form">
+        <form noValidate onSubmit={(e) => void handleSubmit(e)} className="ps-dialog-form">
           <label className="ps-label">
             お名前
             <input
               className={fieldClass}
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e) => {
+                setName(e.target.value);
+                setFormError(null);
+              }}
               maxLength={64}
-              required
+              autoComplete="name"
               autoFocus
             />
           </label>
           <label className="ps-label">
             連絡先メール
             <input
-              type="email"
+              type="text"
+              inputMode="email"
+              autoComplete="email"
               className={fieldClass}
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                setFormError(null);
+              }}
               maxLength={254}
-              required
+              placeholder="name@example.com"
             />
           </label>
+          {formError && <p className="ps-error m-0 text-sm">{formError}</p>}
           <div className="ps-dialog-actions">
             <button type="button" className="ps-btn" disabled={submitting} onClick={onClose}>
               キャンセル

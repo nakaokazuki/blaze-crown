@@ -9,16 +9,17 @@ npm install
 npm run dev
 ```
 
-http://localhost:4321 で静的ページを確認できます。コメント・**イベント API** は **Cloudflare Pages Functions**（`/api/guide-notes`, `/api/events/...`）のため、`npm run dev` だけでは読み書きは動きません。
+http://localhost:4321 で静的ページを確認できます。コメント・**イベント API**・**ページ提出 API**（`/api/guide-notes`, `/api/events/...`, `/api/page-submissions`）は **Cloudflare Pages Functions** のため、`npm run dev` だけでは読み書きは動きません。
 
 非公式イベント（終了後はページ非公開・旧URLは `/` へリダイレクト）。次回開催時は `src/pages/games/[game]/events/` にページを復活させる。
 
 本番同等の API 確認:
 
 ```bash
-npm run build
-npx wrangler pages dev dist
+npm run dev:api
 ```
+
+（中身は `npm run build` のあと `wrangler pages dev dist`。表示された URL で開く）
 
 ## 環境変数
 
