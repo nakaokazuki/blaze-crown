@@ -24,16 +24,57 @@
     @apply ml-auto flex shrink-0 flex-wrap items-center justify-end gap-2;
   }
 
-  .ps-workspace-edit-btn {
-    @apply shrink-0;
+  .ps-workspace-body {
+    @apply grid min-h-0 flex-1 grid-cols-1 gap-0 lg:grid-cols-[minmax(0,1fr)_minmax(300px,420px)];
   }
 
-  .ps-workspace-preview-main {
-    @apply flex flex-1 justify-center overflow-y-auto overscroll-y-contain px-3 py-4 sm:px-6 sm:py-8;
+  .ps-workspace-body--inline-edit {
+    @apply flex min-h-0 flex-1 flex-col items-center overflow-y-auto overscroll-y-contain px-3 py-4 pb-8 sm:px-4;
   }
 
-  .ps-workspace-edit-main {
-    @apply flex-1 overflow-y-auto overscroll-y-contain px-3 py-4 pb-8 sm:px-6;
+  .ps-workspace-lead {
+    @apply m-0 mb-3 w-full max-w-3xl text-center text-xs text-[#888] sm:text-sm;
+  }
+
+  .ps-workspace-body--inline-edit .ps-preview-frame {
+    @apply w-full;
+  }
+
+  .ps-workspace-pane-label {
+    @apply m-0 mb-2 px-3 pt-3 text-xs font-bold tracking-wide text-[#888] sm:px-4 lg:px-0 lg:pt-0;
+  }
+
+  .ps-workspace-preview-pane {
+    @apply sticky z-20 min-w-0 border-b border-[var(--g8-border-light)] bg-[#fafafa] px-3 pb-4;
+    top: calc(4.75rem + 2.75rem + env(safe-area-inset-top, 0px));
+    max-height: min(46dvh, 520px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ps-workspace-preview-pane .ps-preview-frame {
+    @apply mx-auto;
+  }
+
+  .ps-workspace-edit-pane {
+    @apply min-w-0 overflow-y-auto overscroll-y-contain px-3 py-4 pb-6 sm:px-4 lg:px-6 lg:py-6;
+  }
+
+  @media (min-width: 1024px) {
+    .ps-workspace-preview-pane {
+      @apply order-2 border-b-0 border-l border-[var(--g8-border-light)] bg-white px-4 py-6;
+      top: calc(4.75rem + 2.75rem + env(safe-area-inset-top, 0px));
+      max-height: calc(100dvh - 4.75rem - 2.75rem - 4rem - env(safe-area-inset-top, 0px));
+    }
+
+    .ps-workspace-edit-pane {
+      @apply order-1;
+      max-height: calc(100dvh - 4.75rem - 2.75rem - 4rem - env(safe-area-inset-top, 0px));
+    }
+
+    .ps-workspace-body {
+      @apply overflow-hidden;
+    }
   }
 
   .ps-workspace-foot {
@@ -288,6 +329,83 @@
 
   .ps-preview-caption {
     @apply mt-1 text-center text-xs text-[#666];
+  }
+
+  .ps-preview-panel--editable {
+    @apply relative;
+  }
+
+  .ps-editable-field {
+    @apply cursor-text outline-none ring-0;
+  }
+
+  .ps-editable-field:focus {
+    @apply rounded-sm ring-2 ring-[var(--g8-link)] ring-offset-2;
+  }
+
+  .ps-editable-field:empty::before {
+    content: attr(data-placeholder);
+    color: rgba(255, 255, 255, 0.65);
+    pointer-events: none;
+  }
+
+  .ps-preview-title.ps-editable-field:empty::before {
+    color: #aaa;
+  }
+
+  .ps-preview-h3.ps-editable-field:empty::before {
+    color: #aaa;
+  }
+
+  .ps-preview-p.ps-editable-field:empty::before,
+  .ps-preview-caption.ps-editable-field:empty::before {
+    color: #aaa;
+  }
+
+  .ps-editable-block {
+    @apply relative;
+  }
+
+  .ps-editable-block-actions {
+    @apply pointer-events-none absolute -top-1 right-0 z-10 flex gap-0.5 opacity-0 transition-opacity;
+  }
+
+  .ps-editable-block:hover .ps-editable-block-actions,
+  .ps-editable-block:focus-within .ps-editable-block-actions {
+    @apply pointer-events-auto opacity-100;
+  }
+
+  .ps-editable-block-actions .ps-btn {
+    @apply min-h-8 bg-white/95 px-2 py-1 text-[10px] shadow-sm backdrop-blur-sm;
+  }
+
+  .ps-editable-add {
+    @apply mt-6 flex flex-wrap gap-2 border-t border-dashed border-[var(--g8-border-light)] pt-4;
+  }
+
+  .ps-image-placeholder {
+    @apply mb-4 flex min-h-[140px] cursor-pointer flex-col items-center justify-center rounded border-2 border-dashed border-[var(--g8-border)] bg-[#fafafa] px-4 py-6 text-center transition-colors;
+  }
+
+  .ps-image-placeholder:hover,
+  .ps-image-placeholder:focus-visible {
+    @apply border-[var(--g8-link)] bg-[#f5f9ff] outline-none;
+  }
+
+  .ps-image-placeholder--drag {
+    @apply border-[var(--g8-link)] bg-[#eef5ff];
+  }
+
+  .ps-image-placeholder-input {
+    @apply sr-only;
+  }
+
+  .ps-image-placeholder-text {
+    @apply m-0 text-sm font-bold text-[var(--g8-text)];
+  }
+
+  .ps-image-placeholder-sub {
+    @apply m-0 mt-1 text-xs text-[#888];
   }
 
   .ps-admin-toolbar {

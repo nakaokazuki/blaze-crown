@@ -1,10 +1,9 @@
-import { useMemo, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import type { PageSubmissionDocument } from '../shared/types';
 import { pageSubmissionDocumentSchema } from '../shared/validate';
 import { submitPageSubmission } from './api';
 import { createBlock } from './blockUtils';
-import { DocumentPreview } from './DocumentPreview';
-import { PageSubmissionEditPanel } from './PageSubmissionEditPanel';
+import { EditableDocumentPreview } from './EditableDocumentPreview';
 import { PageSubmissionSubmitDialog } from './PageSubmissionSubmitDialog';
 import { PreviewViewportSwitch, type PreviewViewport } from './PreviewViewportSwitch';
 import { TurnstileWidget, type TurnstileHandle } from './TurnstileWidget';
@@ -15,10 +14,7 @@ const defaultDocument = (): PageSubmissionDocument => ({
   blocks: [createBlock('h2'), createBlock('paragraph')],
 });
 
-type Screen = 'preview' | 'edit';
-
 export default function PageSubmissionEditorApp() {
-  const [screen, setScreen] = useState<Screen>('preview');
   const [document, setDocument] = useState<PageSubmissionDocument>(defaultDocument);
   const [previewViewport, setPreviewViewport] = useState<PreviewViewport>('mobile');
   const [submitOpen, setSubmitOpen] = useState(false);
@@ -26,16 +22,13 @@ export default function PageSubmissionEditorApp() {
   const [submitting, setSubmitting] = useState(false);
   const turnstileRef = useRef<TurnstileHandle>(null);
 
-  const docForPreview = useMemo(() => document, [document]);
-
   async function handleSubmitWithContact(name: string, email: string) {
     setMessage(null);
 
     const parsed = pageSubmissionDocumentSchema.safeParse(document);
     if (!parsed.success) {
-      setMessage('タイトルとブロック内容を確認してください。編集から入力を完了してください。');
+      setMessage('タイトルと本文を入力してください（空の見出し・本文がないか確認）。');
       setSubmitOpen(false);
-      setScreen('edit');
       return;
     }
     if (!name || !email) {
@@ -55,7 +48,6 @@ export default function PageSubmissionEditorApp() {
       setMessage('提出が完了しました。運営が確認します。');
       setSubmitOpen(false);
       setDocument(defaultDocument());
-      setScreen('preview');
       turnstileRef.current?.reset();
     } catch (err) {
       setMessage(err instanceof Error ? err.message : '送信に失敗しました');
@@ -67,41 +59,23 @@ export default function PageSubmissionEditorApp() {
   return (
     <div className="ps-workspace">
       <header className="ps-workspace-bar">
-        {screen === 'preview' && (
-          <PreviewViewportSwitch value={previewViewport} onChange={setPreviewViewport} />
-        )}
-        {screen === 'edit' && <p className="ps-workspace-bar-label m-0 text-sm font-bold">原稿を編集</p>}
+        <PreviewViewportSwitch value={previewViewport} onChange={setPreviewViewport} />
         <div className="ps-workspace-bar-end">
-          {screen === 'preview' ? (
-            <>
-              <button type="button" className="ps-btn" onClick={() => setSubmitOpen(true)}>
-                提出する
-              </button>
-              <button type="button" className="btn-primary ps-workspace-edit-btn" onClick={() => setScreen('edit')}>
-                編集
-              </button>
-            </>
-          ) : (
-            <button type="button" className="btn-primary" onClick={() => setScreen('preview')}>
-              プレビュー
-            </button>
-          )}
+          <button type="button" className="btn-primary" onClick={() => setSubmitOpen(true)}>
+            提出する
+          </button>
         </div>
       </header>
 
-      {screen === 'preview' ? (
-        <main className="ps-workspace-preview-main" aria-label="プレビュー">
-          <DocumentPreview document={docForPreview} viewport={previewViewport} />
-        </main>
-      ) : (
-        <main className="ps-workspace-edit-main" aria-label="編集">
-          <PageSubmissionEditPanel
-            document={document}
-            onChange={setDocument}
-            turnstileRef={turnstileRef}
-          />
-        </main>
-      )}
+      <div className="ps-workspace-body ps-workspace-body--inline-edit">
+        <p className="ps-workspace-lead">見た目のまま直接入力できます。「＋ 画像」で枠を追加し、枠をタップまたはドロップで載せられます。</p>
+        <EditableDocumentPreview
+          document={document}
+          onChange={setDocument}
+          viewport={previewViewport}
+          turnstileRef={turnstileRef}
+        />
+      </div>
 
       {message && <p className="ps-toast">{message}</p>}
 
