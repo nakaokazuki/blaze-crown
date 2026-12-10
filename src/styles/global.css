@@ -455,6 +455,22 @@
     @apply bg-white;
   }
 
+  .wiki-hub-notice {
+    @apply mb-4 rounded border border-[#f0ad4e] bg-[#fff8e6] px-3 py-2.5 sm:px-4;
+  }
+
+  .wiki-hub-notice-kicker {
+    @apply m-0 mb-1 text-[11px] font-bold tracking-wide text-[#9a6b00];
+  }
+
+  .wiki-hub-notice-body {
+    @apply m-0 text-sm leading-relaxed text-[#5c4500];
+  }
+
+  .wiki-hub-notice-body a {
+    @apply font-bold text-[var(--g8-link)] underline-offset-2 hover:text-[var(--g8-link-hover)] hover:underline;
+  }
+
   .wiki-hub-main h2.section-title {
     @apply mb-2.5 text-base font-bold leading-snug sm:text-lg;
   }

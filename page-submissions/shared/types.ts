@@ -58,6 +58,9 @@ export type PageSubmissionBlock = {
 
 export type PageSubmissionDocument = {
   title: string;
+  /** 一覧用サムネイル（必須） */
+  thumbnailUrl?: string;
+  thumbnailAlt?: string;
   blocks: PageSubmissionBlock[];
 };
 

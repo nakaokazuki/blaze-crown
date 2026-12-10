@@ -117,6 +117,8 @@ const blockSchema = z
 
 export const pageSubmissionDocumentSchema = z.object({
   title: z.string().trim().min(1).max(120),
+  thumbnailUrl: z.string().url().max(2000),
+  thumbnailAlt: z.string().max(200).optional(),
   blocks: z.array(blockSchema).min(1).max(40),
 });
 

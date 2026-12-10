@@ -24,6 +24,20 @@ export function DocumentPreview({
       <div className={`ps-preview-frame ps-preview-frame--${viewport}`}>
         <article className={`ps-preview-panel ${className}`.trim()}>
           <h1 className="ps-preview-title">{document.title || '（無題）'}</h1>
+          {document.thumbnailUrl ? (
+            <figure className="ps-preview-thumbnail-figure">
+              <img
+                src={document.thumbnailUrl}
+                alt={document.thumbnailAlt ?? ''}
+                className="ps-preview-thumbnail-img"
+                loading="lazy"
+                decoding="async"
+              />
+              {document.thumbnailAlt ? (
+                <figcaption className="ps-preview-caption">{document.thumbnailAlt}</figcaption>
+              ) : null}
+            </figure>
+          ) : null}
           {document.blocks.map((block) => {
             if (block.kind === 'h2') {
               return (

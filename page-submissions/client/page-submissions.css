@@ -680,6 +680,26 @@
     @apply mt-1 text-center text-xs text-[#666];
   }
 
+  .ps-preview-thumbnail {
+    @apply mt-3 mb-1;
+  }
+
+  .ps-preview-thumbnail-figure {
+    @apply m-0 mb-3;
+  }
+
+  .ps-preview-thumbnail-img {
+    @apply aspect-video w-full rounded border border-[var(--g8-border)] bg-[#fafafa] object-cover;
+  }
+
+  .ps-preview-thumbnail-actions {
+    @apply mt-2 flex flex-wrap gap-2;
+  }
+
+  .ps-preview-panel-cell--title .ps-image-placeholder {
+    @apply mb-0 min-h-[7.5rem] py-4;
+  }
+
   .ps-preview-panel--editable {
     @apply relative;
   }

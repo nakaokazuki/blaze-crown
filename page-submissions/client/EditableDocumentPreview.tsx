@@ -113,10 +113,15 @@ export function EditableDocumentPreview({
 }: Props) {
   const [focusedBlockId, setFocusedBlockId] = useState<string | null>(null);
   const [uploadingBlockId, setUploadingBlockId] = useState<string | null>(null);
+  const [uploadingThumbnail, setUploadingThumbnail] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
 
   function updateTitle(title: string) {
     onChange({ ...document, title });
+  }
+
+  function updateThumbnail(patch: { thumbnailUrl?: string; thumbnailAlt?: string }) {
+    onChange({ ...document, ...patch });
   }
 
   function updateBlockText(id: string, text: string) {
@@ -201,6 +206,30 @@ export function EditableDocumentPreview({
       }
     },
     [applyImageUrl, turnstileRef],
+  );
+
+  const uploadThumbnail = useCallback(
+    async (files: FileList | File[]) => {
+      const file = Array.from(files).find((f) => f.type.startsWith('image/'));
+      if (!file) return;
+      setUploadError(null);
+      setUploadingThumbnail(true);
+      try {
+        const turnstile_token = requireTurnstileToken(turnstileRef);
+        const { url } = await uploadPageSubmissionImage(file, turnstile_token);
+        onChange({ ...document, thumbnailUrl: url });
+      } catch (e) {
+        const msg = e instanceof Error ? e.message : 'アップロードに失敗しました';
+        setUploadError(
+          msg.includes('expected pattern')
+            ? '画像のアップロード API に接続できませんでした。画面下の認証を完了するか、しばらくしてから再度お試しください。'
+            : msg,
+        );
+      } finally {
+        setUploadingThumbnail(false);
+      }
+    },
+    [document, onChange, turnstileRef],
   );
 
   function onArticlePaste(e: ClipboardEvent) {
@@ -393,10 +422,31 @@ export function EditableDocumentPreview({
               tag="h1"
               className="ps-preview-title"
               value={document.title}
-              placeholder="ページタイトルを入力"
+              placeholder="記事タイトルを入力（必須）"
               maxLength={120}
               onChange={updateTitle}
             />
+            <div className="ps-preview-thumbnail">
+              {document.thumbnailUrl ? (
+                <EditableThumbnailPreview
+                  url={document.thumbnailUrl}
+                  alt={document.thumbnailAlt ?? ''}
+                  uploading={uploadingThumbnail}
+                  onAltChange={(text) => updateThumbnail({ thumbnailAlt: text })}
+                  onFiles={(files) => void uploadThumbnail(files)}
+                  onClear={() => updateThumbnail({ thumbnailUrl: undefined, thumbnailAlt: '' })}
+                />
+              ) : (
+                <EditableImagePlaceholder
+                  blockId="__thumbnail__"
+                  uploading={uploadingThumbnail}
+                  label="サムネイル画像を追加してください"
+                  hint="他ページと同じく横長16:9（推奨 640×360）。JPEG / PNG / WebP・5MBまで"
+                  onFocusBlock={() => setFocusedBlockId(null)}
+                  onFiles={(files) => void uploadThumbnail(files)}
+                />
+              )}
+            </div>
           </div>
 
           {document.blocks.map((block, index) => (
@@ -473,9 +523,18 @@ type ImagePlaceholderProps = {
   uploading: boolean;
   onFocusBlock: () => void;
   onFiles: (files: FileList | File[]) => void;
+  label?: string;
+  hint?: string;
 };
 
-function EditableImagePlaceholder({ blockId, uploading, onFocusBlock, onFiles }: ImagePlaceholderProps) {
+function EditableImagePlaceholder({
+  blockId,
+  uploading,
+  onFocusBlock,
+  onFiles,
+  label = '画像を追加してください',
+  hint = 'タップして選択・ドラッグ＆ドロップ（JPEG / PNG / WebP・5MBまで）',
+}: ImagePlaceholderProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragOver, setDragOver] = useState(false);
 
@@ -532,11 +591,69 @@ function EditableImagePlaceholder({ blockId, uploading, onFocusBlock, onFiles }:
           e.target.value = '';
         }}
       />
-      <p className="ps-image-placeholder-text">
-        {uploading ? '画像をアップロード中…' : '画像を追加してください'}
-      </p>
-      <p className="ps-image-placeholder-sub">タップして選択・ドラッグ＆ドロップ（JPEG / PNG / WebP・5MBまで）</p>
+      <p className="ps-image-placeholder-text">{uploading ? '画像をアップロード中…' : label}</p>
+      <p className="ps-image-placeholder-sub">{hint}</p>
     </div>
+  );
+}
+
+type ThumbnailPreviewProps = {
+  url: string;
+  alt: string;
+  uploading: boolean;
+  onAltChange: (text: string) => void;
+  onFiles: (files: FileList | File[]) => void;
+  onClear: () => void;
+};
+
+function EditableThumbnailPreview({
+  url,
+  alt,
+  uploading,
+  onAltChange,
+  onFiles,
+  onClear,
+}: ThumbnailPreviewProps) {
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  return (
+    <figure className="ps-preview-thumbnail-figure">
+      <img src={url} alt={alt} className="ps-preview-thumbnail-img" loading="lazy" decoding="async" />
+      <div className="ps-preview-thumbnail-actions">
+        <input
+          ref={inputRef}
+          type="file"
+          className="ps-image-placeholder-input"
+          accept="image/jpeg,image/png,image/webp"
+          tabIndex={-1}
+          aria-hidden
+          onChange={(e) => {
+            const list = e.target.files;
+            if (list?.length) onFiles(list);
+            e.target.value = '';
+          }}
+        />
+        <button
+          type="button"
+          className="ps-btn"
+          disabled={uploading}
+          onClick={() => inputRef.current?.click()}
+        >
+          {uploading ? '変更中…' : '変更'}
+        </button>
+        <button type="button" className="ps-btn ps-btn--ghost" disabled={uploading} onClick={onClear}>
+          削除
+        </button>
+      </div>
+      <EditableText
+        tag="p"
+        className="ps-preview-caption"
+        value={alt}
+        placeholder="サムネイルの説明（任意）"
+        maxLength={200}
+        onChange={onAltChange}
+      />
+    </figure>
   );
 }
 

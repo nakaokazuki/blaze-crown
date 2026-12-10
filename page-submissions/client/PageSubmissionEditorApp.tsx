@@ -45,13 +45,17 @@ export default function PageSubmissionEditorApp({ characters, skillCatalog }: Ed
     setMessage(null);
 
     const emptyImageSlot = document.blocks.some((b) => b.kind === 'image' && !b.imageUrl?.trim());
+    const missingThumbnail = !document.thumbnailUrl?.trim();
+    const missingTitle = !document.title?.trim();
 
     const parsed = pageSubmissionDocumentSchema.safeParse(document);
     if (!parsed.success) {
       setMessage(
-        emptyImageSlot
-          ? '画像枠が空のままです。画像をアップロードするか、その枠を削除してください。'
-          : 'タイトルと本文を入力してください（空の見出し・本文がないか確認）。',
+        missingTitle || missingThumbnail
+          ? 'タイトルとサムネイル画像は必須です。'
+          : emptyImageSlot
+            ? '画像枠が空のままです。画像をアップロードするか、その枠を削除してください。'
+            : 'タイトル・サムネイルと本文を入力してください（空の見出し・本文がないか確認）。',
       );
       setSubmitOpen(false);
       return;

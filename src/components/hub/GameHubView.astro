@@ -15,6 +15,13 @@ const characters = loadCharacters(game);
 <div class="wiki-hub-page">
   <div class="wiki-hub-shell">
     <div class="wiki-hub-main wiki-stack wiki-stack-block">
+      <aside class="wiki-hub-notice" aria-label="お知らせ">
+        <p class="wiki-hub-notice-kicker">お知らせ</p>
+        <p class="wiki-hub-notice-body">
+          <a href="/page-submissions/">記事の作成</a>を追加しました。このサイトに記事を追加することができます。
+        </p>
+      </aside>
+
       <section id="section-recent-guides" class="wiki-stack-block wiki-hub-section" aria-label="攻略記事">
         <HubRecentGuidesGrid game={game} limit={6} />
       </section>
