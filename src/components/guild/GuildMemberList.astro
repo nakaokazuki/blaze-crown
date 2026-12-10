@@ -1,6 +1,10 @@
 ---
+import GuildMemberXLink from './GuildMemberXLink.astro';
+
 export type GuildMember = {
   name: string;
+  /** X（旧 Twitter）のプロフィール URL（任意） */
+  xUrl?: string;
   /** 一言（任意） */
   note?: string;
   portraitSrc?: string;
@@ -24,7 +28,7 @@ const {
 
 <div class="guild-member-list not-prose">
   <article class="guild-member-card guild-member-card--master">
-    <p class="guild-member-badge">ギルドマスター</p>
+    <p class="guild-member-name guild-member-name--master">{master.name.trim() || 'ギルドマスター名'}</p>
     <div class="guild-member-portrait-wrap guild-member-portrait-wrap--master">
       {
         master.portraitSrc ? (
@@ -48,7 +52,10 @@ const {
         )
       }
     </div>
-    <p class="guild-member-name guild-member-name--master">{master.name.trim() || 'ギルドマスター名'}</p>
+    <GuildMemberXLink
+      personName={master.name.trim() || 'ギルドマスター'}
+      xUrl={master.xUrl}
+    />
     {master.note && <p class="guild-member-note">{master.note}</p>}
   </article>
 
@@ -59,6 +66,7 @@ const {
           members.map((member) => (
             <li>
               <article class="guild-member-card guild-member-card--member">
+                <p class="guild-member-name guild-member-name--sm">{member.name}</p>
                 <div class="guild-member-portrait-wrap">
                   {
                     member.portraitSrc ? (
@@ -82,7 +90,7 @@ const {
                     )
                   }
                 </div>
-                <p class="guild-member-name guild-member-name--sm">{member.name}</p>
+                <GuildMemberXLink personName={member.name} xUrl={member.xUrl} />
                 {member.note && <p class="guild-member-note guild-member-note--sm">{member.note}</p>}
               </article>
             </li>

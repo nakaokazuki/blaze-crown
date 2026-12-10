@@ -4,7 +4,7 @@ game: blaze-crown
 category: guide
 tags: [guild, community]
 publishedAt: 2026-12-09
-updatedAt: 2026-12-09T01:34:00+09:00
+updatedAt: 2026-12-09T02:11:00+09:00
 description: 【ギルド名】の活動方針・参加方法の紹介。
 showLead: false
 featured: false
@@ -13,7 +13,9 @@ related: [collaborators-recruitment]
 ---
 
 import GuildSpotlightHero from '../../../src/components/guild/GuildSpotlightHero.astro';
+import GuildRecruitmentStatus from '../../../src/components/guild/GuildRecruitmentStatus.astro';
 import GuildMemberList from '../../../src/components/guild/GuildMemberList.astro';
+import GuildAchievements from '../../../src/components/guild/GuildAchievements.astro';
 
 ## ギルド概要
 
@@ -23,6 +25,10 @@ import GuildMemberList from '../../../src/components/guild/GuildMemberList.astro
 
 【ギルドの雰囲気や目標を2〜4文で書く。例：初心者歓迎、ゆるく情報交換しつつランクも一緒に伸ばしたい、など。】
 
+### 募集状況
+
+<GuildRecruitmentStatus statusLabel="募集中" statusVariant="open" slotsNote="あと3名ほど" />
+
 ## ギルドメンバー
 
 <GuildMemberList
@@ -31,5 +37,24 @@ import GuildMemberList from '../../../src/components/guild/GuildMemberList.astro
     { name: '【メンバー名】' },
     { name: '【メンバー名】' },
     { name: '【メンバー名】' },
+  ]}
+/>
+
+## 実績
+
+<GuildAchievements
+  items={[
+    {
+      label: 'SEASON0（β）トロフィーランキング',
+      detail: 'メンバー3名が TOP100 入り（最高 42 位）',
+    },
+    {
+      label: '非公式コミュニティ大会',
+      detail: '2026年春カップ 準優勝',
+    },
+    {
+      label: 'ギルド内イベント',
+      detail: 'デッキビルド会を月1回開催（参加平均 8 名）',
+    },
   ]}
 />

@@ -1,0 +1,14 @@
+---
+import GameHubLayout from '../../layouts/GameHubLayout.astro';
+import PageSubmissionEditorApp from '../../../page-submissions/client/PageSubmissionEditorApp';
+---
+
+<GameHubLayout
+  title="ページ原稿の提出"
+  description="見出し・本文・画像を入力しプレビューして運営に提出（非公式サイト）"
+  noindex
+>
+  <div class="wiki-layout px-4 py-6 lg:px-6">
+    <PageSubmissionEditorApp client:load />
+  </div>
+</GameHubLayout>

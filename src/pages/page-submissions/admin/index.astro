@@ -1,0 +1,14 @@
+---
+import GameHubLayout from '../../../layouts/GameHubLayout.astro';
+import PageSubmissionAdminApp from '../../../../page-submissions/client/PageSubmissionAdminApp';
+---
+
+<GameHubLayout
+  title="提出原稿の確認（運営）"
+  description="ページ提出システムの管理者確認（運営専用）"
+  noindex
+>
+  <div class="wiki-layout px-4 py-6 lg:px-6">
+    <PageSubmissionAdminApp client:load />
+  </div>
+</GameHubLayout>

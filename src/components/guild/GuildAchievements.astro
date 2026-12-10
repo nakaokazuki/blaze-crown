@@ -1,0 +1,25 @@
+---
+export interface GuildAchievementItem {
+  /** 例: SEASON0 トロフィーランキング */
+  label: string;
+  /** 例: メンバー3名が TOP100 入り */
+  detail: string;
+}
+
+interface Props {
+  items: GuildAchievementItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="guild-achievements not-prose">
+  {
+    items.map((item) => (
+      <li class="guild-achievements-item">
+        <p class="guild-achievements-label">{item.label}</p>
+        <p class="guild-achievements-detail">{item.detail}</p>
+      </li>
+    ))
+  }
+</ul>

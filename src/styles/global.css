@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
+@import '../../page-submissions/client/page-submissions.css';
 
 /* Game8（パズドラ攻略）に近い配色: https://game8.jp/pazudora */
 @layer base {
@@ -294,170 +295,6 @@
 
   .game-header-actions {
     @apply ml-auto flex shrink-0 flex-wrap items-center justify-end gap-2;
-  }
-
-  .game-header-auth-status {
-    @apply inline-block min-w-[2rem] text-center text-sm text-[#888];
-  }
-
-  .game-header-auth-btn {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-bold leading-none no-underline shadow-sm transition-[background-color,border-color,box-shadow,transform] duration-150;
-  }
-
-  .game-header-auth-btn:active {
-    @apply scale-[0.98];
-  }
-
-  .game-header-auth-btn--login {
-    @apply cursor-pointer border-0 border-b-2 border-[#e5a10a] bg-[#ffb11b] font-[inherit] text-[#222] hover:bg-[#ffc44d];
-  }
-
-  .game-header-auth-btn--profile {
-    @apply border border-[var(--g8-border)] bg-white text-[var(--g8-text)] hover:border-[#ccc] hover:bg-[#fafafa];
-  }
-
-  .game-header-auth-icon {
-    @apply size-[1.125rem] shrink-0 opacity-80;
-  }
-
-  .game-header-auth-wrap {
-    @apply relative;
-  }
-
-  .game-header-profile-popover {
-    @apply absolute right-0 top-[calc(100%+0.5rem)] z-50 w-max max-w-[calc(100vw-2rem)];
-  }
-
-  .game-header-profile-panel {
-    @apply w-max max-w-[calc(100vw-2rem)] rounded-lg border border-[var(--g8-border)] bg-white p-4 shadow-lg;
-  }
-
-  .game-header-profile-panel--page {
-    @apply w-full max-w-lg shadow-sm;
-  }
-
-  .game-header-profile-panel-head {
-    @apply mb-3 flex items-start justify-between gap-2 border-b border-[var(--g8-border-light)] pb-2;
-  }
-
-  .game-header-profile-panel-title {
-    @apply m-0 text-sm font-bold text-[var(--g8-text)];
-  }
-
-  .game-header-profile-panel-close {
-    @apply -mr-1 -mt-1 cursor-pointer border-0 bg-transparent px-2 py-0 text-xl leading-none text-[#888] hover:text-[#222];
-  }
-
-  .game-header-profile-panel-stack {
-    @apply flex flex-col gap-3;
-  }
-
-  .game-header-profile-panel-muted {
-    @apply m-0 text-sm text-[#666];
-  }
-
-  .game-header-profile-panel-hint {
-    @apply m-0 mt-2 text-xs leading-relaxed text-[#888];
-  }
-
-  .game-header-profile-panel-message {
-    @apply m-0 mt-2 text-xs font-bold text-[var(--g8-link)];
-  }
-
-  .game-header-profile-fields {
-    @apply flex flex-col gap-2.5 text-sm leading-relaxed text-[var(--g8-text)];
-  }
-
-  .game-header-profile-line {
-    @apply m-0 flex w-max max-w-full flex-nowrap items-center gap-0 whitespace-nowrap;
-  }
-
-  .game-header-profile-line--edit {
-    @apply flex-wrap gap-x-2 gap-y-2;
-  }
-
-  .game-header-profile-label {
-    @apply shrink-0 font-bold;
-  }
-
-  .game-header-profile-value {
-    @apply min-w-0 font-normal;
-  }
-
-  .game-header-profile-username-value {
-    @apply inline-flex shrink-0 flex-nowrap items-center gap-2;
-  }
-
-  .game-header-profile-change {
-    @apply cursor-pointer border-0 bg-transparent p-0 text-xs font-bold text-[var(--g8-link)] underline;
-  }
-
-  .game-header-profile-input {
-    @apply min-w-[8rem] rounded border border-[var(--g8-border)] bg-white px-2.5 py-1.5 text-sm text-[var(--g8-text)];
-  }
-
-  .game-header-profile-input--inline {
-    @apply w-auto max-w-[12rem] shrink-0;
-  }
-
-  .game-header-profile-edit-actions--inline {
-    @apply inline-flex shrink-0 flex-nowrap items-center gap-2;
-  }
-
-  .game-header-profile-btn {
-    @apply cursor-pointer rounded border border-[var(--g8-border)] bg-white px-3 py-1.5 text-xs font-bold text-[var(--g8-text)] hover:bg-[#fafafa] disabled:opacity-50;
-  }
-
-  .game-header-profile-btn--primary {
-    @apply border-[#e5a10a] bg-[#ffb11b] hover:bg-[#ffc44d];
-  }
-
-  .game-header-profile-btn--logout {
-    @apply mt-4 w-full;
-  }
-
-  @media (max-width: 640px) {
-    .game-header-profile-popover {
-      @apply fixed right-4 left-auto top-[4.25rem] w-max max-w-[calc(100vw-2rem)];
-    }
-  }
-
-  .admin-site-users-panel {
-    @apply max-w-none p-4 sm:p-6;
-  }
-
-  .admin-site-users-head {
-    @apply mb-3 flex flex-wrap items-center justify-between gap-3;
-  }
-
-  .admin-site-users-lead {
-    @apply mb-4 text-sm leading-relaxed text-[#666];
-  }
-
-  .admin-site-users-lead code {
-    @apply text-xs;
-  }
-
-  .admin-site-users-error {
-    @apply mb-4 text-sm font-bold text-[#c62828];
-  }
-
-  .admin-site-users-table-wrap {
-    @apply max-w-full overflow-x-auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .admin-site-users-table {
-    @apply w-full min-w-[32rem] border-collapse text-left text-sm;
-  }
-
-  .admin-site-users-table th {
-    @apply border-b-2 border-[#222] bg-[var(--g8-heading-bg)] px-3 py-2 font-bold text-[var(--g8-text)];
-  }
-
-  .admin-site-users-table td {
-    @apply border-b border-[var(--g8-border-light)] px-3 py-2.5 align-top text-[var(--g8-text)];
-    word-break: break-all;
   }
 
   .game-header-brand {
@@ -2155,8 +1992,23 @@
     @apply mb-6 flex flex-col items-center gap-4;
   }
 
+  /* ギルド概要 h2 の下余白＝ヒーロー内 gap-4（枠の上／下の外側余白を揃える） */
+  .content-panel .article-prose h2:has(+ .guild-spotlight-hero) {
+    @apply mb-4;
+  }
+
   .guild-spotlight-icon {
-    @apply block size-40 rounded-xl border border-[var(--g8-border)] object-cover;
+    @apply block size-40 shrink-0 rounded-xl border border-[var(--g8-border)] object-cover;
+  }
+
+  .guild-spotlight-icon.media-placeholder {
+    @apply box-border flex size-40 max-h-none max-w-none shrink-0 items-center justify-center border-dashed bg-[#fafafa] p-3;
+    width: 10rem;
+    height: 10rem;
+  }
+
+  .guild-spotlight-icon.media-placeholder .media-placeholder-label {
+    @apply m-0 block leading-snug;
   }
 
   .guild-spotlight-social {
@@ -2183,6 +2035,58 @@
     @apply bg-[#ff0000];
   }
 
+  .guild-recruitment-status {
+    @apply mb-2 rounded-lg border border-[var(--g8-border)] bg-[#fafafa] px-4 py-3.5;
+  }
+
+  .guild-recruitment-status-row {
+    @apply m-0 flex flex-wrap items-center gap-x-3 gap-y-1;
+  }
+
+  .guild-recruitment-status-row:has(+ .guild-recruitment-status-summary) {
+    @apply mb-2;
+  }
+
+  .guild-recruitment-status-badge {
+    @apply inline-block rounded-full px-3 py-1 text-xs font-bold tracking-wide text-[#222];
+  }
+
+  .guild-recruitment-status-badge--open {
+    @apply bg-[#c8f7dc] text-[#0d5c2e];
+  }
+
+  .guild-recruitment-status-badge--few {
+    @apply bg-[#ffe8c8] text-[#8a4f00];
+  }
+
+  .guild-recruitment-status-badge--closed {
+    @apply bg-[#e8e8e8] text-[#555];
+  }
+
+  .guild-recruitment-status-slots {
+    @apply text-sm font-bold text-[var(--g8-text)];
+  }
+
+  .guild-recruitment-status-summary {
+    @apply m-0 text-sm leading-relaxed text-[var(--g8-text)];
+  }
+
+  .guild-achievements {
+    @apply m-0 flex list-none flex-col gap-3 p-0;
+  }
+
+  .guild-achievements-item {
+    @apply rounded-lg border border-[var(--g8-border)] bg-white px-4 py-3;
+  }
+
+  .guild-achievements-label {
+    @apply m-0 text-sm font-bold text-[var(--g8-text)];
+  }
+
+  .guild-achievements-detail {
+    @apply m-0 mt-1 text-sm leading-relaxed text-[#555];
+  }
+
   .guild-member-list {
     @apply flex flex-col gap-6;
   }
@@ -2193,10 +2097,6 @@
 
   .guild-member-card--master {
     @apply relative overflow-hidden border-2 border-[#e5a10a] bg-gradient-to-b from-[#fff9eb] to-white px-5 py-6 shadow-sm;
-  }
-
-  .guild-member-badge {
-    @apply m-0 mb-3 inline-block rounded-full bg-[#ffb11b] px-3 py-1 text-xs font-bold tracking-wide text-[#222];
   }
 
   .guild-member-portrait-wrap {
@@ -2230,11 +2130,31 @@
   }
 
   .guild-member-name--master {
-    @apply mt-0;
+    @apply mb-2;
   }
 
   .guild-member-name--sm {
-    @apply mt-2 text-base;
+    @apply mb-2 text-base;
+  }
+
+  .guild-member-x-link {
+    @apply mx-auto mt-2 inline-flex no-underline;
+  }
+
+  .guild-member-x-link--unset {
+    @apply opacity-45;
+  }
+
+  .guild-member-x-icon {
+    @apply flex h-8 w-8 items-center justify-center rounded-full bg-[#111] text-white transition-opacity;
+  }
+
+  .guild-member-x-link:not(.guild-member-x-link--unset):hover .guild-member-x-icon {
+    @apply opacity-90;
+  }
+
+  .guild-member-x-icon svg {
+    @apply h-4 w-4;
   }
 
   .guild-member-note {

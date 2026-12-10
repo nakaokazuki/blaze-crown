@@ -1,0 +1,30 @@
+---
+export type GuildRecruitmentStatusVariant = 'open' | 'few' | 'closed';
+
+interface Props {
+  /** 例: 募集中 / 残りわずか / 募集停止 */
+  statusLabel: string;
+  statusVariant?: GuildRecruitmentStatusVariant;
+  /** 任意。募集条件など追記する場合のみ */
+  summary?: string;
+  /** 任意。例: あと3名ほど */
+  slotsNote?: string;
+}
+
+const {
+  statusLabel,
+  statusVariant = 'open',
+  summary,
+  slotsNote,
+} = Astro.props;
+---
+
+<div class="guild-recruitment-status not-prose">
+  <p class="guild-recruitment-status-row">
+    <span class:list={['guild-recruitment-status-badge', `guild-recruitment-status-badge--${statusVariant}`]}>
+      {statusLabel}
+    </span>
+    {slotsNote && <span class="guild-recruitment-status-slots">{slotsNote}</span>}
+  </p>
+  {summary && <p class="guild-recruitment-status-summary">{summary}</p>}
+</div>
