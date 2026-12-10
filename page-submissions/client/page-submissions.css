@@ -785,6 +785,14 @@
     @apply grid min-w-0 gap-4 lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)];
   }
 
+  .ps-admin-meta-row {
+    @apply flex flex-wrap items-center gap-2;
+  }
+
+  .ps-admin-copy-status {
+    @apply shrink-0;
+  }
+
   .ps-admin-detail {
     @apply min-w-0;
   }

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { PageSubmissionCharacterLite, PageSubmissionRow, PageSubmissionStatus } from '../shared/types';
 import { fetchPageSubmission, fetchPageSubmissions, patchPageSubmission } from './api';
+import { pageSubmissionDocumentToHtml } from './documentToHtml';
 import { DocumentPreview } from './DocumentPreview';
 import { PreviewViewportSwitch, type PreviewViewport } from './PreviewViewportSwitch';
 import { useAdminSession } from './useAdminSession';
@@ -19,7 +20,11 @@ function formatWhen(iso: string): string {
   }
 }
 
-export default function PageSubmissionAdminApp() {
+type AdminProps = {
+  characters?: PageSubmissionCharacterLite[];
+};
+
+export default function PageSubmissionAdminApp({ characters = [] }: AdminProps) {
   const { session, accessToken, loading: authLoading, signInWithGoogle, signOut, supabase } =
     useAdminSession();
   const [filter, setFilter] = useState<PageSubmissionStatus | 'all'>('pending');
@@ -30,7 +35,20 @@ export default function PageSubmissionAdminApp() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [copyMessage, setCopyMessage] = useState<string | null>(null);
   const [previewViewport, setPreviewViewport] = useState<PreviewViewport>('desktop');
+
+  async function copyDocumentHtml() {
+    if (!detail) return;
+    const html = pageSubmissionDocumentToHtml(detail.document, characters);
+    try {
+      await navigator.clipboard.writeText(html);
+      setCopyMessage('HTMLをコピーしました');
+    } catch {
+      setCopyMessage('コピーに失敗しました');
+    }
+    window.setTimeout(() => setCopyMessage(null), 2000);
+  }
 
   const loadList = useCallback(async () => {
     if (!accessToken) return;
@@ -164,16 +182,23 @@ export default function PageSubmissionAdminApp() {
             <p className="ps-muted">左の一覧から提出を選択してください。</p>
           ) : (
             <>
-              <h2 className="ps-section-title">{detail.document.title}</h2>
-              <p className="ps-admin-meta text-sm text-[#666]">
-                提出者: {detail.submitter_name}（{detail.submitter_email}） / {formatWhen(detail.created_at)}
-              </p>
+              <div className="ps-admin-meta-row">
+                <p className="ps-admin-meta m-0 text-sm text-[#666]">
+                  提出者: {detail.submitter_name}（{detail.submitter_email}） /{' '}
+                  {formatWhen(detail.created_at)}
+                </p>
+                <button type="button" className="ps-btn" onClick={() => void copyDocumentHtml()}>
+                  HTMLをコピー
+                </button>
+                {copyMessage ? <span className="ps-admin-copy-status text-xs text-[#666]">{copyMessage}</span> : null}
+              </div>
               <div className="ps-admin-preview-bar mt-4">
                 <PreviewViewportSwitch value={previewViewport} onChange={setPreviewViewport} />
               </div>
               <DocumentPreview
                 document={detail.document}
                 viewport={previewViewport}
+                characters={characters}
                 className="mt-3"
               />
               <label className="ps-label mt-4 block">
