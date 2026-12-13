@@ -105,3 +105,38 @@ characters:
     published: true
     rating: 中級者向け
     detail: 11月27日（金）追加。龍都リュウエンのデストロイヤー。
+  - slug: lava
+    name: ラヴァ
+    roleType: 特殊型
+    availableFrom: 2026-12-08
+    published: true
+    rating: 中級者向け
+    detail: 魔道帝国マギストラのファイアスターター。正式リリース後、初心者ログインボーナス2日目で入手できる。
+  - slug: mira
+    name: ミラ
+    roleType: 攻撃型
+    availableFrom: 2026-12-09
+    published: true
+    rating: 初心者向け
+    detail: 炎の国アヴァロニアのパイレーツ。正式リリース後、初心者ミッションクリアで入手できる。
+  - slug: kanna
+    name: カンナ
+    roleType: 支援型
+    availableFrom: 2026-12-11
+    published: true
+    rating: 初心者向け
+    detail: 和の国シンエンのミスティック。本来は次のシーズンで登場し、新キャラ先行解放パックで先に入手できる。
+  - slug: wesen
+    name: ウェーゼン
+    roleType: 防御型
+    availableFrom: 2026-12-12
+    published: true
+    rating: 中級者向け
+    detail: 炎の国アヴァロニアのブルート。アルファルド海賊団に所属する。
+  - slug: ayame
+    name: アヤメ
+    roleType: 攻撃型
+    availableFrom: 2026-12-13
+    published: true
+    rating: 中級者向け
+    detail: 和の国シンエンのクレセント。本来は次のシーズンで登場し、新キャラ先行解放パックで先に入手できる。

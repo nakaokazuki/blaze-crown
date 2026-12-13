@@ -23,6 +23,11 @@ const SLUG_MAP = {
   suzu: 'suzu',
   espada: 'espada',
   fangtian: 'fangtian',
+  lava: 'lava',
+  mira: 'mira',
+  kanna: 'kanna',
+  wesen: 'wesen',
+  ayame: 'ayame',
 };
 
 function decodeHtml(s) {
@@ -89,9 +94,11 @@ function parseCharacterHtml(html, officialSlug) {
   if (dlBlock) {
     const rows = [...dlBlock.matchAll(/<dt>([^<]*)<\/dt><dd>([\s\S]*?)<\/dd>/g)];
     for (const [, dt, ddHtml] of rows) {
-      const main = matchOne(ddHtml, /<b>([^<]*)<\/b>/);
-      const sub = matchOne(ddHtml, /<small>([^<]*)<\/small>/);
-      profile[dt] = sub ? { value: main ?? stripTags(ddHtml), note: sub } : (main ?? stripTags(ddHtml));
+      const main = matchOne(ddHtml, /<b(?:\s[^>]*)?>([^<]*)<\/b>/);
+      const sub = matchOne(ddHtml, /<small>([\s\S]*?)<\/small>/);
+      profile[dt] = sub
+        ? { value: main ?? stripTags(ddHtml), note: stripTags(sub) }
+        : (main ?? stripTags(ddHtml));
     }
   }
 
@@ -146,24 +153,36 @@ function parseCharacterHtml(html, officialSlug) {
 }
 
 async function main() {
+  const outPath = path.join(process.cwd(), 'content/games/blaze-crown/data/character-wiki.json');
+  const existing = fs.existsSync(outPath) ? JSON.parse(fs.readFileSync(outPath, 'utf-8')) : null;
+  const existingBySlug = new Map((existing?.characters ?? []).map((c) => [c.slug, c]));
+
   const entries = [];
   for (const officialSlug of Object.keys(SLUG_MAP)) {
+    const siteSlug = SLUG_MAP[officialSlug];
+    const kept = existingBySlug.get(siteSlug);
+    if (kept?.skills?.length) {
+      entries.push(kept);
+      console.log(`KEEP ${officialSlug} → ${siteSlug}`);
+      continue;
+    }
     const url = `${WIKI_BASE}/${officialSlug}.html`;
     const res = await fetch(url);
     if (!res.ok) throw new Error(`Failed ${url}: ${res.status}`);
     const html = await res.text();
     const entry = parseCharacterHtml(html, officialSlug);
     entries.push(entry);
-    console.log(`OK ${officialSlug} → ${SLUG_MAP[officialSlug]}`);
+    console.log(`OK ${officialSlug} → ${siteSlug}`);
   }
 
   const out = {
-    source: 'https://blazecrown-game.com/wiki/',
-    note: 'βテスト版の情報。数値はキャラLv.10・スキルLv.3・スペシャルLv.2・パッシブLv.2想定（各ページ表記に準拠）。',
+    source: existing?.source ?? 'https://blazecrown-game.com/wiki/',
+    note:
+      existing?.note ??
+      'βテスト版の情報。数値はキャラLv.10・スキルLv.3・スペシャルLv.2・パッシブLv.2想定（各ページ表記に準拠）。',
     characters: entries,
   };
 
-  const outPath = path.join(process.cwd(), 'content/games/blaze-crown/data/character-wiki.json');
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, JSON.stringify(out, null, 2) + '\n', 'utf-8');
   console.log(`Wrote ${outPath}`);

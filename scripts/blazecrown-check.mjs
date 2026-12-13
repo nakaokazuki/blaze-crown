@@ -27,6 +27,11 @@ const KNOWN_CHARA_SLUGS = new Set([
   'suzu',
   'espada',
   'fangtian',
+  'lava',
+  'mira',
+  'kanna',
+  'wesen',
+  'ayame',
 ]);
 
 function stripTags(html) {

@@ -994,6 +994,384 @@
         "unlockCondition": "自身のスキルを3回使用する"
       },
       "syncedAt": "2026-12-02"
+    },
+    {
+      "slug": "lava",
+      "officialSlug": "lava",
+      "sourceUrl": "https://blazecrown-game.com/wiki/chara/lava.html",
+      "lead": "魔道帝国マギストラ出身のファイアスターター。特殊型・中級者向けのキャラクターです。",
+      "nameEn": "Lava",
+      "job": "ファイアスターター",
+      "roleType": "特殊型",
+      "targetLevel": "中級者向け",
+      "profile": {
+        "出身": "魔道帝国マギストラ",
+        "チーム": "マギストラ魔導団",
+        "HP": "588",
+        "SPD": "111"
+      },
+      "statsNote": "数値はリリース版のキャラLv.10・スキルLv.3・スペシャルLv.2・パッシブLv.2想定（公式Wikiのレベル別数値より）。",
+      "passive": {
+        "name": "火傷耐性",
+        "level": "パッシブLv.2",
+        "description": "・火傷で受けるダメージを65%軽減 / ・火傷になる攻撃を受けた際の火傷の持続ターン-1"
+      },
+      "skills": [
+        {
+          "kind": "スキル1",
+          "name": "ヒートウェイブ",
+          "cost": "1",
+          "ct": "3",
+          "element": "火",
+          "skillType": "攻撃",
+          "level": "スキルLv.3",
+          "effect": "敵全体 43ダメージ / 敵全体の火傷状態 持続ターンを2延長 / 自陣のメテオ 発動までの残りターンを1短縮"
+        },
+        {
+          "kind": "スキル2",
+          "name": "ファイアーボール",
+          "cost": "2",
+          "ct": "1",
+          "element": "火",
+          "skillType": "攻撃",
+          "level": "スキルLv.3",
+          "effect": "敵単体 陣形を無視して101ダメージ / 敵単体 3ターン、火傷[5%]を付与"
+        },
+        {
+          "kind": "スキル3",
+          "name": "インフェルノ",
+          "cost": "3",
+          "ct": "2",
+          "element": "火",
+          "skillType": "攻撃",
+          "level": "スキルLv.3",
+          "effect": "敵縦一列 最も遠い敵の列に173ダメージ / 敵縦一列 3ターン、火傷[5%]を付与"
+        },
+        {
+          "kind": "スキル4",
+          "name": "メテオ",
+          "cost": "4",
+          "ct": "3",
+          "element": "火",
+          "skillType": "召喚",
+          "level": "スキルLv.3",
+          "effect": "自陣 「メテオ」を召喚 / メテオ：HP289 / 攻撃力347 / カウントが1のターン終了時に全体攻撃&3ターン火傷[5%]付与 / 自身は破壊"
+        }
+      ],
+      "special": {
+        "kind": "スペシャル",
+        "name": "イグニッション",
+        "cost": "1",
+        "element": "火",
+        "skillType": "特殊",
+        "level": "SPLv.2",
+        "effect": "自分自身 このターン、与ダメージ8%上昇を付与 / 自陣のメテオ このターン、与ダメージ8%上昇を付与 / 自陣のメテオ 自身の強化状態を反映して即時発動させる / 敵全体 火傷の持続ターンを1延長 / ・このスキルは盤面にメテオが無いと発動しない",
+        "unlockCondition": "自身のスキルカード4種類をすべて使用する"
+      },
+      "syncedAt": "2026-12-13"
+    },
+    {
+      "slug": "mira",
+      "officialSlug": "mira",
+      "sourceUrl": "https://blazecrown-game.com/wiki/chara/mira.html",
+      "lead": "炎の国アヴァロニア出身のパイレーツ。攻撃型・初心者向けのキャラクターです。",
+      "nameEn": "Mira",
+      "job": "パイレーツ",
+      "roleType": "攻撃型",
+      "targetLevel": "初心者向け",
+      "profile": {
+        "出身": "炎の国アヴァロニア",
+        "チーム": "アルファルド海賊団",
+        "HP": "546",
+        "SPD": "114"
+      },
+      "statsNote": "数値はリリース版のキャラLv.10・スキルLv.3・スペシャルLv.2・パッシブLv.2想定（公式Wikiのレベル別数値より）。",
+      "passive": {
+        "name": "大喰らい",
+        "level": "パッシブLv.2",
+        "description": "・回復効果を受けた際の効果量が20%アップ"
+      },
+      "skills": [
+        {
+          "kind": "スキル1",
+          "name": "ラッシュブロウ",
+          "cost": "0",
+          "ct": "0",
+          "element": "無",
+          "skillType": "攻撃",
+          "level": "スキルLv.3",
+          "effect": "敵単体 43ダメージ / ・使用するたび、ダメージが20増加"
+        },
+        {
+          "kind": "スキル2",
+          "name": "スニークアッパー",
+          "cost": "2",
+          "ct": "1",
+          "element": "無",
+          "skillType": "攻撃",
+          "level": "スキルLv.3",
+          "effect": "敵単体 陣形を無視して144ダメージ"
+        },
+        {
+          "kind": "スキル3",
+          "name": "ブロウバスター",
+          "cost": "3",
+          "ct": "2",
+          "element": "無",
+          "skillType": "攻撃",
+          "level": "スキルLv.3",
+          "effect": "敵単体とその背後 195ダメージ / ・1ターン経過するごとにダメージが20増加"
+        },
+        {
+          "kind": "スキル4",
+          "name": "ミートチャージ",
+          "cost": "0",
+          "ct": "0",
+          "element": "無",
+          "skillType": "特殊",
+          "level": "スキルLv.3",
+          "effect": "自分自身 HPを58回復 / 自分自身 バトル中、与ダメージ5%上昇を付与"
+        }
+      ],
+      "special": {
+        "kind": "スペシャル",
+        "name": "ミート・デストロイヤー",
+        "cost": "4",
+        "element": "無",
+        "skillType": "攻撃",
+        "level": "SPLv.2",
+        "effect": "敵単体 435ダメージ / 自分自身 HPを全回復",
+        "unlockCondition": "ミートチャージを3回使用する"
+      },
+      "syncedAt": "2026-12-13"
+    },
+    {
+      "slug": "kanna",
+      "officialSlug": "kanna",
+      "sourceUrl": "https://blazecrown-game.com/wiki/chara/kanna.html",
+      "lead": "和の国シンエン出身のミスティック。支援型・初心者向けのキャラクターです。",
+      "nameEn": "Kanna",
+      "job": "ミスティック",
+      "roleType": "支援型",
+      "targetLevel": "初心者向け",
+      "profile": {
+        "出身": "和の国シンエン",
+        "チーム": "お社の守り手",
+        "HP": "574",
+        "SPD": "94"
+      },
+      "statsNote": "数値はリリース版のキャラLv.10・スキルLv.3・スペシャルLv.2・パッシブLv.2想定（公式Wikiのレベル別数値より）。",
+      "passive": {
+        "name": "霊魂変換",
+        "level": "パッシブLv.2",
+        "description": "・ターン終了時、味方全員のHPを残りエナジーx0.6%回復する"
+      },
+      "skills": [
+        {
+          "kind": "スキル1",
+          "name": "霊気払い",
+          "cost": "1",
+          "ct": "0",
+          "element": "光",
+          "skillType": "攻撃",
+          "level": "スキルLv.3",
+          "effect": "敵単体 58ダメージ / 敵単体 エナジーを1減少"
+        },
+        {
+          "kind": "スキル2",
+          "name": "言霊縛り",
+          "cost": "1",
+          "ct": "2",
+          "element": "光",
+          "skillType": "攻撃",
+          "level": "スキルLv.3",
+          "effect": "敵単体 72ダメージ / 敵単体 次のターン、沈黙状態にする"
+        },
+        {
+          "kind": "スキル3",
+          "name": "神気充填",
+          "cost": "2",
+          "ct": "2",
+          "element": "無",
+          "skillType": "特殊",
+          "level": "スキルLv.3",
+          "effect": "自分自身 HPを130回復 / 自分自身 エナジーを3獲得"
+        },
+        {
+          "kind": "スキル4",
+          "name": "しめ縄結び",
+          "cost": "2",
+          "ct": "2",
+          "element": "無",
+          "skillType": "特殊",
+          "level": "スキルLv.3",
+          "effect": "味方単体 HPを116回復 / 味方単体 このターン、116シールドを付与"
+        }
+      ],
+      "special": {
+        "kind": "スペシャル",
+        "name": "反魂の神楽",
+        "cost": "4",
+        "element": "無",
+        "skillType": "特殊",
+        "level": "SPLv.2",
+        "effect": "味方全体 倒された味方キャラをすべて最大HPの31%で復活させる",
+        "unlockCondition": "5ターン経過する"
+      },
+      "syncedAt": "2026-12-13"
+    },
+    {
+      "slug": "wesen",
+      "officialSlug": "wesen",
+      "sourceUrl": "https://blazecrown-game.com/wiki/chara/wesen.html",
+      "lead": "炎の国アヴァロニア出身のブルート。防御型・中級者向けのキャラクターです。",
+      "nameEn": "Wesen",
+      "job": "ブルート",
+      "roleType": "防御型",
+      "targetLevel": "中級者向け",
+      "profile": {
+        "出身": "炎の国アヴァロニア",
+        "チーム": "アルファルド海賊団",
+        "HP": {
+          "value": "770",
+          "note": "パッシブ込み 800"
+        },
+        "SPD": "81"
+      },
+      "statsNote": "数値はリリース版のキャラLv.10・スキルLv.3・スペシャルLv.2・パッシブLv.2想定（公式Wikiのレベル別数値より）。",
+      "passive": {
+        "name": "不動",
+        "level": "パッシブLv.2",
+        "description": "・HP+60 / ・敵のスキルカードによる移動効果を無効化"
+      },
+      "skills": [
+        {
+          "kind": "スキル1",
+          "name": "アンカースマッシュ",
+          "cost": "2",
+          "ct": "1",
+          "element": "水",
+          "skillType": "攻撃",
+          "level": "スキルLv.3",
+          "effect": "敵単体 130ダメージ / 敵単体 次のターン、SPD30%低下を付与"
+        },
+        {
+          "kind": "スキル2",
+          "name": "ギガントアンカー",
+          "cost": "2",
+          "ct": "1",
+          "element": "水",
+          "skillType": "攻撃",
+          "level": "スキルLv.3",
+          "effect": "敵単体 144ダメージ / 敵単体 1マス後方に押し出す"
+        },
+        {
+          "kind": "スキル3",
+          "name": "タイダルクラッシュ",
+          "cost": "3",
+          "ct": "1",
+          "element": "水",
+          "skillType": "攻撃",
+          "level": "スキルLv.3",
+          "effect": "敵縦一列 最も近い敵の列に173ダメージ / 対象の召喚キャラ 破壊する"
+        },
+        {
+          "kind": "スキル4",
+          "name": "アンカーバリケード",
+          "cost": "2",
+          "ct": "2",
+          "element": "水",
+          "skillType": "特殊",
+          "level": "スキルLv.3",
+          "effect": "自分自身 このターン、549シールドを付与 / 自分自身 このターン、味方へのダメージを引き受ける状態を付与"
+        }
+      ],
+      "special": {
+        "kind": "スペシャル",
+        "name": "メイルストローム",
+        "cost": "6",
+        "element": "水",
+        "skillType": "攻撃",
+        "level": "SPLv.2",
+        "effect": "鈍足 最後に行動 / 敵全体 ダメージ軽減を無視して420ダメージ / 対象の召喚キャラ 破壊する",
+        "unlockCondition": "ターン終了時、味方キャラが1体以上撃破されている"
+      },
+      "syncedAt": "2026-12-13"
+    },
+    {
+      "slug": "ayame",
+      "officialSlug": "ayame",
+      "sourceUrl": "https://blazecrown-game.com/wiki/chara/ayame.html",
+      "lead": "和の国シンエン出身のクレセント。攻撃型・中級者向けのキャラクターです。",
+      "nameEn": "Ayame",
+      "job": "クレセント",
+      "roleType": "攻撃型",
+      "targetLevel": "中級者向け",
+      "profile": {
+        "出身": "和の国シンエン",
+        "チーム": "お社の守り手",
+        "HP": "658",
+        "SPD": "87"
+      },
+      "statsNote": "数値はリリース版のキャラLv.10・スキルLv.3・スペシャルLv.2・パッシブLv.2想定（公式Wikiのレベル別数値より）。",
+      "passive": {
+        "name": "油断大敵",
+        "level": "パッシブLv.2",
+        "description": "・行動済の敵キャラにセットされている敵のカード枚数x12%のダメージを増加する"
+      },
+      "skills": [
+        {
+          "kind": "スキル1",
+          "name": "飛燕",
+          "cost": "1",
+          "ct": "0",
+          "element": "無",
+          "skillType": "攻撃",
+          "level": "スキルLv.3",
+          "effect": "敵縦一列 最も近い敵の列に58ダメージ / ・対象が2体以上の場合、クリティカルになる"
+        },
+        {
+          "kind": "スキル2",
+          "name": "乱れ桜",
+          "cost": "3",
+          "ct": "0",
+          "element": "無",
+          "skillType": "攻撃",
+          "level": "スキルLv.3",
+          "effect": "敵全体 101ダメージ / ・前列の敵にはクリティカルになる"
+        },
+        {
+          "kind": "スキル3",
+          "name": "三日月",
+          "cost": "3",
+          "ct": "0",
+          "element": "無",
+          "skillType": "攻撃",
+          "level": "スキルLv.3",
+          "effect": "敵縦一列 最も近い敵の列に159ダメージ / 敵縦一列 このターン、スタンを付与 / ・対象が2体以上の場合、クリティカルになる"
+        },
+        {
+          "kind": "スキル4",
+          "name": "烈風",
+          "cost": "4",
+          "ct": "2",
+          "element": "無",
+          "skillType": "攻撃",
+          "level": "スキルLv.3",
+          "effect": "各列の最も近い敵 陣形を無視して144ダメージを1回ずつ行う / ・このターン、「飛燕」か「三日月」を使用済の場合、クリティカル / ・自身の他スキルカードを先にセットしている場合、コスト-2"
+        }
+      ],
+      "special": {
+        "kind": "スペシャル",
+        "name": "十六夜",
+        "cost": "2",
+        "element": "無",
+        "skillType": "特殊",
+        "level": "SPLv.2",
+        "effect": "自分自身 2ターンの間、修羅状態を付与 / （全スキルコスト-1・ダメージ軽減無視）",
+        "unlockCondition": "自身で敵ユニットを1体撃破する"
+      },
+      "syncedAt": "2026-12-13"
     }
   ]
 }

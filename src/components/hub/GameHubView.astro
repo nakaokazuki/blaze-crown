@@ -1,15 +1,14 @@
 ---
 import HubRecentGuidesGrid from './HubRecentGuidesGrid.astro';
 import CharacterGrid from '../characters/CharacterGrid.astro';
-import CharacterHpRankGrid from '../characters/CharacterHpRankGrid.astro';
-import { loadCharacters } from '../../lib/characters';
+import { loadCharacters, sortCharactersByAdded } from '../../lib/characters';
 
 interface Props {
   game: string;
 }
 
 const { game } = Astro.props;
-const characters = loadCharacters(game);
+const characters = sortCharactersByAdded(loadCharacters(game));
 ---
 
 <div class="wiki-hub-page">
@@ -28,12 +27,12 @@ const characters = loadCharacters(game);
 
       <section id="section-characters" class="wiki-stack-block wiki-hub-section">
         <h2 class="section-title">キャラ一覧</h2>
-        {/* スマホは3列チップ一覧。PCのみ HP 順グリッド */}
+        {/* スマホは3列、PCは5列。並びは追加された順 */}
         <div class="wiki-hub-char-list wiki-hub-char-list--mobile">
           <CharacterGrid characters={characters} game={game} variant="compact" />
         </div>
         <div class="wiki-hub-char-list wiki-hub-char-list--desktop">
-          <CharacterHpRankGrid game={game} showRank={false} />
+          <CharacterGrid characters={characters} game={game} variant="compact" />
         </div>
       </section>
     </div>

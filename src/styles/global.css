@@ -489,13 +489,25 @@
     @apply text-center text-sm text-white/80;
   }
 
-  /* TOP キャラ一覧: スマホは3列チップ、sm以上は HP 順 */
+  /* TOP キャラ一覧: スマホは3列チップ、sm以上は5列。並びは追加された順 */
   .wiki-hub-char-list--mobile {
     @apply block sm:hidden;
   }
 
   .wiki-hub-char-list--desktop {
     @apply hidden sm:block;
+  }
+
+  .wiki-hub-char-list--desktop .wiki-char-grid--tier-chips {
+    @apply mb-8 grid-cols-5 gap-x-3 gap-y-6;
+  }
+
+  .wiki-hub-char-list--desktop .wiki-char-grid--tier-chips > li {
+    @apply flex min-w-0 flex-col items-center;
+  }
+
+  .wiki-hub-char-list--desktop .wiki-char-grid--tier-chips .wiki-tier-char-chip {
+    @apply w-full max-w-none;
   }
 
   .wiki-stat-rank-note {

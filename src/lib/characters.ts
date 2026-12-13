@@ -40,6 +40,18 @@ export function loadCharacters(game: string): Character[] {
   return (data.characters ?? []).map((c) => withDefaultMedia(game, c));
 }
 
+/** ゲームへの追加日が古い順。同日は定義順を保つ */
+export function sortCharactersByAdded(characters: Character[]): Character[] {
+  return characters
+    .map((character, index) => ({ character, index }))
+    .sort((a, b) => {
+      const dateDiff = a.character.availableFrom.localeCompare(b.character.availableFrom);
+      if (dateDiff !== 0) return dateDiff;
+      return a.index - b.index;
+    })
+    .map(({ character }) => character);
+}
+
 /** キャラ個別ページの「最終更新」表示用（Wiki 同期日 → なければ配布開始日） */
 export function getCharacterPageUpdatedAt(character: Character, wikiSyncedAt?: string): Date {
   if (wikiSyncedAt) {
