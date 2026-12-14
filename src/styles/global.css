@@ -2332,6 +2332,11 @@
     @apply my-4 space-y-6;
   }
 
+  .wiki-tier-note,
+  .article-prose .wiki-tier-note {
+    @apply mb-4 mt-2 text-[13px] leading-relaxed text-[#555];
+  }
+
   .wiki-tier-block {
     @apply bg-transparent;
   }

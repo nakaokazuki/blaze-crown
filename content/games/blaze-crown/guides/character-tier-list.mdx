@@ -1,0 +1,161 @@
+---
+title: キャラTier表｜最強キャラと育成優先度
+game: blaze-crown
+category: tier-list
+tags: [beta, tier-list, ranking, character]
+publishedAt: 2026-12-14
+updatedAt: 2026-12-14T21:54:00+09:00
+description: ブレイズクラウン（BLAZE CROWN）βテスト時点のキャラクターTier表。ランキングマッチ向けの参考整理（非公式）。バランス更新で順位は変わり得ます。
+showLead: false
+featured: false
+related: [beta-test-guide, beta-ranking-first-place-retrospective]
+listTopic: 攻略
+---
+
+import CharacterTierListBoard from '../../../../src/components/guides/CharacterTierListBoard.astro';
+
+**ブレイズクラウン（BLAZE CROWN）** のキャラクターTier表はシーズン変更時のバランス調整のたびに変動します。
+
+この記事では全18キャラをSS〜Cで格付けし、ランキングマッチの使用率、育成優先度をまとめました。オーブとコインをどのカードに使うか迷った時の参考にしてください。
+
+## キャラTier表
+
+<CharacterTierListBoard
+  game="blaze-crown"
+  showUnassigned={false}
+  assignments={{
+    S: ['murasame', 'leonis', 'lumina', 'kanna'],
+    A: ['espada', 'fangtian', 'tsubaki', 'mira', 'wesen'],
+    B: ['zaphiel', 'alfard', 'dan', 'suzu', 'lava', 'ayame'],
+    C: ['frei', 'kagetra', 'noel'],
+  }}
+/>
+
+<p class="wiki-tier-note">※キャラTier表はβテスト、リリース序盤に評価した暫定のものです。随時変更します。</p>
+
+### キャラTier表はどうやって決めてる？
+
+キャラTier表は次の3つの軸で総合的に評価しています。
+
+- **汎用性**：多くのデッキに採用されるか。主軸を問わず採用できるキャラほど高評価。
+- **実績**：現環境での採用率。採用しているプレイヤーの順位。
+- **調整の影響**：直近のバランス調整で強化されたのか、弱体化されたのか。弱体化後も採用され続けているキャラは、評価を据え置きにする。
+
+## 育成優先度
+
+育成にはオーブとコインが必要になります。全キャラのLvをMaxにするのは多くのアイテムが必要になるため育成優先度を決めることで効率的にゲームを進めることができます。
+
+<div class="wiki-grow-priority-flow not-prose" role="img" aria-label="育成優先度の目安：Tier順位、次に汎用性、次に未育成">
+  <p class="wiki-grow-priority-flow-kicker">育成優先度の目安</p>
+  <div class="wiki-grow-priority-flow-track">
+    <span class="wiki-grow-priority-flow-item wiki-grow-priority-flow-item--tier">Tier順位</span>
+    <span class="wiki-grow-priority-flow-chevron" aria-hidden="true">&gt;</span>
+    <span class="wiki-grow-priority-flow-item wiki-grow-priority-flow-item--versatile">汎用性</span>
+    <span class="wiki-grow-priority-flow-chevron" aria-hidden="true">&gt;</span>
+    <span class="wiki-grow-priority-flow-item wiki-grow-priority-flow-item--unraised">未育成</span>
+  </div>
+</div>
+
+- **Tier1から育成する**：Tier1はデッキに採用することが多い。
+- **汎用性が高いキャラを育成する**：[レオニス](/games/blaze-crown/characters/leonis/)や[エスパーダ](/games/blaze-crown/characters/espada/)は汎用性が高く、多くのデッキに入りやすい。
+- **未育成**：Tier表はバランス調整で変化するため、未育成のキャラを育てておくと次のシーズンに備えられる。
+
+### キャラのレベル別の性能
+
+育成でHP、固有パッシブ、カスタムパッシブ、スキルカードとスペシャルカードのレベル上限がアップします。
+
+HPはキャラによって変化するため[キャラ別のページ](/#section-characters)を確認してください。
+
+<div class="wiki-table-scroll">
+  <table class="wiki-table wiki-recruit-table wiki-table-passive-lv wiki-table-card-cap">
+    <thead>
+      <tr>
+        <th scope="col">キャラLv</th>
+        <th scope="col">2</th>
+        <th scope="col">5</th>
+        <th scope="col">9</th>
+        <th scope="col">10</th>
+        <th scope="col">12</th>
+        <th scope="col">15</th>
+        <th scope="col">18</th>
+        <th scope="col">20</th>
+        <th scope="col">21</th>
+        <th scope="col">24</th>
+        <th scope="col">25</th>
+        <th scope="col">27</th>
+        <th scope="col">30</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">固有パッシブ</th>
+        <td></td>
+        <td>1</td>
+        <td></td>
+        <td>2</td>
+        <td></td>
+        <td>3</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>4</td>
+        <td></td>
+        <td>5</td>
+      </tr>
+      <tr>
+        <th scope="row">カスタムパッシブ枠</th>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td class="wiki-table-passive-lv-unlock">解放</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+      <tr>
+        <th scope="row">スキルカードLv</th>
+        <td>2</td>
+        <td></td>
+        <td>3</td>
+        <td></td>
+        <td>4</td>
+        <td>5</td>
+        <td>6</td>
+        <td></td>
+        <td>7</td>
+        <td>8</td>
+        <td></td>
+        <td>9</td>
+        <td>10</td>
+      </tr>
+      <tr>
+        <th scope="row">スペシャルLv</th>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>2</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>3</td>
+        <td></td>
+        <td></td>
+        <td>4</td>
+        <td></td>
+        <td>5</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## 関連
+
+- [βテスト攻略｜日程・ランキング・デッキ・参加条件](/games/blaze-crown/guides/beta-test-guide/)
+- [トロフィーの入手方法｜効率的にランキングを上げる方法](/games/blaze-crown/guides/beta-ranking-first-place-retrospective/)
