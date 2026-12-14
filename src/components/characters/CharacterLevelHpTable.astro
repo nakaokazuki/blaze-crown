@@ -1,0 +1,53 @@
+---
+import type { CharacterLevelHp } from '../../lib/characterLevelHp';
+
+interface Props {
+  rows: CharacterLevelHp[];
+  characterName: string;
+}
+
+const { rows, characterName } = Astro.props;
+const groups = [rows.slice(0, 10), rows.slice(10, 20), rows.slice(20, 30)].filter(
+  (group) => group.length > 0,
+);
+const maxHp = Math.max(...rows.map((row) => row.hpWithPassive));
+---
+
+<div class="wiki-char-level-hp not-prose">
+  <h3 class="section-title" id="lumina-level-hp">レベルごとのHP</h3>
+  <p class="wiki-char-level-hp-note">
+    {characterName}のキャラLv.1〜{rows.length}のHPです。パッシブ込みは、そのレベルで解放されている固有パッシブのHP加算後の値です。
+  </p>
+  <div class="wiki-char-level-hp-groups">
+    {
+      groups.map((group) => (
+        <table class="wiki-char-level-hp-table">
+          <thead>
+            <tr>
+              <th scope="col">レベル</th>
+              <th scope="col">HP</th>
+              <th scope="col">パッシブ込み</th>
+            </tr>
+          </thead>
+          <tbody>
+            {group.map((row) => (
+              <tr class:list={[row.level === rows.length && 'is-max']}>
+                <th scope="row">Lv.{row.level}</th>
+                <td>
+                  <span class="wiki-char-level-hp-value">{row.hp}</span>
+                  <span class="wiki-char-level-hp-track" aria-hidden="true">
+                    <span
+                      class="wiki-char-level-hp-bar"
+                      style={`width: ${Math.round((row.hp / maxHp) * 100)}%`}
+                    />
+                  </span>
+                </td>
+                <td>{row.hpWithPassive}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ))
+    }
+  </div>
+</div>

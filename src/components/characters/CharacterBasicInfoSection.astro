@@ -1,6 +1,8 @@
 ---
 import type { Character } from '../../lib/characters';
 import type { CharacterWikiEntry } from '../../lib/characterWiki';
+import { getCharacterLevelHp } from '../../lib/characterLevelHp';
+import CharacterLevelHpTable from './CharacterLevelHpTable.astro';
 import CharacterPortrait from './CharacterPortrait.astro';
 import CharacterProfileStats from './CharacterProfileStats.astro';
 
@@ -14,6 +16,7 @@ const heading = `${character.name}の基本情報`;
 /** 公式 lead / detail の一行紹介を出さない（ページ冒頭・役割などで代替） */
 const HIDE_LEAD_BLURB = new Set(['lumina', 'tsubaki']);
 const showLeadBlurb = !HIDE_LEAD_BLURB.has(character.slug);
+const levelHp = getCharacterLevelHp(character.slug);
 ---
 
 <section id="section-basic-info" class="wiki-char-section">
@@ -36,4 +39,5 @@ const showLeadBlurb = !HIDE_LEAD_BLURB.has(character.slug);
       }
     </div>
   </div>
+  {levelHp && <CharacterLevelHpTable rows={levelHp} characterName={character.name} />}
 </section>
