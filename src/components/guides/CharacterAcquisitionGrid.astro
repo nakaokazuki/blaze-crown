@@ -1,0 +1,565 @@
+---
+import { loadCharacters } from '../../lib/characters';
+import { characterPath } from '../../lib/paths';
+
+interface Props {
+  game?: string;
+}
+
+const { game = 'blaze-crown' } = Astro.props;
+
+type MethodItem = { slug: string; method: string; note?: string };
+
+const groups: { title: string; description: string; items: MethodItem[] }[] = [
+  {
+    title: '初期保有',
+    description: 'ダンとルミナは、ゲーム開始時から持っています。',
+    items: [
+      { slug: 'dan', method: '初期保有' },
+      { slug: 'lumina', method: '初期保有' },
+    ],
+  },
+  {
+    title: 'クラウンロード',
+    description:
+      'クラウンを集めると、フレイからウェーゼンまでの11体が順番に仲間になります。一覧の数字は、キャラ本体が仲間になるときの必要数です。',
+    items: [
+      { slug: 'frei', method: 'クラウン30' },
+      { slug: 'tsubaki', method: 'クラウン80' },
+      { slug: 'kagetra', method: 'クラウン200' },
+      { slug: 'noel', method: 'クラウン380' },
+      { slug: 'murasame', method: 'クラウン630' },
+      { slug: 'espada', method: 'クラウン910' },
+      { slug: 'leonis', method: 'クラウン1,200' },
+      { slug: 'zaphiel', method: 'クラウン1,500' },
+      { slug: 'fangtian', method: 'クラウン1,800' },
+      { slug: 'alfard', method: 'クラウン2,100' },
+      { slug: 'wesen', method: 'クラウン2,400' },
+    ],
+  },
+  {
+    title: 'パス',
+    description: 'スズは、シーズンパスのプレミアムパスを解放しないと入手できません。',
+    items: [{ slug: 'suzu', method: 'プレミアムパス' }],
+  },
+  {
+    title: 'ミッション',
+    description:
+      '初心者ミッションをクリアすると、ミラが仲間になります。ラヴァは、ログイン2日目に受け取れます。',
+    items: [
+      { slug: 'mira', method: '初心者ミッション' },
+      { slug: 'lava', method: 'ログイン2日目' },
+    ],
+  },
+  {
+    title: '先行パック',
+    description:
+      'カンナとアヤメは、それぞれの新キャラ先行解放パックで、次のシーズンより前に仲間にできます。次のシーズンまで待てば、無料で手に入ります。',
+    items: [
+      { slug: 'kanna', method: '先行解放パック' },
+      { slug: 'ayame', method: '先行解放パック' },
+    ],
+  },
+];
+
+const characters = loadCharacters(game);
+const bySlug = new Map(characters.map((character) => [character.slug, character]));
+
+const sections = groups
+  .map((group) => ({
+    title: group.title,
+    description: group.description,
+    cards: group.items
+      .map((item) => {
+        const character = bySlug.get(item.slug);
+        if (!character?.published) return null;
+        return { character, method: item.method, note: item.note };
+      })
+      .filter((item) => item != null),
+  }))
+  .filter((group) => group.cards.length > 0);
+---
+
+<div class="wiki-char-acquire not-prose">
+  {
+    sections.map((section) => (
+      <section class="wiki-char-acquire-section">
+        <h3>{section.title}</h3>
+        <p class="wiki-char-acquire-desc">{section.description}</p>
+        <ul class="wiki-char-acquire-grid" aria-label={section.title}>
+          {section.cards.map(({ character, method, note }) => (
+            <li>
+              <a href={characterPath(game, character.slug)} class="wiki-char-acquire-card">
+                <span class="wiki-char-acquire-portrait">
+                  {character.roleType && (
+                    <span class="wiki-char-portrait-type-badge">{character.roleType}</span>
+                  )}
+                  <img
+                    src={`/games/${game}/characters/${character.slug}/standing-thumb.png`}
+                    alt=""
+                    width={88}
+                    height={88}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+                <span class="wiki-char-acquire-name">{character.name}</span>
+                <span class="wiki-char-acquire-method">{method}</span>
+                {note && <span class="wiki-char-acquire-note">{note}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+        {
+          section.title === 'クラウンロード' && (
+            <div class="wiki-pass-detail">
+              <h4>スペシャルは別で解放</h4>
+              <p class="wiki-char-acquire-desc">
+                クラウンロードでは、キャラ本体とは別にSPスキル×1が解放されます。キャラ本体とSPスキルは交互に並びます。ラヴァ本体はログイン2日目に受け取り、ラヴァのSPスキルはクラウン500で解放されます。
+              </p>
+              <div class="wiki-table-scroll">
+                <table class="wiki-table wiki-recruit-table wiki-sp-unlock-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">必要クラウン</th>
+                      <th scope="col">SPスキル</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">50</th>
+                      <td>ルミナのSPスキル×1</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">140</th>
+                      <td>ダンのSPスキル×1</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">280</th>
+                      <td>フレイのSPスキル×1</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">500</th>
+                      <td>ラヴァのSPスキル×1</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">770</th>
+                      <td>ツバキのSPスキル×1</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">1,050</th>
+                      <td>カゲトラのSPスキル×1</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">1,350</th>
+                      <td>ノエルのSPスキル×1</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">1,650</th>
+                      <td>ムラサメのSPスキル×1</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">1,950</th>
+                      <td>エスパーダのSPスキル×1</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">2,250</th>
+                      <td>レオニスのSPスキル×1</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="wiki-char-acquire-desc">
+                シーズン1のクラウン所持上限は2,400です。ザフィール、ホウテン、アルファルド、ウェーゼン、スズ、ミラ、カンナ、アヤメのSPスキルは、この上限までに並んでいません。
+              </p>
+            </div>
+          )
+        }
+        {
+          section.title === 'クラウンロード' && (
+            <div class="wiki-pass-detail">
+              <h4>ルビーでの先行解放</h4>
+              <p class="wiki-char-acquire-desc">
+                必要なクラウン数に届く前でも、ルビーで先に解放できます。キャラ本体はルビー300、SPスキル×1はルビー100です。
+              </p>
+            </div>
+          )
+        }
+        {
+          section.title === 'パス' && (
+            <div class="wiki-pass-detail">
+              <h4>プレミアムパスの値段と内容</h4>
+              <figure class="wiki-proof-figure">
+                <img
+                  class="wiki-proof-shot"
+                  src="/games/blaze-crown/guides/character-acquisition-guide/premium-pass.jpg"
+                  alt="ショップのシーズンパス。値段は1,600円で、スズとミッションクリアの追加報酬が表示されている"
+                  width="1080"
+                  height="690"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div class="wiki-pass-offer">
+                <div class="wiki-pass-price">
+                  <span class="wiki-pass-price-label">値段</span>
+                  <strong class="wiki-pass-price-value">1,600円</strong>
+                  <span class="wiki-pass-price-note">購入は1回まで</span>
+                </div>
+                <dl class="wiki-pass-contents">
+                  <div>
+                    <dt>キャラ</dt>
+                    <dd>スズ</dd>
+                  </div>
+                  <div>
+                    <dt>追加報酬</dt>
+                    <dd>ミッションクリアで入手</dd>
+                  </div>
+                  <div>
+                    <dt>クラウン</dt>
+                    <dd>400</dd>
+                  </div>
+                  <div>
+                    <dt>コイン</dt>
+                    <dd>80,000</dd>
+                  </div>
+                  <div>
+                    <dt>レインボーオーブ</dt>
+                    <dd>10</dd>
+                  </div>
+                  <div>
+                    <dt>ゴールドオーブ</dt>
+                    <dd>180</dd>
+                  </div>
+                  <div>
+                    <dt>シルバーオーブ</dt>
+                    <dd>300</dd>
+                  </div>
+                  <div>
+                    <dt>ブロンズオーブ</dt>
+                    <dd>600</dd>
+                  </div>
+                  <div>
+                    <dt>宝箱</dt>
+                    <dd>3</dd>
+                  </div>
+                  <div>
+                    <dt>宝箱</dt>
+                    <dd>3</dd>
+                  </div>
+                  <div>
+                    <dt>宝箱</dt>
+                    <dd>5</dd>
+                  </div>
+                  <div>
+                    <dt>宝箱</dt>
+                    <dd>3</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          )
+        }
+        {
+          section.title === '先行パック' && (
+            <div class="wiki-pass-detail">
+              <h4>先行解放パックの値段と内容</h4>
+              <figure class="wiki-proof-figure">
+                <img
+                  class="wiki-proof-shot"
+                  src="/games/blaze-crown/guides/character-acquisition-guide/early-packs-detail.jpg"
+                  alt="ショップの新キャラ先行解放パック。カンナとアヤメの各パックは3,200円で、ルビー360とコイン100,000が表示されている"
+                  width="1035"
+                  height="655"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div class="wiki-pass-offer">
+                <div class="wiki-pass-price">
+                  <span class="wiki-pass-price-label">値段</span>
+                  <strong class="wiki-pass-price-value">各3,200円</strong>
+                  <span class="wiki-pass-price-note">購入は1回まで</span>
+                </div>
+                <dl class="wiki-pass-contents wiki-pack-contents">
+                  <div>
+                    <dt>キャラ</dt>
+                    <dd>対象キャラ1体</dd>
+                  </div>
+                  <div>
+                    <dt>ルビー</dt>
+                    <dd>360</dd>
+                  </div>
+                  <div>
+                    <dt>コイン</dt>
+                    <dd>100,000</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          )
+        }
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .wiki-char-acquire {
+    margin: 0 0 1.25rem;
+  }
+
+  .wiki-char-acquire-section + .wiki-char-acquire-section {
+    margin-top: 1.1rem;
+  }
+
+  .wiki-pass-detail {
+    margin-top: 0.75rem;
+  }
+
+  .wiki-pass-detail h4 {
+    margin: 0 0 0.55rem;
+    padding: 0.1rem 0 0.28rem;
+    border-bottom: 1px solid #e0c48a;
+    color: #8a4f00;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .wiki-pass-offer {
+    overflow: hidden;
+    border: 1px solid var(--g8-border-light);
+    border-radius: 0.5rem;
+    background: #fff;
+  }
+
+  .wiki-pass-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.7rem;
+    padding: 0.65rem 0.8rem;
+    background: #fff5d6;
+    border-bottom: 1px solid #f0d59a;
+  }
+
+  .wiki-pass-price-label {
+    font-size: calc((100vw - 4rem) / 24);
+    font-weight: 700;
+    color: #8a4f00;
+  }
+
+  .wiki-pass-price-value {
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #c45c00;
+  }
+
+  .wiki-pass-price-note {
+    font-size: calc((100vw - 4rem) / 24);
+    font-weight: 600;
+    color: var(--g8-text-muted);
+  }
+
+  .wiki-pass-contents {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    margin: 0;
+  }
+
+  .wiki-pass-contents > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem;
+    min-width: 0;
+    padding: 0.42rem 0.7rem;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .wiki-pass-contents > div:nth-child(-n + 2) {
+    grid-column: 1 / -1;
+  }
+
+  .wiki-pass-contents > div:nth-child(odd):nth-child(n + 3) {
+    border-right: 1px solid #f0f0f0;
+  }
+
+  .wiki-pass-contents dt {
+    min-width: 0;
+    font-size: calc((100vw - 4rem) / 24);
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--g8-text);
+  }
+
+  .wiki-pack-contents > div:nth-child(-n + 2) {
+    grid-column: auto;
+  }
+
+  .wiki-pack-contents > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .wiki-pack-contents > div:nth-child(odd):nth-child(n + 3) {
+    border-right: 0;
+  }
+
+  .wiki-pack-contents > div:nth-child(2) {
+    border-right: 1px solid #f0f0f0;
+  }
+
+  .wiki-pass-contents dd {
+    margin: 0;
+    flex-shrink: 0;
+    font-size: calc((100vw - 4rem) / 24);
+    font-weight: 800;
+    line-height: 1.5;
+    color: #c45c00;
+    text-align: right;
+  }
+
+  .wiki-pass-detail .wiki-proof-figure {
+    margin-top: 0.15rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .wiki-pass-detail .wiki-char-acquire-desc:last-child {
+    margin-bottom: 0;
+  }
+
+  .wiki-sp-unlock-table {
+    width: 100%;
+    margin-bottom: 0.25rem;
+  }
+
+  .wiki-char-acquire-desc {
+    margin: 0 0 0.55rem;
+    color: var(--g8-text);
+    font-size: calc((100vw - 4rem) / 24);
+    font-weight: 400;
+    line-height: 1.75;
+  }
+
+  .wiki-char-acquire-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .wiki-char-acquire-grid > li {
+    min-width: 0;
+  }
+
+  .wiki-char-acquire-card {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid var(--g8-border-light);
+    border-radius: 0.5rem;
+    background: #fff;
+    padding: 0.25rem 0.25rem 0.45rem;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+  }
+
+  .wiki-char-acquire-card:hover {
+    border-color: var(--g8-link);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+  }
+
+  .wiki-char-acquire-portrait {
+    position: relative;
+    display: block;
+    width: 100%;
+  }
+
+  .wiki-char-acquire-portrait img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border: 1px solid var(--g8-border-light);
+    border-radius: 0.375rem;
+    background: #f5f5f5;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .wiki-char-acquire-portrait :global(.wiki-char-portrait-type-badge) {
+    right: 0.15rem;
+    top: 0.15rem;
+    padding: 0.08rem 0.35rem;
+    font-size: 10px;
+  }
+
+  .wiki-char-acquire-name {
+    margin-top: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--g8-text);
+  }
+
+  .wiki-char-acquire-card:hover .wiki-char-acquire-name {
+    color: var(--g8-link);
+  }
+
+  .wiki-char-acquire-method,
+  .wiki-char-acquire-note {
+    margin-top: 0.15rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #c45c00;
+  }
+
+  .wiki-char-acquire-note {
+    font-weight: 500;
+  }
+
+  @media (min-width: 640px) {
+    .wiki-char-acquire-desc,
+    .wiki-pass-price-label,
+    .wiki-pass-price-note,
+    .wiki-pass-contents dt,
+    .wiki-pass-contents dd {
+      font-size: 1rem;
+    }
+
+    .wiki-char-acquire-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .wiki-char-acquire-card {
+      padding: 0.4rem 0.35rem 0.55rem;
+    }
+
+    .wiki-char-acquire-name {
+      font-size: 0.8125rem;
+    }
+
+    .wiki-char-acquire-method,
+    .wiki-char-acquire-note {
+      font-size: 0.75rem;
+    }
+
+    .wiki-char-acquire-portrait :global(.wiki-char-portrait-type-badge) {
+      font-size: 11px;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .wiki-char-acquire-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+</style>
