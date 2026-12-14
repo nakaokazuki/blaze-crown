@@ -1,7 +1,6 @@
 ---
 import { loadCharacters } from '../../lib/characters';
 import { characterPath } from '../../lib/paths';
-import SeasonPassNormalOffer from './SeasonPassNormalOffer.astro';
 
 interface Props {
   game?: string;
@@ -190,7 +189,6 @@ const sections = groups
           section.title === 'パス' && (
             <div class="wiki-pass-detail">
               <h4>シーズンパスの値段と内容</h4>
-              <SeasonPassNormalOffer />
               <figure class="wiki-proof-figure">
                 <img
                   class="wiki-proof-shot"
