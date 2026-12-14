@@ -7,46 +7,65 @@ interface Props {
 }
 
 const { rows, characterName } = Astro.props;
-const groups = [rows.slice(0, 10), rows.slice(10, 20), rows.slice(20, 30)].filter(
-  (group) => group.length > 0,
-);
-const maxHp = Math.max(...rows.map((row) => row.hpWithPassive));
+const groups = Array.from({ length: Math.ceil(rows.length / 5) }, (_, index) =>
+  rows.slice(index * 5, index * 5 + 5),
+).filter((group) => group.length > 0);
+const showPassiveHp = rows.some((row) => row.hpWithPassive != null);
+const maxHp = Math.max(...rows.map((row) => row.hpWithPassive ?? row.hp));
 ---
 
 <div class="wiki-char-level-hp not-prose">
-  <h3 class="section-title" id="lumina-level-hp">レベルごとのHP</h3>
+  <h3 class="section-title" id="character-level-hp">レベルごとのHP</h3>
   <p class="wiki-char-level-hp-note">
-    {characterName}のキャラLv.1〜{rows.length}のHPです。パッシブ込みは、そのレベルで解放されている固有パッシブのHP加算後の値です。
+    {
+      showPassiveHp
+        ? `${characterName}のキャラLv.1〜${rows.length}のHPです。下の数値は、そのレベルで解放されている固有パッシブのHP加算後の値です。`
+        : `${characterName}のキャラLv.1〜${rows.length}のHPです。`
+    }
   </p>
   <div class="wiki-char-level-hp-groups">
     {
       groups.map((group) => (
-        <table class="wiki-char-level-hp-table">
-          <thead>
-            <tr>
-              <th scope="col">レベル</th>
-              <th scope="col">HP</th>
-              <th scope="col">パッシブ込み</th>
-            </tr>
-          </thead>
-          <tbody>
-            {group.map((row) => (
-              <tr class:list={[row.level === rows.length && 'is-max']}>
-                <th scope="row">Lv.{row.level}</th>
-                <td>
-                  <span class="wiki-char-level-hp-value">{row.hp}</span>
-                  <span class="wiki-char-level-hp-track" aria-hidden="true">
-                    <span
-                      class="wiki-char-level-hp-bar"
-                      style={`width: ${Math.round((row.hp / maxHp) * 100)}%`}
-                    />
-                  </span>
-                </td>
-                <td>{row.hpWithPassive}</td>
+        <div class="wiki-char-level-hp-scroll">
+          <table class:list={['wiki-char-level-hp-table', !showPassiveHp && 'is-hp-only']}>
+            <thead>
+              <tr>
+                <th scope="col" class="wiki-char-level-hp-corner">Lv</th>
+                {group.map((row) => (
+                  <th scope="col" class:list={[row.level === rows.length && 'is-max']}>
+                    {row.level}
+                  </th>
+                ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">HP</th>
+                {group.map((row) => (
+                  <td class:list={[row.level === rows.length && 'is-max']}>
+                    <span class="wiki-char-level-hp-value">{row.hp}</span>
+                    <span class="wiki-char-level-hp-track" aria-hidden="true">
+                      <span
+                        class="wiki-char-level-hp-bar"
+                        style={`width: ${Math.round((row.hp / maxHp) * 100)}%`}
+                      />
+                    </span>
+                  </td>
+                ))}
+              </tr>
+              {showPassiveHp && (
+                <tr>
+                  <th scope="row">パッシブ込み</th>
+                  {group.map((row) => (
+                    <td class:list={['is-passive', row.level === rows.length && 'is-max']}>
+                      {row.hpWithPassive}
+                    </td>
+                  ))}
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
       ))
     }
   </div>

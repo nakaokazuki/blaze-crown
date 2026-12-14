@@ -1,7 +1,7 @@
 export type CharacterLevelHp = {
   level: number;
   hp: number;
-  hpWithPassive: number;
+  hpWithPassive?: number;
 };
 
 /** 公式Wiki（リリース版）のルミナ。キャラLv.1〜30 */
@@ -15,11 +15,21 @@ const LUMINA_HP_WITH_PASSIVE = [
   933, 976, 1019, 1062, 1115, 1158, 1201, 1244, 1287, 1340,
 ] as const;
 
+/** 公式Wiki（リリース版）のアヤメ。キャラLv.1〜30。固有パッシブにHP加算はない */
+const AYAME_HP = [
+  470, 489, 508, 526, 564, 583, 602, 620, 639, 658, 705, 729, 752, 776, 799, 823, 846, 870, 893, 917,
+  987, 1034, 1081, 1128, 1175, 1222, 1269, 1316, 1363, 1410,
+] as const;
+
 const LEVEL_HP_BY_SLUG: Record<string, CharacterLevelHp[]> = {
   lumina: LUMINA_HP.map((hp, index) => ({
     level: index + 1,
     hp,
     hpWithPassive: LUMINA_HP_WITH_PASSIVE[index],
+  })),
+  ayame: AYAME_HP.map((hp, index) => ({
+    level: index + 1,
+    hp,
   })),
 };
 

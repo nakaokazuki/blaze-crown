@@ -1149,40 +1149,45 @@
   }
 
   .wiki-char-level-hp-groups {
-    @apply grid gap-3 lg:grid-cols-3;
+    @apply grid gap-2;
+  }
+
+  .wiki-char-level-hp-scroll {
+    @apply overflow-x-auto rounded border border-[var(--g8-border)] bg-white;
   }
 
   .wiki-char-level-hp-table {
-    @apply w-full border-collapse overflow-hidden rounded border border-[var(--g8-border)] bg-white text-sm;
+    @apply w-full table-fixed border-collapse text-sm;
   }
 
   .wiki-char-level-hp-table th,
   .wiki-char-level-hp-table td {
-    @apply border-b border-[#ececec] px-2 py-1.5 align-middle;
+    @apply border-b border-r border-[#ececec] px-1 py-1.5 text-center align-middle;
   }
 
   .wiki-char-level-hp-table thead th {
-    @apply whitespace-nowrap bg-[#e8eef5] text-center text-[12px] font-bold text-[#334];
+    @apply whitespace-nowrap bg-[#e8eef5] text-[12px] font-bold tabular-nums text-[#334];
   }
 
-  .wiki-char-level-hp-table tbody th {
-    @apply w-[3.6rem] whitespace-nowrap bg-[#f7f9fc] text-center text-[12px] font-bold tabular-nums text-[var(--g8-text)];
+  .wiki-char-level-hp-table tbody th,
+  .wiki-char-level-hp-corner {
+    @apply sticky left-0 z-[1] w-[4.4rem] whitespace-nowrap bg-[#f7f9fc] text-[11px] font-bold text-[var(--g8-text)];
+  }
+
+  .wiki-char-level-hp-corner {
+    @apply bg-[#e8eef5] text-[#334];
   }
 
   .wiki-char-level-hp-table tbody td {
-    @apply text-center text-[13px] font-bold tabular-nums text-[var(--g8-text)];
+    @apply text-[15px] font-bold tabular-nums text-[var(--g8-text)];
   }
 
-  .wiki-char-level-hp-table tbody td:last-child {
-    @apply w-[6.2rem] whitespace-nowrap text-[#8a4f00];
+  .wiki-char-level-hp-table tbody td.is-passive {
+    @apply text-[12px] text-[#8a4f00];
   }
 
-  .wiki-char-level-hp-table tbody tr:nth-child(even) td {
-    @apply bg-[#fbfcfe];
-  }
-
-  .wiki-char-level-hp-table tbody tr.is-max th,
-  .wiki-char-level-hp-table tbody tr.is-max td {
+  .wiki-char-level-hp-table thead th.is-max,
+  .wiki-char-level-hp-table tbody td.is-max {
     @apply bg-[#fff5d6];
   }
 
@@ -1191,7 +1196,7 @@
   }
 
   .wiki-char-level-hp-track {
-    @apply mx-auto mt-1 block h-1 w-16 max-w-full overflow-hidden rounded-full bg-[#f0e2c4];
+    @apply mx-auto mt-1.5 block h-1.5 w-12 max-w-full overflow-hidden rounded-full bg-[#f0e2c4];
   }
 
   .wiki-char-level-hp-bar {
