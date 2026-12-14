@@ -204,6 +204,43 @@
     @apply font-bold text-[var(--g8-text)];
   }
 
+  .article-prose ul.wiki-guide-links {
+    display: grid;
+    gap: 8px;
+    margin: 10px 0 16px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .article-prose ul.wiki-guide-links > li {
+    margin: 0;
+    padding: 0;
+  }
+
+  .article-prose ul.wiki-guide-links > li::marker {
+    content: none;
+  }
+
+  .article-prose ul.wiki-guide-links a {
+    display: block;
+    padding: 12px 14px;
+    border: 1px solid #2a6ea8;
+    border-radius: 0;
+    background: #fff;
+    color: #1a6bb5;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .article-prose ul.wiki-guide-links a:hover {
+    background: #f4f9fc;
+    color: #0f4f8a;
+    text-decoration: none;
+  }
+
   .article-prose {
     @apply prose prose-base max-w-none;
     @apply prose-headings:font-bold prose-headings:text-[var(--g8-text)] prose-headings:scroll-mt-28;

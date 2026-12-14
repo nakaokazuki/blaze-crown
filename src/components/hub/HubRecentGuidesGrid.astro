@@ -41,6 +41,11 @@ function itemsForHubTab(tab: HubTabTopic): GuideListItem[] {
   return allItems
     .filter((item) => hubTabForListTopic(item.listTopic) === tab)
     .sort((a, b) => {
+      if (tab === '入手方法') {
+        const publishedDiff = b.publishedAt.valueOf() - a.publishedAt.valueOf();
+        if (publishedDiff !== 0) return publishedDiff;
+        return b.updatedAt.valueOf() - a.updatedAt.valueOf();
+      }
       const rankDiff =
         sidebarTopicSortRank(a.listTopic, a.slug) - sidebarTopicSortRank(b.listTopic, b.slug);
       if (rankDiff !== 0) return rankDiff;
