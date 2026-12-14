@@ -1,6 +1,6 @@
 # BLAZE CROWN 非公式サイト — 編集ルール（必読）
 
-最終更新: 2026-11-23
+最終更新: 2026-12-14
 対象: blaze-crown.com（Astro SSG）および本リポジトリ一式
 
 【重要】このファイルを編集・記事追加・デプロイ前に必ず読むこと。
@@ -15,7 +15,6 @@ AI・人間とも、作業開始時に本ファイルを開き、該当セクシ
 3. 公開済み URL（slug）を削除・リネームしない。必要ならユーザーに確認。
 4. 公式 Wiki・公式サイトと矛盾する記述を断定で書かない。一次ソースは docs/ゲームルール.txt。
 5. push 前に git status / git diff を見る。npm run push は全体ステージになる（§6）。
-6. 記事・レイアウト変更後は npm run build で確認（可能なら npm run seo:verify）。
 
 ────────────────────────────────────
 §1 何をどこに書くか
@@ -64,13 +63,11 @@ AI・人間とも、作業開始時に本ファイルを開き、該当セクシ
 ■ 下書き → 公開の手順
 
   1. content/drafts/guides/ に .mdx を作成
-  2. npm run build（下書きはビルド対象外のためエラー源にならない）
-  3. ローカルプレビュー: npm run dev → http://localhost:4321/drafts/<slug>/
+  2. ローカルプレビュー: npm run dev → http://localhost:4321/drafts/<slug>/
      （noindex・サイトマップ除外。本番にも /drafts/ は出るが検索非推奨）
-  4. 内容・frontmatter を確認
-  5. content/games/blaze-crown/guides/ にコピー（slug 確定）
-  6. 再度 npm run build
-  6. 本番後は GSC URL 検査（未登録時のみインデックス登録をリクエスト）
+  3. 内容・frontmatter を確認
+  4. content/games/blaze-crown/guides/ にコピー（slug 確定）
+  5. 本番後は GSC URL 検査（未登録時のみインデックス登録をリクエスト）
 
 ────────────────────────────────────
 §3 AI・自動生成で触ってよい範囲
@@ -109,8 +106,6 @@ AI・人間とも、作業開始時に本ファイルを開き、該当セクシ
 
 | 操作 | コマンド |
 |------|----------|
-| ビルド | npm run build |
-| SEO 簡易 | npm run seo:verify または --local |
 | Wiki 同期 | npm run wiki:sync-characters（キャラデータ更新時） |
 
 SEO 施策リスト: docs/SEO優先順位.md（進捗は手動更新）
@@ -140,5 +135,6 @@ SEO 施策リスト: docs/SEO優先順位.md（進捗は手動更新）
 §7 変更履歴
 ────────────────────────────────────
 
+2026-12-14  変更後の npm run build / npm run seo:verify 確認指示を削除
 2026-11-23  wiki-proof 枠クラスを明文化
 2026-11-23 初版（下書きフォルダ・β方針・AI範囲・push 注意を明文化）
