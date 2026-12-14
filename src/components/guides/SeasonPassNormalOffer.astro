@@ -1,0 +1,189 @@
+---
+---
+
+<div class="wiki-pass-detail not-prose">
+  <div class="wiki-pass-offer">
+    <div class="wiki-pass-price">
+      <span class="wiki-pass-price-label">値段</span>
+      <strong class="wiki-pass-price-value">無料</strong>
+      <span class="wiki-pass-price-note">購入しなくても受け取れる</span>
+    </div>
+    <dl class="wiki-pass-contents">
+      <div>
+        <dt>キャラ</dt>
+        <dd>スズ</dd>
+      </div>
+      <div class="wiki-pass-contents-rewards">
+        <dt>通常報酬</dt>
+        <dd>
+          <span>進行に応じて入手</span>
+          <span>クラウン400</span>
+          <span>コイン80,000</span>
+          <span>レインボーオーブ10</span>
+          <span>ゴールドオーブ180</span>
+          <span>シルバーオーブ300</span>
+          <span>ブロンズオーブ600</span>
+          <span>宝箱3</span>
+          <span>宝箱3</span>
+          <span>宝箱5</span>
+          <span>宝箱3</span>
+        </dd>
+      </div>
+      <div>
+        <dt>クラウン</dt>
+        <dd>400</dd>
+      </div>
+      <div>
+        <dt>コイン</dt>
+        <dd>80,000</dd>
+      </div>
+      <div>
+        <dt>レインボーオーブ</dt>
+        <dd>10</dd>
+      </div>
+      <div>
+        <dt>ゴールドオーブ</dt>
+        <dd>180</dd>
+      </div>
+      <div>
+        <dt>シルバーオーブ</dt>
+        <dd>300</dd>
+      </div>
+      <div>
+        <dt>ブロンズオーブ</dt>
+        <dd>600</dd>
+      </div>
+      <div>
+        <dt>宝箱</dt>
+        <dd>3</dd>
+      </div>
+      <div>
+        <dt>宝箱</dt>
+        <dd>3</dd>
+      </div>
+      <div>
+        <dt>宝箱</dt>
+        <dd>5</dd>
+      </div>
+      <div>
+        <dt>宝箱</dt>
+        <dd>3</dd>
+      </div>
+    </dl>
+  </div>
+</div>
+
+<style>
+  .wiki-pass-detail {
+    margin-top: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .wiki-pass-offer {
+    overflow: hidden;
+    border: 1px solid var(--g8-border-light);
+    border-radius: 0.5rem;
+    background: #fff;
+  }
+
+  .wiki-pass-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.7rem;
+    padding: 0.65rem 0.8rem;
+    background: #fff5d6;
+    border-bottom: 1px solid #f0d59a;
+  }
+
+  .wiki-pass-price-label {
+    font-size: calc((100vw - 4rem) / 24);
+    font-weight: 700;
+    color: #8a4f00;
+  }
+
+  .wiki-pass-price-value {
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #c45c00;
+  }
+
+  .wiki-pass-price-note {
+    font-size: calc((100vw - 4rem) / 24);
+    font-weight: 600;
+    color: var(--g8-text-muted);
+  }
+
+  .wiki-pass-contents {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    margin: 0;
+  }
+
+  .wiki-pass-contents > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem;
+    min-width: 0;
+    padding: 0.42rem 0.7rem;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .wiki-pass-contents > div:nth-child(-n + 2) {
+    grid-column: 1 / -1;
+  }
+
+  .wiki-pass-contents > div:nth-child(odd):nth-child(n + 3) {
+    border-right: 1px solid #f0f0f0;
+  }
+
+  .wiki-pass-contents dt {
+    min-width: 0;
+    font-size: calc((100vw - 4rem) / 24);
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--g8-text);
+  }
+
+  .wiki-pass-contents dd {
+    margin: 0;
+    flex-shrink: 0;
+    font-size: calc((100vw - 4rem) / 24);
+    font-weight: 800;
+    line-height: 1.5;
+    color: #c45c00;
+    text-align: right;
+  }
+
+  .wiki-pass-contents-rewards {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .wiki-pass-contents-rewards dd {
+    display: flex;
+    flex: 1 1 12rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.15rem 0.55rem;
+    min-width: 0;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .wiki-pass-contents-rewards dd span {
+    white-space: nowrap;
+  }
+
+  @media (min-width: 640px) {
+    .wiki-pass-price-label,
+    .wiki-pass-price-note,
+    .wiki-pass-contents dt,
+    .wiki-pass-contents dd {
+      font-size: 1rem;
+    }
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import { loadCharacters } from '../../lib/characters';
 import { characterPath } from '../../lib/paths';
+import SeasonPassNormalOffer from './SeasonPassNormalOffer.astro';
 
 interface Props {
   game?: string;
@@ -188,7 +189,8 @@ const sections = groups
         {
           section.title === 'パス' && (
             <div class="wiki-pass-detail">
-              <h4>プレミアムパスの値段と内容</h4>
+              <h4>シーズンパスの値段と内容</h4>
+              <SeasonPassNormalOffer />
               <figure class="wiki-proof-figure">
                 <img
                   class="wiki-proof-shot"
@@ -200,63 +202,6 @@ const sections = groups
                   decoding="async"
                 />
               </figure>
-              <div class="wiki-pass-offer">
-                <div class="wiki-pass-price">
-                  <span class="wiki-pass-price-label">値段</span>
-                  <strong class="wiki-pass-price-value">1,600円</strong>
-                  <span class="wiki-pass-price-note">購入は1回まで</span>
-                </div>
-                <dl class="wiki-pass-contents">
-                  <div>
-                    <dt>キャラ</dt>
-                    <dd>スズ</dd>
-                  </div>
-                  <div>
-                    <dt>追加報酬</dt>
-                    <dd>ミッションクリアで入手</dd>
-                  </div>
-                  <div>
-                    <dt>クラウン</dt>
-                    <dd>400</dd>
-                  </div>
-                  <div>
-                    <dt>コイン</dt>
-                    <dd>80,000</dd>
-                  </div>
-                  <div>
-                    <dt>レインボーオーブ</dt>
-                    <dd>10</dd>
-                  </div>
-                  <div>
-                    <dt>ゴールドオーブ</dt>
-                    <dd>180</dd>
-                  </div>
-                  <div>
-                    <dt>シルバーオーブ</dt>
-                    <dd>300</dd>
-                  </div>
-                  <div>
-                    <dt>ブロンズオーブ</dt>
-                    <dd>600</dd>
-                  </div>
-                  <div>
-                    <dt>宝箱</dt>
-                    <dd>3</dd>
-                  </div>
-                  <div>
-                    <dt>宝箱</dt>
-                    <dd>3</dd>
-                  </div>
-                  <div>
-                    <dt>宝箱</dt>
-                    <dd>5</dd>
-                  </div>
-                  <div>
-                    <dt>宝箱</dt>
-                    <dd>3</dd>
-                  </div>
-                </dl>
-              </div>
             </div>
           )
         }
@@ -275,27 +220,6 @@ const sections = groups
                   decoding="async"
                 />
               </figure>
-              <div class="wiki-pass-offer">
-                <div class="wiki-pass-price">
-                  <span class="wiki-pass-price-label">値段</span>
-                  <strong class="wiki-pass-price-value">各3,200円</strong>
-                  <span class="wiki-pass-price-note">購入は1回まで</span>
-                </div>
-                <dl class="wiki-pass-contents wiki-pack-contents">
-                  <div>
-                    <dt>キャラ</dt>
-                    <dd>対象キャラ1体</dd>
-                  </div>
-                  <div>
-                    <dt>ルビー</dt>
-                    <dd>360</dd>
-                  </div>
-                  <div>
-                    <dt>コイン</dt>
-                    <dd>100,000</dd>
-                  </div>
-                </dl>
-              </div>
             </div>
           )
         }
