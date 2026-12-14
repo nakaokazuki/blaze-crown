@@ -28,7 +28,7 @@ const levelHp = getCharacterLevelHp(character.slug);
       roleType={wiki?.roleType ?? character.roleType}
     />
     <div class="wiki-char-detail-body min-w-0 flex-1">
-      {wiki && <CharacterProfileStats wiki={wiki} hideHp={character.slug === 'ayame'} />}
+      {wiki && <CharacterProfileStats wiki={wiki} />}
       {
         showLeadBlurb &&
           (wiki?.lead ? (

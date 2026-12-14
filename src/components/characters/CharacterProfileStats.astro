@@ -4,10 +4,9 @@ import { formatProfileValue } from '../../lib/characterWiki';
 
 interface Props {
   wiki: CharacterWikiEntry;
-  hideHp?: boolean;
 }
 
-const { wiki, hideHp = false } = Astro.props;
+const { wiki } = Astro.props;
 const classLabel =
   wiki.nameEn && wiki.job ? `${wiki.nameEn} / ${wiki.job}` : wiki.job ?? wiki.nameEn;
 ---
@@ -23,7 +22,7 @@ const classLabel =
   }
   {
     Object.entries(wiki.profile)
-      .filter(([label]) => !(hideHp && label === 'HP'))
+      .filter(([label]) => label !== 'HP')
       .map(([label, value]) => {
       const { main, sub } = formatProfileValue(value);
       const isNumeric = label === 'HP' || label === 'SPD';

@@ -1,28 +1,36 @@
 ---
 import type { WikiSkill } from '../../lib/characterWiki';
+import type { SkillLevelSegment } from '../../lib/characterSkillLevels';
 import { characterSkillAnchorId } from '../../lib/characterSkillAnchor';
 import { getSkillImageSrc } from '../../lib/characterSkillImage';
 import { formatSkillEffectLines } from '../../lib/formatSkillEffect';
 import CharacterPortrait from './CharacterPortrait.astro';
+import CharacterSkillEffect from './CharacterSkillEffect.astro';
 
 interface Props {
   skill: WikiSkill;
+  lines?: SkillLevelSegment[][];
+  levelGroup?: 'skill' | 'special';
+  defaultLevel?: number;
+  levelPrefix?: string;
 }
 
-const { skill } = Astro.props;
+const { skill, lines, levelGroup, defaultLevel = 3, levelPrefix = 'スキルLv.' } = Astro.props;
 const portraitLabel = skill.name ?? 'スキル';
 const skillImageSrc = skill.imageSrc ?? getSkillImageSrc(skill.name);
 const effectLines = skill.effect ? formatSkillEffectLines(skill.effect) : [];
 
-function skillMeta(skill: WikiSkill): string[] {
+function skillMeta(skill: WikiSkill, includeLevel: boolean): string[] {
   const parts: string[] = [];
   if (skill.cost != null) parts.push(`コスト ${skill.cost}`);
   if (skill.ct != null) parts.push(`CT ${skill.ct}`);
   if (skill.element) parts.push(skill.element);
   if (skill.skillType) parts.push(skill.skillType);
-  if (skill.level) parts.push(skill.level);
+  if (includeLevel && skill.level) parts.push(skill.level);
   return parts;
 }
+
+const meta = skillMeta(skill, !levelGroup);
 ---
 
 <article class="wiki-char-skill-row">
@@ -43,14 +51,31 @@ function skillMeta(skill: WikiSkill): string[] {
       {skill.kind && <span class="mr-2 text-sm font-normal text-[#666]">{skill.kind}</span>}
       {skill.name}
     </p>
-    <p class="mb-2 text-sm text-[#555]">{skillMeta(skill).join(' · ')}</p>
+    <p class="mb-2 text-sm text-[#555]">
+      {meta.join(' · ')}
+      {
+        levelGroup && (
+          <>
+            {meta.length > 0 && ' · '}
+            <span data-level-label={levelGroup} data-prefix={levelPrefix}>
+              {levelPrefix}
+              {defaultLevel}
+            </span>
+          </>
+        )
+      }
+    </p>
     {
-      effectLines.length > 0 && (
-        <div class="wiki-char-skill-effect m-0 text-[15px] leading-relaxed text-[#333]">
-          {effectLines.map((line) => (
-            <p class="m-0">{line}</p>
-          ))}
-        </div>
+      lines && levelGroup ? (
+        <CharacterSkillEffect lines={lines} group={levelGroup} level={defaultLevel} />
+      ) : (
+        effectLines.length > 0 && (
+          <div class="wiki-char-skill-effect m-0 text-[15px] leading-relaxed text-[#333]">
+            {effectLines.map((line) => (
+              <p class="m-0">{line}</p>
+            ))}
+          </div>
+        )
       )
     }
     {

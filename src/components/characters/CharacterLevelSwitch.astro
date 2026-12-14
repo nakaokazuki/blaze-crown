@@ -1,0 +1,24 @@
+---
+interface Props {
+  group: 'passive' | 'skill' | 'special';
+  max: number;
+  current: number;
+  label: string;
+}
+
+const { group, max, current, label } = Astro.props;
+const levels = Array.from({ length: max }, (_, index) => index + 1);
+---
+
+<div class="wiki-char-level-switch" data-level-switch={group} role="group" aria-label={label}>
+  <span class="wiki-char-level-switch-label">{label}</span>
+  <div class="wiki-char-level-switch-buttons">
+    {
+      levels.map((level) => (
+        <button type="button" data-level={level} aria-pressed={level === current ? 'true' : 'false'}>
+          {level}
+        </button>
+      ))
+    }
+  </div>
+</div>

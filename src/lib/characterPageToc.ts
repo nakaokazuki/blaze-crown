@@ -1,18 +1,26 @@
 import type { CharacterWikiEntry } from './characterWiki';
+import { getCharacterPlayTips } from './characterPlayTips';
 
 export type TocItem = { label: string; href: string; children?: TocItem[] };
 
-export function buildCharacterPageToc(characterName: string, wiki?: CharacterWikiEntry): TocItem[] {
+export function buildCharacterPageToc(
+  characterName: string,
+  wiki?: CharacterWikiEntry,
+  slug?: string,
+): TocItem[] {
   const items: TocItem[] = [
     {
       label: `${characterName}の基本情報`,
       href: '#section-basic-info',
     },
-    {
+  ];
+
+  if (slug && getCharacterPlayTips(slug)) {
+    items.push({
       label: `${characterName}の評価`,
       href: '#section-evaluation',
-    },
-  ];
+    });
+  }
 
   const hasAbilities =
     wiki &&

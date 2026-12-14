@@ -1,10 +1,18 @@
 ---
 import type { CharacterWikiEntry, WikiSkill } from '../../lib/characterWiki';
+import {
+  DEFAULT_PASSIVE_LEVEL,
+  DEFAULT_SKILL_LEVEL,
+  DEFAULT_SPECIAL_LEVEL,
+  loadCharacterSkillLevels,
+} from '../../lib/characterSkillLevels';
 import { characterPassiveAnchorId } from '../../lib/characterSkillAnchor';
 import { getSkillImageSrc } from '../../lib/characterSkillImage';
 import { OFFICIAL_GUIDE_WIKI_NAME } from '../../lib/constants';
 import { formatSkillEffectLines } from '../../lib/formatSkillEffect';
+import CharacterLevelSwitch from './CharacterLevelSwitch.astro';
 import CharacterSkillBlock from './CharacterSkillBlock.astro';
+import CharacterSkillEffect from './CharacterSkillEffect.astro';
 
 interface Props {
   wiki: CharacterWikiEntry;
@@ -14,6 +22,7 @@ interface Props {
 }
 
 const { wiki, characterName, specialImageSrc } = Astro.props;
+const levelData = loadCharacterSkillLevels(wiki.slug);
 const passiveLines = wiki.passive?.description
   ? formatSkillEffectLines(wiki.passive.description)
   : [];
@@ -40,17 +49,41 @@ const hasAbilities = Boolean(wiki.passive) || wiki.skills.length > 0 || Boolean(
           wiki.passive && (
             <div class="wiki-char-ability-block mt-4" id="section-passive">
               <h3 class="section-title">固有パッシブ</h3>
+              {levelData?.passive && (
+                <CharacterLevelSwitch
+                  group="passive"
+                  max={5}
+                  current={DEFAULT_PASSIVE_LEVEL}
+                  label="パッシブLv"
+                />
+              )}
               <div class="wiki-char-wiki-passive">
                 <p
                   id={wiki.passive.name ? characterPassiveAnchorId(wiki.passive.name) : undefined}
                   class="wiki-char-passive-name font-bold text-[var(--g8-text)] scroll-mt-24"
                 >
                   {wiki.passive.name}
-                  {wiki.passive.level && (
-                    <span class="ml-2 text-sm font-normal text-[#666]">{wiki.passive.level}</span>
+                  {levelData?.passive ? (
+                    <span
+                      class="ml-2 text-sm font-normal text-[#666]"
+                      data-level-label="passive"
+                      data-prefix="パッシブLv."
+                    >
+                      パッシブLv.{DEFAULT_PASSIVE_LEVEL}
+                    </span>
+                  ) : (
+                    wiki.passive.level && (
+                      <span class="ml-2 text-sm font-normal text-[#666]">{wiki.passive.level}</span>
+                    )
                   )}
                 </p>
-                {
+                {levelData?.passive ? (
+                  <CharacterSkillEffect
+                    lines={levelData.passive.lines}
+                    group="passive"
+                    level={DEFAULT_PASSIVE_LEVEL}
+                  />
+                ) : (
                   passiveLines.length > 0 && (
                     <div class="wiki-char-skill-effect mt-2 text-[15px] leading-relaxed text-[#333]">
                       {passiveLines.map((line) => (
@@ -58,7 +91,7 @@ const hasAbilities = Boolean(wiki.passive) || wiki.skills.length > 0 || Boolean(
                       ))}
                     </div>
                   )
-                }
+                )}
               </div>
             </div>
           )
@@ -68,10 +101,24 @@ const hasAbilities = Boolean(wiki.passive) || wiki.skills.length > 0 || Boolean(
           wiki.skills.length > 0 && (
             <section id="section-skills" class="wiki-char-ability-block mt-6 not-prose">
               <h3 class="section-title">スキルカード</h3>
+              {levelData?.skills?.length ? (
+                <CharacterLevelSwitch
+                  group="skill"
+                  max={10}
+                  current={DEFAULT_SKILL_LEVEL}
+                  label="スキルLv"
+                />
+              ) : null}
               <ul class="wiki-char-skill-list list-none space-y-6 p-0">
-                {wiki.skills.map((skill: WikiSkill) => (
+                {wiki.skills.map((skill: WikiSkill, index: number) => (
                   <li>
-                    <CharacterSkillBlock skill={skill} />
+                    <CharacterSkillBlock
+                      skill={skill}
+                      lines={levelData?.skills[index]?.lines}
+                      levelGroup={levelData?.skills[index]?.lines ? 'skill' : undefined}
+                      defaultLevel={DEFAULT_SKILL_LEVEL}
+                      levelPrefix="スキルLv."
+                    />
                   </li>
                 ))}
               </ul>
@@ -83,7 +130,21 @@ const hasAbilities = Boolean(wiki.passive) || wiki.skills.length > 0 || Boolean(
           specialSkill && (
             <section id="section-special" class="wiki-char-ability-block mt-6 not-prose">
               <h3 class="section-title">スペシャルスキル</h3>
-              <CharacterSkillBlock skill={specialSkill} />
+              {levelData?.special && (
+                <CharacterLevelSwitch
+                  group="special"
+                  max={5}
+                  current={DEFAULT_SPECIAL_LEVEL}
+                  label="スペシャルLv"
+                />
+              )}
+              <CharacterSkillBlock
+                skill={specialSkill}
+                lines={levelData?.special?.lines}
+                levelGroup={levelData?.special?.lines ? 'special' : undefined}
+                defaultLevel={DEFAULT_SPECIAL_LEVEL}
+                levelPrefix="SPLv."
+              />
             </section>
           )
         }
@@ -98,3 +159,32 @@ const hasAbilities = Boolean(wiki.passive) || wiki.skills.length > 0 || Boolean(
     </a>
   </p>
 </div>
+
+<script>
+  function applyLevel(group: string, level: number) {
+    document.querySelectorAll<HTMLElement>(`[data-level-label="${group}"]`).forEach((el) => {
+      el.textContent = `${el.dataset.prefix ?? ''}${level}`;
+    });
+    document.querySelectorAll<HTMLElement>(`[data-level-values="${group}"]`).forEach((el) => {
+      const values = JSON.parse(el.dataset.values || '[]') as string[];
+      el.textContent = values[level - 1] ?? el.textContent;
+      el.classList.remove('is-changed');
+      void el.offsetWidth;
+      el.classList.add('is-changed');
+    });
+    document.querySelectorAll<HTMLButtonElement>(`[data-level-switch="${group}"] button`).forEach((button) => {
+      button.setAttribute('aria-pressed', String(Number(button.dataset.level) === level));
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-level-switch]').forEach((groupEl) => {
+    groupEl.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest('button');
+      if (!button || !groupEl.contains(button)) return;
+      const group = groupEl.dataset.levelSwitch;
+      const level = Number(button.dataset.level);
+      if (!group || !Number.isFinite(level)) return;
+      applyLevel(group, level);
+    });
+  });
+</script>

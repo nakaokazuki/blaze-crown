@@ -1,0 +1,36 @@
+---
+import {
+  skillLevelValue,
+  type SkillLevelSegment,
+} from '../../lib/characterSkillLevels';
+
+interface Props {
+  lines: SkillLevelSegment[][];
+  group: 'passive' | 'skill' | 'special';
+  level: number;
+}
+
+const { lines, group, level } = Astro.props;
+---
+
+<div class="wiki-char-skill-effect mt-2 text-[15px] leading-relaxed text-[#333]">
+  {
+    lines.map((line) => (
+      <p class="m-0">
+        {line.map((segment) =>
+          'text' in segment ? (
+            segment.text
+          ) : (
+            <span
+              class="wiki-char-level-value"
+              data-level-values={group}
+              data-values={JSON.stringify(segment.values)}
+            >
+              {skillLevelValue(segment.values, level)}
+            </span>
+          ),
+        )}
+      </p>
+    ))
+  }
+</div>

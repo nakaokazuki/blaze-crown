@@ -1229,6 +1229,38 @@
     @apply mt-1;
   }
 
+  .wiki-char-level-switch {
+    @apply mt-3 mb-3 flex flex-wrap items-center gap-2;
+  }
+
+  .wiki-char-level-switch-label {
+    @apply text-[13px] font-bold text-[#555];
+  }
+
+  .wiki-char-level-switch-buttons {
+    @apply flex flex-wrap gap-1;
+  }
+
+  .wiki-char-level-switch button {
+    @apply min-w-8 rounded border border-[var(--g8-border)] bg-white px-2 py-1 text-[13px] font-bold tabular-nums text-[var(--g8-text)];
+  }
+
+  .wiki-char-level-switch button[aria-pressed='true'] {
+    @apply border-[#c47d00] bg-[#fff5d6] text-[#8a4f00];
+  }
+
+  .wiki-char-level-switch button:focus-visible {
+    @apply outline-2 outline-offset-2 outline-[var(--color-focus)];
+  }
+
+  .wiki-char-level-value {
+    @apply font-bold tabular-nums text-[var(--g8-text)];
+  }
+
+  .wiki-char-level-value.is-changed {
+    @apply rounded-sm bg-[#fff5d6];
+  }
+
   .ad-slot {
     @apply flex w-full items-center justify-center rounded border border-dashed border-[#ccc] bg-[#f5f5f5] px-3 py-4 text-center;
   }

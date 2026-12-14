@@ -20,7 +20,7 @@ const maxHp = Math.max(...rows.map((row) => row.hpWithPassive ?? row.hp));
     {
       showPassiveHp
         ? `${characterName}のキャラLv.1〜${rows.length}のHPです。下の数値は、そのレベルで解放されている固有パッシブのHP加算後の値です。`
-        : `${characterName}のキャラLv.1〜${rows.length}のHPです。`
+        : `${characterName}のLv.1〜${rows.length}のHPです。`
     }
   </p>
   <div class="wiki-char-level-hp-groups">
