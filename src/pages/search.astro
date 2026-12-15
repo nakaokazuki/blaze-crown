@@ -6,7 +6,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <div class="content-panel">
     <h1 class="page-title mb-4">サイト内検索</h1>
     <p class="lead mb-6">
-      本番ビルド後、Pagefind で記事を検索できます（<code class="rounded bg-zinc-100 px-1.5 py-0.5 text-base text-zinc-900">npm run build</code> 実行後）。
+      記事のタイトルや本文に含まれる言葉で検索できます。調べたい言葉を入力してください。
     </p>
     <div id="search" class="min-h-[220px]"></div>
   </div>
@@ -22,7 +22,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         const el = document.getElementById('search');
         if (el) {
           el.innerHTML =
-            '<p class="text-base font-medium text-zinc-700">検索インデックスがありません。npm run build を実行してください。</p>';
+            '<p class="text-base font-medium text-zinc-700">検索を読み込めませんでした。時間をおいて再度お試しください。</p>';
         }
       };
       document.body.appendChild(s);

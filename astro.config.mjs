@@ -5,6 +5,8 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import { rm } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 
 // https://astro.build/config
 export default defineConfig({
@@ -21,6 +23,14 @@ export default defineConfig({
         return true;
       },
     }),
+    {
+      name: 'omit-draft-pages',
+      hooks: {
+        'astro:build:done': async ({ dir }) => {
+          await rm(fileURLToPath(new URL('./drafts', dir)), { recursive: true, force: true });
+        },
+      },
+    },
   ],
   vite: {
     plugins: [tailwindcss()],

@@ -29,7 +29,6 @@ const gameLogoSrc = `/games/${game}/logo.png`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 const showDraftGuidesNav = wikiChrome && showDraftGuidesNavInSsr();
-const draftNavLocalhostOnly = wikiChrome && import.meta.env.PROD;
 ---
 
 <!doctype html>
@@ -97,13 +96,8 @@ const draftNavLocalhostOnly = wikiChrome && import.meta.env.PROD;
               </a>
               <div class="game-header-actions">
                 {
-                  wikiChrome && (showDraftGuidesNav || draftNavLocalhostOnly) && (
-                    <nav
-                      class="game-header-utils game-header-utils--draft"
-                      aria-label="開発用ナビ"
-                      hidden={draftNavLocalhostOnly ? true : undefined}
-                      data-local-draft-nav={draftNavLocalhostOnly ? '' : undefined}
-                    >
+                  showDraftGuidesNav && (
+                    <nav class="game-header-utils game-header-utils--draft" aria-label="開発用ナビ">
                       <a href="/drafts/" class="game-header-util-link">
                         下書き一覧
                       </a>
@@ -143,18 +137,6 @@ const draftNavLocalhostOnly = wikiChrome && import.meta.env.PROD;
         <span>非公式攻略サイト</span>
       </div>
     </footer>
-    {
-      draftNavLocalhostOnly && (
-        <script is:inline>
-          {`(function () {
-            var h = location.hostname;
-            if (h !== 'localhost' && h !== '127.0.0.1') return;
-            var nav = document.querySelector('[data-local-draft-nav]');
-            if (nav) nav.hidden = false;
-          })();`}
-        </script>
-      )
-    }
     {
       wikiChrome && (
         <script is:inline>
