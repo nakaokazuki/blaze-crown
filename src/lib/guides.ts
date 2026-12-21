@@ -1,7 +1,22 @@
 import { getCollection } from 'astro:content';
 import { loadCharacters, type Character } from './characters';
+import { SEO_HOME_TITLE } from './constants';
 import { guideSidebarListTopic, type SidebarListTopic } from './guideListTopic';
 import { characterPath, guidePath } from './paths';
+
+/** Search Console クリック数順（2026-12-21時点） */
+const POPULAR_RANK_HREFS = [
+  '/games/blaze-crown/guides/character-tier-list/',
+  '/',
+  '/games/blaze-crown/guides/character-hp-spd-ranking/',
+  '/games/blaze-crown/guides/beginner-early-priority-three/',
+  '/games/blaze-crown/guides/bronze-orb-acquisition-guide/',
+  '/games/blaze-crown/guides/reroll-needed/',
+  '/games/blaze-crown/guides/character-acquisition-guide/',
+  '/games/blaze-crown/characters/ayame/',
+  '/games/blaze-crown/characters/lava/',
+  '/games/blaze-crown/guides/billing-recommendations/',
+] as const;
 
 export type GuideListItem = {
   slug: string;
@@ -55,23 +70,26 @@ export async function getGuidesSortedByUpdate(game?: string): Promise<GuideListI
   );
 }
 
-/** 人気記事サイドバー用：攻略 MDX ＋ 公開キャラの上位 N 件（featured 優先 → 更新日） */
+function homeListItem(): GuideListItem {
+  const publishedAt = new Date('2026-12-14');
+  return {
+    slug: 'home',
+    title: SEO_HOME_TITLE,
+    href: '/',
+    publishedAt,
+    updatedAt: publishedAt,
+    listTopic: '攻略',
+  };
+}
+
+/** 人気記事サイドバー用：Search Console のクリック数順で上位 N 件 */
 export async function getPopularGuides(game?: string, limit = 10): Promise<GuideListItem[]> {
   const guides = await getCollection('guides');
-  type Ranked = GuideListItem & { featured: boolean };
-  const guideItems: Ranked[] = guides
-    .filter((g) => !game || g.data.game === game)
-    .map((g) => ({ ...toListItem(g), featured: g.data.featured }));
-  const charItems: Ranked[] = (game ? publishedCharacterItems(game) : []).map((item) => ({
-    ...item,
-    featured: false,
-  }));
-  return [...guideItems, ...charItems]
-    .sort((a, b) => {
-      const featuredDiff = Number(b.featured) - Number(a.featured);
-      if (featuredDiff !== 0) return featuredDiff;
-      return b.updatedAt.valueOf() - a.updatedAt.valueOf();
-    })
-    .slice(0, limit)
-    .map(({ featured: _featured, ...item }) => item);
+  const guideItems = guides.filter((g) => !game || g.data.game === game).map(toListItem);
+  const charItems = game ? publishedCharacterItems(game) : [];
+  const allItems = [homeListItem(), ...guideItems, ...charItems];
+  const byHref = new Map(allItems.map((item) => [item.href, item]));
+  return POPULAR_RANK_HREFS.map((href) => byHref.get(href)).filter(
+    (item): item is GuideListItem => item != null,
+  ).slice(0, limit);
 }
