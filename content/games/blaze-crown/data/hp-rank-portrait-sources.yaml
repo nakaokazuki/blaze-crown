@@ -1,0 +1,3 @@
+# ローカル gigafile フォルダ内の {slug}.png → public/.../hp-rank-portrait.png
+gigafileDir: gigafile-1228-43d4f99d89db23a93ac274205407987c
+filePattern: "{slug}.png"

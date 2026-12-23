@@ -37,7 +37,7 @@
 
 - **本番は Pages の `main` のみ**見る（`blaze-crown.com`）。
 - Cursor の `cursor/*` ブランチ Preview で **clone 30分超・build「—」** は異常。Retry してもダメなら **無視して main を Retry**。
-- `blazecrown_fankit_*` は Git から除外済み（clone 軽量化）。技能画像は `public/games/blaze-crown/skills/` にコミット済み。ローカルでファンキットから追記する時は `npm run assets:copy-fankit-skills`。
+- `blazecrown_fankit_*` は Git から除外済み（clone 軽化）。立ち絵・カットイン・KV 等は `npm run assets:copy-fankit`（最新キット優先）。技能のみ上書きコピーは `npm run assets:copy-fankit-skills`。
 
 ### Workers 側の Git 連携について（2026-12-03）
 

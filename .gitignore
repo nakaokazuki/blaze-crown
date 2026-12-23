@@ -29,3 +29,4 @@ pnpm-debug.log*
 
 # 公式ファンキット（ローカル用・skill コピー元。ビルド不要・リポジトリ肥大化の原因）
 blazecrown_fankit_*/
+gigafile-*/

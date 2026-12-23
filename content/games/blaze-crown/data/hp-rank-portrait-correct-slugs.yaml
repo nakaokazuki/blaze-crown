@@ -1,0 +1,21 @@
+# ファイルサイズ（bytes）で正しい slug に付け替え（日本語リネーム時の取り違え修正用）
+# 値は gigafile 内 png の stat size。同期時に一致するファイルを {slug}.png にリネームしてからコピー
+sizeToSlug:
+  "945543": suzu
+  "339951": noel
+  "806923": zaphiel
+  "576337": dan
+  "615813": tsubaki
+  "387782": murasame
+  "402744": kagetra
+  "330453": mira
+  "299755": lumina
+  "443365": leonis
+  "375686": lava
+  "286230": kanna
+  "294108": frei
+  "366070": fangtian
+  "518227": espada
+  "910984": wesen
+  "373373": ayame
+  "437032": alfard

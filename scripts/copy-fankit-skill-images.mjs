@@ -3,14 +3,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { listFankitRoots } from './lib/fankitRoot.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const fankitDirs = fs
-  .readdirSync(root, { withFileTypes: true })
-  .filter((d) => d.isDirectory() && /^blazecrown_fankit_/i.test(d.name))
-  .map((d) => path.join(root, d.name, 'skill'));
-
-const srcDir = fankitDirs.find((p) => fs.existsSync(p));
+const srcDir = listFankitRoots(root)
+  .map((kit) => path.join(kit, 'skill'))
+  .find((p) => fs.existsSync(p));
 if (!srcDir) {
   console.error('fankit の skill フォルダが見つかりません（blazecrown_fankit_*/skill）');
   process.exit(1);
@@ -28,4 +26,6 @@ for (const file of fs.readdirSync(srcDir)) {
   copied += 1;
 }
 
-console.log(`Copied ${copied} skill images → ${path.relative(root, destDir)}`);
+console.log(
+  `Copied ${copied} skill images (${path.basename(path.dirname(srcDir))}) → ${path.relative(root, destDir)}`,
+);

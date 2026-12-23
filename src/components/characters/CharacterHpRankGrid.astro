@@ -1,7 +1,26 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
+import { load as loadYaml } from 'js-yaml';
 import { loadCharacters } from '../../lib/characters';
 import { getCharacterStatRankings } from '../../lib/characterStatRankings';
 import { characterPath } from '../../lib/paths';
+
+const focusFile = path.join(
+  process.cwd(),
+  'content/games/blaze-crown/data/hp-rank-portrait-focus.yaml',
+);
+const portraitFocus: Record<string, string> = fs.existsSync(focusFile)
+  ? (loadYaml(fs.readFileSync(focusFile, 'utf-8')).focus ?? {})
+  : {};
+
+function hpRankPortraitSrc(game: string, slug: string): string {
+  const rel = `public/games/${game}/characters/${slug}/hp-rank-portrait.png`;
+  if (fs.existsSync(path.join(process.cwd(), rel))) {
+    return `/games/${game}/characters/${slug}/hp-rank-portrait.png`;
+  }
+  return `/games/${game}/characters/${slug}/cutin.png`;
+}
 
 interface Props {
   game?: string;
@@ -39,7 +58,8 @@ function rankTone(rank: number): RankTone {
       if (!character?.published) return null;
       const tone = rankTone(row.rank);
       const href = characterPath(game, character.slug);
-      const bustSrc = `/games/${game}/characters/${character.slug}/rank-bust.png`;
+      const portraitSrc = hpRankPortraitSrc(game, character.slug);
+      const objectPosition = portraitFocus[character.slug] ?? '72% 46%';
       const barPct = maxHp > 0 ? Math.max(8, (row.value / maxHp) * 47) : 0;
       const gradId = `wiki-hp-rank-grad-${character.slug}`;
       return (
@@ -80,21 +100,25 @@ function rankTone(rank: number): RankTone {
                   </defs>
                   <polygon
                     class="wiki-hp-rank-badge-poly"
-                    points="17.4,1.2 68.8,1.2 68.8,78.8 17.4,78.8 0.6,40"
+                    points="52.6,1.2 1.2,1.2 1.2,78.8 52.6,78.8 69.4,40"
                     fill={`url(#${gradId})`}
                   />
                 </svg>
-                <span class="wiki-hp-rank-badge-num">{row.rank}</span>
+                <span class="wiki-hp-rank-badge-num">
+                  {row.rank}
+                  <span class="wiki-hp-rank-badge-suffix" aria-hidden="true">位</span>
+                </span>
               </span>
             ) : null}
             <span class="wiki-hp-rank-name">{character.name}</span>
             <span class="wiki-hp-rank-portrait">
               <img
-                src={bustSrc}
+                src={portraitSrc}
                 alt=""
-                width={720}
-                height={320}
+                width={1000}
+                height={450}
                 class="wiki-hp-rank-portrait-img"
+                style={`object-position: ${objectPosition}`}
                 loading="lazy"
                 decoding="async"
               />
