@@ -655,7 +655,8 @@
   /* HPランキング（公式編成ランキング風の横並びロウ）。SPD の .wiki-stat-rank-grid とは独立 */
   .wiki-hp-rank-list {
     @apply m-0 mb-8 flex list-none flex-col p-0;
-    overflow: visible;
+    max-width: 100%;
+    overflow: hidden;
     background: transparent;
     border: 0;
     border-right: 1px solid #c9a44a;
@@ -688,10 +689,12 @@
 
   .wiki-hp-rank-row {
     display: grid;
-    grid-template-columns: 3.15rem minmax(5.85rem, 6.45rem) minmax(10rem, 1.15fr) minmax(5.55rem, 1fr);
+    grid-template-columns: 2.7rem minmax(3.45rem, 4.65rem) minmax(0, 1.22fr) minmax(4.35rem, 0.88fr);
     align-items: stretch;
+    width: 100%;
+    max-width: 100%;
     overflow: hidden;
-    padding: 0 0.4rem 0 0;
+    padding: 0 0.25rem 0 0;
     color: #111;
     text-decoration: none;
     background: transparent;
@@ -709,8 +712,9 @@
     justify-content: center;
     width: 100%;
     min-height: 100%;
+    min-width: 0;
     margin-left: 0;
-    padding-right: 0.38rem;
+    padding-right: 0.28rem;
   }
 
   .wiki-hp-rank-badge-svg {
@@ -733,8 +737,10 @@
     z-index: 1;
     display: inline-flex;
     align-items: baseline;
+    justify-content: center;
     gap: 0.02em;
-    font-size: 1.38rem;
+    max-width: 100%;
+    font-size: clamp(1.08rem, 3.6vw, 1.38rem);
     font-weight: 900;
     font-style: normal;
     line-height: 1;
@@ -808,8 +814,8 @@
     min-width: 0;
     flex-direction: column;
     justify-content: center;
-    gap: 0.22rem;
-    padding: 0.32rem 0.15rem 0.36rem 0.28rem;
+    gap: 0.18rem;
+    padding: 0.22rem 0.05rem 0.26rem 0.18rem;
   }
 
   .wiki-hp-rank-stat-head {
@@ -821,7 +827,7 @@
 
   .wiki-hp-rank-stat-label {
     flex-shrink: 0;
-    font-size: 0.82rem;
+    font-size: 0.74rem;
     font-weight: 800;
     letter-spacing: 0.02em;
     color: #3d4d68;
@@ -854,7 +860,7 @@
 
   .wiki-hp-rank-stat-value {
     flex-shrink: 0;
-    font-size: 1.22rem;
+    font-size: 1.06rem;
     font-weight: 900;
     font-variant-numeric: tabular-nums;
     line-height: 1;
