@@ -11,10 +11,28 @@ interface Props {
   chipSlugs?: string[];
   /** 3×3 マスへの配置（省略時は slugs を斜め3マスに配置） */
   formation?: FormationRows;
+  /** false … 正方形マス＋立ち絵／デッキ画像 */
+  labelsOnly?: boolean;
+  portraitVariant?: 'standing-thumb' | 'deck';
+  /** false … 下のキャラチップ一覧を非表示 */
+  showChips?: boolean;
+  formationCaption?: string;
+  /** 配置キャラ slug → 枠右上のカスタムパッシブのキャラ slug */
+  equippedPassives?: Record<string, string>;
   game?: string;
 }
 
-const { slugs, chipSlugs, formation: formationProp, game = 'blaze-crown' } = Astro.props;
+const {
+  slugs,
+  chipSlugs,
+  formation: formationProp,
+  labelsOnly = true,
+  portraitVariant = 'standing-thumb',
+  showChips = true,
+  formationCaption,
+  equippedPassives,
+  game = 'blaze-crown',
+} = Astro.props;
 
 const all = loadCharacters(game);
 
@@ -36,14 +54,26 @@ const formation = formationProp ?? defaultFormation(slugs);
 ---
 
 <div class="wiki-starter-deck-layout not-prose">
-  <DeckFormationGrid rows={formation} game={game} labelsOnly sideLabel="敵側" />
-  <ul class="wiki-starter-deck-chips" aria-label="おすすめキャラ">
-    {
-      chipCharacters.map((c) => (
-        <li>
-          <CharacterTierChip character={c} game={game} showUsage={false} />
-        </li>
-      ))
-    }
-  </ul>
+  <DeckFormationGrid
+    rows={formation}
+    game={game}
+    caption={formationCaption}
+    labelsOnly={labelsOnly}
+    portraitVariant={portraitVariant}
+    sideLabel="敵側"
+    equippedPassives={equippedPassives}
+  />
+  {
+    showChips ? (
+      <ul class="wiki-starter-deck-chips" aria-label="おすすめキャラ">
+        {
+          chipCharacters.map((c) => (
+            <li>
+              <CharacterTierChip character={c} game={game} showUsage={false} />
+            </li>
+          ))
+        }
+      </ul>
+    ) : null
+  }
 </div>

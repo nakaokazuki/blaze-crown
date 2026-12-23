@@ -1,5 +1,9 @@
 ---
 import { loadCharacters } from '../../lib/characters';
+import {
+  getCharacterDeckPortraitSrc,
+  getCharacterPassivePortraitSrc,
+} from '../../lib/characterDeckPortraits';
 import { characterPath } from '../../lib/paths';
 
 interface Props {
@@ -9,11 +13,34 @@ interface Props {
   caption?: string;
   /** true のときサムネなし・名前のみ（マスは横長） */
   labelsOnly?: boolean;
+  /** standing-thumb … 配置図用 / deck … デッキ用画像（{slug}_icon.webp） */
+  portraitVariant?: 'standing-thumb' | 'deck';
   /** マスの右側に縦書きで表示する向きラベル（例: 敵側） */
   sideLabel?: string;
+  /** 配置キャラ slug → 枠右上に表示するカスタムパッシブのキャラ slug */
+  equippedPassives?: Record<string, string>;
 }
 
-const { rows, game = 'blaze-crown', caption, labelsOnly = false, sideLabel } = Astro.props;
+const {
+  rows,
+  game = 'blaze-crown',
+  caption,
+  labelsOnly = false,
+  portraitVariant = 'standing-thumb',
+  sideLabel,
+  equippedPassives,
+} = Astro.props;
+
+/** デッキ用画像は 1:1。マスも画像比率に合わせキャラ名は出さない */
+const deckPortraitBoard = portraitVariant === 'deck' && !labelsOnly;
+const showCharName = !deckPortraitBoard;
+
+function portraitSrc(slug: string): string | undefined {
+  if (portraitVariant === 'deck') {
+    return getCharacterDeckPortraitSrc(game, slug);
+  }
+  return `/games/${game}/characters/${slug}/standing-thumb.png`;
+}
 const bySlug = new Map(loadCharacters(game).map((c) => [c.slug, c]));
 ---
 
@@ -24,41 +51,95 @@ const bySlug = new Map(loadCharacters(game).map((c) => [c.slug, c]));
     role="img"
     aria-label={sideLabel ? `編成陣形（3×3・右が${sideLabel}）` : '編成陣形（3×3）'}
   >
-    <div class:list={['wiki-formation-board', labelsOnly && 'wiki-formation-board--rect']}>
+    <div
+      class:list={[
+        'wiki-formation-board',
+        labelsOnly && 'wiki-formation-board--rect',
+        deckPortraitBoard && 'wiki-formation-board--deck-portrait',
+      ]}
+    >
       {
         rows.flatMap((row) =>
           row.map((slug) => {
             const character = slug ? bySlug.get(slug) : undefined;
             const name = character?.name ?? slug;
-            /** 配置図用サムネ（原画5MB級を避けて表示を軽くする） */
-            const imageSrc = slug ? `/games/${game}/characters/${slug}/standing-thumb.png` : undefined;
+            const imageSrc = slug ? portraitSrc(slug) : undefined;
+            const isDeckPortrait = portraitVariant === 'deck';
             const filled = Boolean(slug && name);
             const href =
               slug && character?.published ? characterPath(game, slug) : undefined;
+            const passiveOwnerSlug = slug && equippedPassives?.[slug];
+            const passiveOwner = passiveOwnerSlug ? bySlug.get(passiveOwnerSlug) : undefined;
+            const passiveSrc =
+              passiveOwnerSlug && deckPortraitBoard
+                ? getCharacterPassivePortraitSrc(game, passiveOwnerSlug)
+                : undefined;
             return (
               <div
-                class:list={['wiki-formation-cell', filled && 'wiki-formation-cell--filled']}
+                class:list={[
+                  'wiki-formation-cell',
+                  filled && 'wiki-formation-cell--filled',
+                  deckPortraitBoard && 'wiki-formation-cell--deck-portrait',
+                  passiveSrc && 'wiki-formation-cell--has-passive',
+                ]}
                 aria-label={filled ? name : '空きマス'}
               >
                 {
                   filled && imageSrc && !labelsOnly ? (
+                    href && deckPortraitBoard ? (
+                      <a href={href} class="wiki-formation-cell-portrait-link">
+                        <img
+                          src={imageSrc}
+                          alt={deckPortraitBoard && name ? name : ''}
+                          width={isDeckPortrait ? 192 : 160}
+                          height={isDeckPortrait ? 192 : 160}
+                          class:list={[
+                            'wiki-formation-cell-img',
+                            isDeckPortrait && 'wiki-formation-cell-img--deck',
+                          ]}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </a>
+                    ) : (
+                      <img
+                        src={imageSrc}
+                        alt={deckPortraitBoard && name ? name : ''}
+                        width={isDeckPortrait ? 192 : 160}
+                        height={isDeckPortrait ? 192 : 160}
+                        class:list={[
+                          'wiki-formation-cell-img',
+                          isDeckPortrait && 'wiki-formation-cell-img--deck',
+                        ]}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )
+                  ) : null
+                }
+                {
+                  passiveSrc ? (
                     <img
-                      src={imageSrc}
-                      alt=""
-                      width={160}
-                      height={160}
-                      class="wiki-formation-cell-img"
+                      src={passiveSrc}
+                      alt={
+                        passiveOwner?.name
+                          ? `${passiveOwner.name}のパッシブ`
+                          : 'カスタムパッシブ'
+                      }
+                      width={48}
+                      height={48}
+                      class="wiki-formation-cell-passive"
                       loading="lazy"
                       decoding="async"
                     />
                   ) : null
                 }
                 {
-                  filled && href ? (
+                  showCharName && filled && href ? (
                     <a href={href} class="wiki-formation-char-link">
                       {name}
                     </a>
-                  ) : filled ? (
+                  ) : showCharName && filled ? (
                     <span class="wiki-formation-char">{name}</span>
                   ) : null
                 }

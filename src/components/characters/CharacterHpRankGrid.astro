@@ -1,13 +1,13 @@
 ---
-import CharacterTierChip from './CharacterTierChip.astro';
 import { loadCharacters } from '../../lib/characters';
 import { getCharacterStatRankings } from '../../lib/characterStatRankings';
+import { characterPath } from '../../lib/paths';
 
 interface Props {
   game?: string;
-  /** true のときカード下に HP 数値を表示 */
+  /** true のとき行に HP 数値とバーを表示 */
   showHp?: boolean;
-  /** false のとき順位ラベルを出さない（並びは HP 順のまま） */
+  /** false のとき順位バッジを出さない（並びは HP 順のまま） */
   showRank?: boolean;
   class?: string;
 }
@@ -21,43 +21,96 @@ const {
 const rows = getCharacterStatRankings(game, 'HP');
 const characters = loadCharacters(game);
 const characterBySlug = new Map(characters.map((c) => [c.slug, c]));
+const maxHp = rows.reduce((max, row) => Math.max(max, row.value), 0);
 
-type RankTone = 's' | 'a' | 'b' | 'c';
+type RankTone = 's' | 'a' | 'c';
 
 function rankTone(rank: number): RankTone {
   if (rank === 1) return 's';
   if (rank === 2) return 'a';
-  if (rank === 3) return 'b';
   return 'c';
 }
 ---
 
-<ol class:list={['wiki-stat-rank-grid', 'not-prose', className]} aria-label="キャラ一覧（HP順）">
+<ol class:list={['wiki-hp-rank-list', 'not-prose', className]} aria-label="キャラ一覧（HP順）">
   {
     rows.map((row) => {
       const character = characterBySlug.get(row.slug);
       if (!character?.published) return null;
       const tone = rankTone(row.rank);
+      const href = characterPath(game, character.slug);
+      const bustSrc = `/games/${game}/characters/${character.slug}/rank-bust.png`;
+      const barPct = maxHp > 0 ? Math.max(8, (row.value / maxHp) * 47) : 0;
+      const gradId = `wiki-hp-rank-grad-${character.slug}`;
       return (
         <li
           class:list={[
-            'wiki-stat-rank-item',
-            showRank && `wiki-stat-rank-item--${tone}`,
+            'wiki-hp-rank-item',
+            showRank && `wiki-hp-rank-item--${tone}`,
           ]}
         >
-          {
-            showRank ? (
-              <p class="wiki-stat-rank-label">
-                <span class="wiki-stat-rank-label-main">{row.rank}位</span>
-              </p>
-            ) : null
-          }
-          <CharacterTierChip
-            character={character}
-            game={game}
-            showUsage={showHp}
-            usageLabel={showHp ? `HP ${row.value}` : undefined}
-          />
+          <a href={href} class="wiki-hp-rank-row">
+            {showRank ? (
+              <span class="wiki-hp-rank-badge" aria-label={`${row.rank}位`}>
+                <svg
+                  class="wiki-hp-rank-badge-svg"
+                  viewBox="0 0 70 80"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+                      {tone === 's' ? (
+                        <>
+                          <stop offset="0%" stop-color="#fdf098" />
+                          <stop offset="100%" stop-color="#ffb42a" />
+                        </>
+                      ) : tone === 'a' ? (
+                        <>
+                          <stop offset="0%" stop-color="#f4f8fc" />
+                          <stop offset="100%" stop-color="#9dc3e1" />
+                        </>
+                      ) : (
+                        <>
+                          <stop offset="0%" stop-color="#2a4a82" />
+                          <stop offset="100%" stop-color="#1a335c" />
+                        </>
+                      )}
+                    </linearGradient>
+                  </defs>
+                  <polygon
+                    class="wiki-hp-rank-badge-poly"
+                    points="17.4,1.2 68.8,1.2 68.8,78.8 17.4,78.8 0.6,40"
+                    fill={`url(#${gradId})`}
+                  />
+                </svg>
+                <span class="wiki-hp-rank-badge-num">{row.rank}</span>
+              </span>
+            ) : null}
+            <span class="wiki-hp-rank-name">{character.name}</span>
+            <span class="wiki-hp-rank-portrait">
+              <img
+                src={bustSrc}
+                alt=""
+                width={720}
+                height={320}
+                class="wiki-hp-rank-portrait-img"
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+            {showHp ? (
+              <span class="wiki-hp-rank-stat">
+                <span class="wiki-hp-rank-stat-head">
+                  <span class="wiki-hp-rank-stat-label">HP</span>
+                  <span class="wiki-hp-rank-stat-value">{row.value}</span>
+                </span>
+                <span class="wiki-hp-rank-stat-meter" aria-hidden="true">
+                  <span class="wiki-hp-rank-stat-bar" style={`width: ${barPct}%`} />
+                </span>
+              </span>
+            ) : null}
+          </a>
         </li>
       );
     })

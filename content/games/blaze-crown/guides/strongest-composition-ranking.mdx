@@ -1,0 +1,76 @@
+---
+title: 最強構成ランキング｜ランキングマッチ向け編成
+game: blaze-crown
+category: guide
+tags: [deck, ranking, composition, meta]
+publishedAt: 2026-12-17
+updatedAt: 2026-12-23T17:15:00+09:00
+description: ブレイズクラウン（BLAZE CROWN）のランキングマッチ向け最強構成ランキング（非公式）。バランス調整で順位は変わり得ます。
+showLead: false
+featured: false
+related: [character-tier-list, beta-ranking-first-place-retrospective]
+listTopic: 攻略
+---
+
+import GuideStarterCharacterCards from '../../../../src/components/guides/GuideStarterCharacterCards.astro';
+import SkillLink from '../../../../src/components/guides/SkillLink.astro';
+import { deckFormationMiddleRow } from '../../../../src/lib/formationGrid';
+
+**ブレイズクラウン（BLAZE CROWN）** のランキングマッチで強い編成は、シーズンやバランス調整のたびに変わります。
+
+この記事では、現環境の使用感と[キャラTier表](/games/blaze-crown/guides/character-tier-list/)を踏まえた**非公式の構成ランキング**をまとめています。絶対の正解ではなく、編成を決めるときの参考にしてください。
+
+## 構成ランキングの見方
+
+評価の軸は次のとおりです。
+
+- **勝率の安定感**：連勝を伸ばしやすいか
+- **汎用性**：相手の編成に左右されすぎないか
+- **育成しやすさ**：序盤から組みやすいか、高レア頼みすぎないか
+
+配置例は一例です。実際の立ち回りに合わせて前後左右を調整してください。
+
+## 最強構成ランキング
+
+### 1位｜ムラサメ・レオニス・カンナ
+
+<GuideStarterCharacterCards
+  slugs={['kanna', 'leonis', 'murasame']}
+  formation={deckFormationMiddleRow('kanna', 'leonis', 'murasame')}
+  labelsOnly={false}
+  portraitVariant="deck"
+  showChips={false}
+  equippedPassives={{ murasame: 'zaphiel', leonis: 'tsubaki', kanna: 'mira' }}
+/>
+
+ムラサメのスペシャルを軸に、レオニスの回復とカンナの支援でムラサメを残す構成です。回復・支援が揃うため安定しやすく、ランキングで連勝を狙いやすいのが強みです。
+
+#### 強いポイント
+
+多くの配置に有利を取りやすいことが強いポイントです。レオニスとカンナの回復・支援が重なり、ムラサメがスペシャルを解放するまで倒しきられにくいうえ、<SkillLink char="leonis" name="エクスカリバー" />で高火力を出しやすい点が、連戦での安定感につながります。
+
+#### 弱いポイント
+
+状態異常によるレオニスのSP解放の阻害や、SP解放する前にムラサメが倒し切られると大きくダメージを与えられるスキルが少ないため、負けてしまいます。
+
+#### 使い方のコツ
+
+##### 相手がムカデ編成の場合
+
+レオニスのHPを回復させつつ、<SkillLink char="leonis" name="エクスカリバー" />で倒し切る。
+
+##### 相手がバラ配置の場合
+
+バラ編成ならムラサメがスペシャルを解放するまで回復させつつ、この構成にとって苦手なキャラを<SkillLink char="murasame" name="鬼神乱舞" />で倒します。
+
+## 構成の選び方
+
+1. まず[キャラTier表](/games/blaze-crown/guides/character-tier-list/)で育てやすいキャラを確認する  
+2. 自分の手持ちで組める上位構成に寄せる  
+3. 同じ編成で連戦し、立ち回りを固める  
+
+トロフィー効率は連勝が大きく影響します。強い構成を一つ決めて使い続ける方が、ランキングは伸びやすいです。くわしくは[トロフィーの入手方法](/games/blaze-crown/guides/beta-ranking-first-place-retrospective/)も参照してください。
+
+## まとめ
+
+このランキングは非公式の参考です。パッチや環境の変化で評価は変わり得ます。自分の得意な立ち回りと手持ちキャラに合う構成を優先し、必要ならこの記事も随時更新していきます。

@@ -9,7 +9,7 @@ interface Props {
   usageLabel?: string;
 }
 
-const { character, game, showUsage = false, usageLabel = '—%' } = Astro.props;
+const { character, game, showUsage = false, usageLabel = '—' } = Astro.props;
 
 const href = character.published ? characterPath(game, character.slug) : undefined;
 const thumbSrc = `/games/${game}/characters/${character.slug}/standing-thumb.png`;

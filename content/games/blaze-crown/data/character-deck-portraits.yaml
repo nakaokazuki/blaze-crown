@@ -1,0 +1,22 @@
+# ゲーム内キャラ ID と slug の対応（id は参照用）。
+# 元画像: デッキ用画像/{slug}_icon.webp、パッシブ画像/{slug}_passive.webp（slug は characters.yaml のローマ字）
+# 同期: npm run assets:sync-deck-portraits / assets:sync-passive-portraits
+portraits:
+  lumina: "1001"
+  dan: "1002"
+  frei: "1003"
+  tsubaki: "1004"
+  kagetra: "1005"
+  murasame: "1006"
+  noel: "1007"
+  leonis: "1008"
+  zaphiel: "1009"
+  alfard: "1011"
+  suzu: "1012"
+  espada: "1016"
+  fangtian: "1028"
+  lava: "1029"
+  mira: "1030"
+  kanna: "1038"
+  wesen: "1039"
+  ayame: "1040"

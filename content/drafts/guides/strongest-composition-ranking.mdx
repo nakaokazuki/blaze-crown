@@ -4,7 +4,7 @@ game: blaze-crown
 category: guide
 tags: [deck, ranking, composition, meta]
 publishedAt: 2026-12-17
-updatedAt: 2026-12-17T20:19:00+09:00
+updatedAt: 2026-12-23T17:05:00+09:00
 description: ブレイズクラウン（BLAZE CROWN）のランキングマッチ向け最強構成ランキング（非公式）。バランス調整で順位は変わり得ます。
 showLead: false
 featured: false
@@ -13,10 +13,12 @@ listTopic: 攻略
 ---
 
 import GuideStarterCharacterCards from '../../../src/components/guides/GuideStarterCharacterCards.astro';
+import SkillLink from '../../../src/components/guides/SkillLink.astro';
+import { deckFormationMiddleRow } from '../../../src/lib/formationGrid';
 
 **ブレイズクラウン（BLAZE CROWN）** のランキングマッチで強い編成は、シーズンやバランス調整のたびに変わります。
 
-この記事では、現環境の使用感と[キャラTier表](/drafts/character-tier-list/)を踏まえた**非公式の構成ランキング**をまとめています。絶対の正解ではなく、編成を決めるときの参考にしてください。
+この記事では、現環境の使用感と[キャラTier表](/games/blaze-crown/guides/character-tier-list/)を踏まえた**非公式の構成ランキング**をまとめています。絶対の正解ではなく、編成を決めるときの参考にしてください。
 
 ## 構成ランキングの見方
 
@@ -30,89 +32,40 @@ import GuideStarterCharacterCards from '../../../src/components/guides/GuideStar
 
 ## 最強構成ランキング
 
-### 1位｜ムラサメ・レオニス・ダン
+### 1位｜ムラサメ・レオニス・カンナ
 
 <GuideStarterCharacterCards
-  slugs={['murasame', 'leonis', 'dan']}
-  formation={[
-    [null, 'murasame', null],
-    [null, 'leonis', null],
-    [null, null, 'dan'],
-  ]}
+  slugs={['kanna', 'leonis', 'murasame']}
+  formation={deckFormationMiddleRow('kanna', 'leonis', 'murasame')}
+  labelsOnly={false}
+  portraitVariant="deck"
+  showChips={false}
+  equippedPassives={{ murasame: 'zaphiel', leonis: 'tsubaki', kanna: 'mira' }}
 />
 
-ムラサメのスペシャルを軸に、レオニスの回復とダンの被弾集約でムラサメを残す構成です。盾と回復がいるため安定しやすく、ランキングで連勝を狙いやすいのが強みです。
+ムラサメのスペシャルを軸に、レオニスの回復とカンナの支援でムラサメを残す構成です。回復・支援が揃うため安定しやすく、ランキングで連勝を狙いやすいのが強みです。
 
-- **向いている人**：守りながら逆転を狙いたい人
-- **注意点**：ムラサメが早い段階で落ちると火力が落ちる
+#### 強いポイント
 
-### 2位｜ルミナ・ダン・ノエル
+多くの配置に有利を取りやすいことが強いポイントです。レオニスとカンナの回復・支援が重なり、ムラサメがスペシャルを解放するまで倒しきられにくいうえ、<SkillLink char="leonis" name="エクスカリバー" />で高火力を出しやすい点が、連戦での安定感につながります。
 
-<GuideStarterCharacterCards
-  slugs={['lumina', 'dan', 'noel']}
-  formation={[
-    [null, 'lumina', null],
-    [null, 'noel', null],
-    [null, null, 'dan'],
-  ]}
-/>
+#### 弱いポイント
 
-ルミナの全体スペシャルと、ダン・ノエルの耐久・回復で終盤まで残す構成です。相手を削り切る前にルミナを守れるかが勝敗の分かれ目になります。
+状態異常によるレオニスのSP解放の阻害や、SP解放する前にムラサメが倒し切られると大きくダメージを与えられるスキルが少ないため、負けてしまいます。
 
-- **向いている人**：終盤の一発に賭けたい人
-- **注意点**：序盤の押し込みに弱い場面がある
+#### 使い方のコツ
 
-### 3位｜アヤメ・ツバキ・カンナ
+##### 相手がムカデ編成の場合
 
-<GuideStarterCharacterCards
-  slugs={['ayame', 'tsubaki', 'kanna']}
-  formation={[
-    ['tsubaki', null, null],
-    [null, 'ayame', null],
-    [null, 'kanna', null],
-  ]}
-/>
+レオニスのHPを回復させつつ、<SkillLink char="leonis" name="エクスカリバー" />で倒し切る。
 
-ツバキのスタンでテンポを崩しつつ、アヤメとカンナで火力を出す速攻寄りの構成です。先手と妨害が噛み合うと一気に押し切れます。
+##### 相手がバラ配置の場合
 
-- **向いている人**：テンポ勝負で勝ちたい人
-- **注意点**：耐久は薄め。長期戦になると厳しい
-
-### 4位｜ミラ・ラヴァ・レオニス
-
-<GuideStarterCharacterCards
-  slugs={['mira', 'lava', 'leonis']}
-  formation={[
-    [null, 'mira', null],
-    [null, 'lava', null],
-    [null, 'leonis', null],
-  ]}
-/>
-
-ミラとラヴァの火力に、レオニスの回復・横処理を足した攻撃寄り構成です。相手を早く削れる一方、配置と回復タイミングの精度が求められます。
-
-- **向いている人**：攻めで盤面を動かしたい人
-- **注意点**：前衛が薄いと一気に崩される
-
-### 5位｜ツバキ・レオニス・ダン
-
-<GuideStarterCharacterCards
-  slugs={['tsubaki', 'leonis', 'dan']}
-  formation={[
-    ['tsubaki', null, null],
-    [null, null, null],
-    [null, 'leonis', 'dan'],
-  ]}
-/>
-
-ツバキのスタンと、レオニス・ダンの横一列処理を組み合わせた実戦向き構成です。相手が横並びのときに特に強く、読み合いの練習にも向きます。
-
-- **向いている人**：スタンと横処理でテンポを取りたい人
-- **注意点**：バラ配置の相手にはレオニスが活かしにくい
+バラ編成ならムラサメがスペシャルを解放するまで回復させつつ、この構成にとって苦手なキャラを<SkillLink char="murasame" name="鬼神乱舞" />で倒します。
 
 ## 構成の選び方
 
-1. まず[キャラTier表](/drafts/character-tier-list/)で育てやすいキャラを確認する  
+1. まず[キャラTier表](/games/blaze-crown/guides/character-tier-list/)で育てやすいキャラを確認する  
 2. 自分の手持ちで組める上位構成に寄せる  
 3. 同じ編成で連戦し、立ち回りを固める  
 
@@ -120,4 +73,4 @@ import GuideStarterCharacterCards from '../../../src/components/guides/GuideStar
 
 ## まとめ
 
-このランキングは非公式の参考です。パッチや環境の変化で順位は入れ替わります。自分の得意な立ち回りと手持ちキャラに合う構成を優先し、必要ならこの記事の順位も随時更新していきます。
+このランキングは非公式の参考です。パッチや環境の変化で評価は変わり得ます。自分の得意な立ち回りと手持ちキャラに合う構成を優先し、必要ならこの記事も随時更新していきます。
