@@ -60,6 +60,15 @@ const showDraftGuidesNav = wikiChrome && showDraftGuidesNavInSsr();
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
+    {
+      (ogImage ?? '').endsWith('.jpg') || (ogImage ?? '').endsWith('.jpeg') ? (
+        <meta property="og:image:type" content="image/jpeg" />
+      ) : (ogImage ?? '').endsWith('.webp') ? (
+        <meta property="og:image:type" content="image/webp" />
+      ) : (ogImage ?? '').endsWith('.png') ? (
+        <meta property="og:image:type" content="image/png" />
+      ) : null
+    }
     <meta property="og:locale" content="ja_JP" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />

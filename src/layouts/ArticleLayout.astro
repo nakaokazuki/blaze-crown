@@ -7,7 +7,7 @@ import JsonLd from '../components/seo/JsonLd.astro';
 import CommentsSection from '../components/comments/CommentsSection';
 import { articleId, guidesIndexPath } from '../lib/paths';
 import { getGuidesSortedByUpdate, getPopularGuides } from '../lib/guides';
-import { guideSlugForThumb, guideThumbSrc } from '../lib/guideThumb';
+import { guideOgImageSrc, guideSlugForThumb } from '../lib/guideThumb';
 import WikiInPageToc from '../components/layout/WikiInPageToc.astro';
 import type { InPageTocItem } from '../components/layout/WikiInPageToc.astro';
 
@@ -39,7 +39,7 @@ const id = articleId(game, slug);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const rankItems = await getPopularGuides(game, 10);
 const guideItems = await getGuidesSortedByUpdate(game);
-const ogImage = guideThumbSrc(game, guideSlugForThumb(slug));
+const ogImage = guideOgImageSrc(game, guideSlugForThumb(slug));
 ---
 
 <BaseLayout
