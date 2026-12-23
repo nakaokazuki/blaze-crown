@@ -47,11 +47,7 @@ const pageIntro =
   `${WIKI_BRAND_TITLE}の${character.name}の評価と性能です。${character.name}の基本情報と実際にプレイして分かった情報をまとめています。最新情報は随時更新していきます。`;
 ---
 
-<GameHubLayout
-  title={pageTitle}
-  description={metaDescription}
-  ogImage={character.imageSrc}
->
+<GameHubLayout title={pageTitle} description={metaDescription}>
   <WikiLayout rankItems={rankItems} guideItems={guideItems}>
     <article class="wiki-stack content-panel wiki-stack-block">
       <header class="mb-6 pb-4">

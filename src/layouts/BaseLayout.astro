@@ -60,6 +60,7 @@ const showDraftGuidesNav = wikiChrome && showDraftGuidesNavInSsr();
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:secure_url" content={ogImageUrl} />
     {
       (ogImage ?? '').endsWith('.jpg') || (ogImage ?? '').endsWith('.jpeg') ? (
         <meta property="og:image:type" content="image/jpeg" />
