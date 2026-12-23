@@ -68,8 +68,9 @@ const guideItems = await getGuidesSortedByUpdate(game);
           {showLead && <p class="lead">{description}</p>}
         </header>
 
+        {inPageToc && inPageToc.length > 0 && <WikiInPageToc items={inPageToc} />}
+
         <div class="article-prose mt-4">
-          {inPageToc && inPageToc.length > 0 && <WikiInPageToc items={inPageToc} />}
           <slot />
         </div>
 

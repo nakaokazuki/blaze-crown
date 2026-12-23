@@ -1,0 +1,128 @@
+---
+import type { CharacterWikiEntry } from '../../lib/characterWiki';
+import { loadCharacterSkillLevels, skillLevelValue } from '../../lib/characterSkillLevels';
+import { innatePassiveLevelAtCharacterLevel } from '../../lib/characterInnatePassiveLevel';
+import { getCharacterPassivePortraitSrc } from '../../lib/characterDeckPortraits';
+import { characterPassiveAnchorId } from '../../lib/characterSkillAnchor';
+import { formatSkillEffectLines } from '../../lib/formatSkillEffect';
+import { DEFAULT_PASSIVE_LEVEL } from '../../lib/characterSkillLevels';
+
+interface Props {
+  wiki: CharacterWikiEntry;
+  characterSlug: string;
+  game?: string;
+  initialCharacterLevel?: number;
+}
+
+const {
+  wiki,
+  characterSlug,
+  game = 'blaze-crown',
+  initialCharacterLevel = 30,
+} = Astro.props;
+
+const levelData = loadCharacterSkillLevels(characterSlug);
+const passiveName = levelData?.passive?.name ?? wiki.passive?.name ?? '固有パッシブ';
+const passiveLines = levelData?.passive?.lines;
+const passiveDescription = wiki.passive?.description
+  ? formatSkillEffectLines(wiki.passive.description)
+  : [];
+const passiveImg = getCharacterPassivePortraitSrc(game, characterSlug);
+const initialPassiveLevel = innatePassiveLevelAtCharacterLevel(initialCharacterLevel);
+const passiveLevelSelectCurrent =
+  initialPassiveLevel > 0 ? initialPassiveLevel : DEFAULT_PASSIVE_LEVEL;
+const showPassiveLevelSelect = Boolean(levelData?.passive);
+const passiveSelectId = 'wiki-char-level-select-passive';
+const passiveLevelOptions = Array.from({ length: 5 }, (_, index) => index + 1);
+---
+
+<div class="wiki-char-profile-passive not-prose" data-wiki-char-profile-passive>
+  <h3 class="section-title" id="character-profile-passive">固有パッシブ</h3>
+  <div class="wiki-char-profile-passive-card">
+    {
+      passiveImg && (
+        <img
+          src={passiveImg}
+          alt={`${wiki.passive?.name ?? passiveName}のアイコン`}
+          width={96}
+          height={96}
+          class="wiki-char-profile-passive-img"
+          loading="lazy"
+          decoding="async"
+        />
+      )
+    }
+    <div class="wiki-char-profile-passive-body">
+      <div class="wiki-char-stat-row wiki-char-profile-passive-level-row">
+        <p
+          id={passiveName ? characterPassiveAnchorId(passiveName) : undefined}
+          class="wiki-char-profile-passive-name scroll-mt-24"
+        >
+          {passiveName}
+        </p>
+        {
+          showPassiveLevelSelect ? (
+            <div class="wiki-char-stat-value" data-wiki-char-passive-level-control>
+              <select
+                id={passiveSelectId}
+                class="wiki-char-stat-level-select"
+                data-level-select="passive"
+                aria-label="パッシブLv"
+              >
+                {
+                  passiveLevelOptions.map((level) => (
+                    <option value={level} selected={level === passiveLevelSelectCurrent}>
+                      Lv.{level}
+                    </option>
+                  ))
+                }
+              </select>
+            </div>
+          ) : (
+            <div class="wiki-char-stat-value" />
+          )
+        }
+      </div>
+      <p class="wiki-char-profile-passive-locked" data-wiki-char-passive-locked hidden={initialPassiveLevel > 0}>
+        キャラLv.5で解放（パッシブLv.1）
+      </p>
+      {
+        passiveLines ? (
+          <div
+            class="wiki-char-skill-effect wiki-char-profile-passive-effect"
+            data-wiki-char-passive-effect
+            hidden={initialPassiveLevel === 0}
+          >
+            {
+              passiveLines.map((line) => (
+                <p class="m-0">
+                  {line.map((segment) =>
+                    'text' in segment ? (
+                      segment.text
+                    ) : (
+                      <span
+                        class="wiki-char-level-value"
+                        data-level-values="passive"
+                        data-values={JSON.stringify(segment.values)}
+                      >
+                        {skillLevelValue(segment.values, initialPassiveLevel || 1)}
+                      </span>
+                    ),
+                  )}
+                </p>
+              ))
+            }
+          </div>
+        ) : (
+          passiveDescription.length > 0 && (
+            <div class="wiki-char-skill-effect wiki-char-profile-passive-effect" data-wiki-char-passive-effect>
+              {passiveDescription.map((line) => (
+                <p class="m-0">{line}</p>
+              ))}
+            </div>
+          )
+        )
+      }
+    </div>
+  </div>
+</div>

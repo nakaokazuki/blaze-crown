@@ -1,18 +1,15 @@
 ---
 import type { CharacterWikiEntry, WikiSkill } from '../../lib/characterWiki';
 import {
-  DEFAULT_PASSIVE_LEVEL,
   DEFAULT_SKILL_LEVEL,
   DEFAULT_SPECIAL_LEVEL,
   loadCharacterSkillLevels,
 } from '../../lib/characterSkillLevels';
-import { characterPassiveAnchorId } from '../../lib/characterSkillAnchor';
 import { getSkillImageSrc } from '../../lib/characterSkillImage';
 import { OFFICIAL_GUIDE_WIKI_NAME } from '../../lib/constants';
-import { formatSkillEffectLines } from '../../lib/formatSkillEffect';
+import CharacterLevelSelect from './CharacterLevelSelect.astro';
 import CharacterLevelSwitch from './CharacterLevelSwitch.astro';
 import CharacterSkillBlock from './CharacterSkillBlock.astro';
-import CharacterSkillEffect from './CharacterSkillEffect.astro';
 
 interface Props {
   wiki: CharacterWikiEntry;
@@ -23,9 +20,6 @@ interface Props {
 
 const { wiki, characterName, specialImageSrc } = Astro.props;
 const levelData = loadCharacterSkillLevels(wiki.slug);
-const passiveLines = wiki.passive?.description
-  ? formatSkillEffectLines(wiki.passive.description)
-  : [];
 const specialSkill = wiki.special
   ? {
       ...wiki.special,
@@ -35,8 +29,11 @@ const specialSkill = wiki.special
         specialImageSrc,
     }
   : undefined;
-const abilitiesHeading = `${characterName}の固有パッシブ・スキル`;
-const hasAbilities = Boolean(wiki.passive) || wiki.skills.length > 0 || Boolean(specialSkill);
+const abilitiesHeading = `${characterName}のスキル`;
+const hasAbilities = wiki.skills.length > 0 || Boolean(specialSkill);
+const useLevelSelect = Boolean(
+  levelData?.passive || levelData?.skills?.length || levelData?.special,
+);
 ---
 
 <div class="wiki-char-wiki wiki-char-wiki-full mt-8">
@@ -46,68 +43,25 @@ const hasAbilities = Boolean(wiki.passive) || wiki.skills.length > 0 || Boolean(
         <h2 class="section-title">{abilitiesHeading}</h2>
 
         {
-          wiki.passive && (
-            <div class="wiki-char-ability-block mt-4" id="section-passive">
-              <h3 class="section-title">固有パッシブ</h3>
-              {levelData?.passive && (
-                <CharacterLevelSwitch
-                  group="passive"
-                  max={5}
-                  current={DEFAULT_PASSIVE_LEVEL}
-                  label="パッシブLv"
-                />
-              )}
-              <div class="wiki-char-wiki-passive">
-                <p
-                  id={wiki.passive.name ? characterPassiveAnchorId(wiki.passive.name) : undefined}
-                  class="wiki-char-passive-name font-bold text-[var(--g8-text)] scroll-mt-24"
-                >
-                  {wiki.passive.name}
-                  {levelData?.passive ? (
-                    <span
-                      class="ml-2 text-sm font-normal text-[#666]"
-                      data-level-label="passive"
-                      data-prefix="パッシブLv."
-                    >
-                      パッシブLv.{DEFAULT_PASSIVE_LEVEL}
-                    </span>
-                  ) : (
-                    wiki.passive.level && (
-                      <span class="ml-2 text-sm font-normal text-[#666]">{wiki.passive.level}</span>
-                    )
-                  )}
-                </p>
-                {levelData?.passive ? (
-                  <CharacterSkillEffect
-                    lines={levelData.passive.lines}
-                    group="passive"
-                    level={DEFAULT_PASSIVE_LEVEL}
-                  />
-                ) : (
-                  passiveLines.length > 0 && (
-                    <div class="wiki-char-skill-effect mt-2 text-[15px] leading-relaxed text-[#333]">
-                      {passiveLines.map((line) => (
-                        <p class="m-0">{line}</p>
-                      ))}
-                    </div>
-                  )
-                )}
-              </div>
-            </div>
-          )
-        }
-
-        {
           wiki.skills.length > 0 && (
             <section id="section-skills" class="wiki-char-ability-block mt-6 not-prose">
               <h3 class="section-title">スキルカード</h3>
               {levelData?.skills?.length ? (
-                <CharacterLevelSwitch
-                  group="skill"
-                  max={10}
-                  current={DEFAULT_SKILL_LEVEL}
-                  label="スキルLv"
-                />
+                useLevelSelect ? (
+                  <CharacterLevelSelect
+                    group="skill"
+                    max={10}
+                    current={DEFAULT_SKILL_LEVEL}
+                    label="スキル"
+                  />
+                ) : (
+                  <CharacterLevelSwitch
+                    group="skill"
+                    max={10}
+                    current={DEFAULT_SKILL_LEVEL}
+                    label="スキル"
+                  />
+                )
               ) : null}
               <ul class="wiki-char-skill-list list-none space-y-6 p-0">
                 {wiki.skills.map((skill: WikiSkill, index: number) => (
@@ -130,14 +84,22 @@ const hasAbilities = Boolean(wiki.passive) || wiki.skills.length > 0 || Boolean(
           specialSkill && (
             <section id="section-special" class="wiki-char-ability-block mt-6 not-prose">
               <h3 class="section-title">スペシャルスキル</h3>
-              {levelData?.special && (
-                <CharacterLevelSwitch
-                  group="special"
-                  max={5}
-                  current={DEFAULT_SPECIAL_LEVEL}
-                  label="スペシャルLv"
-                />
-              )}
+              {levelData?.special &&
+                (useLevelSelect ? (
+                  <CharacterLevelSelect
+                    group="special"
+                    max={5}
+                    current={DEFAULT_SPECIAL_LEVEL}
+                    label="スペシャル"
+                  />
+                ) : (
+                  <CharacterLevelSwitch
+                    group="special"
+                    max={5}
+                    current={DEFAULT_SPECIAL_LEVEL}
+                    label="スペシャル"
+                  />
+                ))}
               <CharacterSkillBlock
                 skill={specialSkill}
                 lines={levelData?.special?.lines}
@@ -175,6 +137,9 @@ const hasAbilities = Boolean(wiki.passive) || wiki.skills.length > 0 || Boolean(
     document.querySelectorAll<HTMLButtonElement>(`[data-level-switch="${group}"] button`).forEach((button) => {
       button.setAttribute('aria-pressed', String(Number(button.dataset.level) === level));
     });
+    document.querySelectorAll<HTMLSelectElement>(`[data-level-select="${group}"]`).forEach((select) => {
+      select.value = String(level);
+    });
   }
 
   document.querySelectorAll<HTMLElement>('[data-level-switch]').forEach((groupEl) => {
@@ -183,6 +148,15 @@ const hasAbilities = Boolean(wiki.passive) || wiki.skills.length > 0 || Boolean(
       if (!button || !groupEl.contains(button)) return;
       const group = groupEl.dataset.levelSwitch;
       const level = Number(button.dataset.level);
+      if (!group || !Number.isFinite(level)) return;
+      applyLevel(group, level);
+    });
+  });
+
+  document.querySelectorAll<HTMLSelectElement>('[data-level-select]').forEach((select) => {
+    select.addEventListener('change', () => {
+      const group = select.dataset.levelSelect;
+      const level = Number(select.value);
       if (!group || !Number.isFinite(level)) return;
       applyLevel(group, level);
     });

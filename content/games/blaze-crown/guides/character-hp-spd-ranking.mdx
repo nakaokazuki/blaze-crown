@@ -4,7 +4,7 @@ game: blaze-crown
 category: guide
 tags: [character, stats, ranking, comparison]
 publishedAt: 2026-12-06
-updatedAt: 2026-12-23T18:50:00+09:00
+updatedAt: 2026-12-23T19:16:00+09:00
 description: ブレイズクラウン（BLAZE CROWN）全キャラのHP・SPDをランキング形式で比較（非公式）。キャラLv.30・パッシブ補正なし。調整や育成で数値は変わります。
 showLead: false
 featured: false
@@ -16,15 +16,94 @@ import CharacterStatRankingTables from '../../../../src/components/guides/Charac
 
 ブレイズクラウン（BLAZE CROWN） のキャラクターを、HPとSPDで比較したランキングです。
 
-キャラLv.30（パッシブ補正なし）で表示しています。バランス調整や育成段階で変わるため、最新は各キャラページ・公式Wikiを優先してください。
+キャラLv.30（パッシブ補正なし）で表示しています。バランス調整で変わるため、随時更新していきます。
 
 ## 性能比較ランキング
 
-<CharacterStatRankingTables game="blaze-crown" />
+<CharacterStatRankingTables game="blaze-crown" stat="HP" />
 
-## 性能はパッシブとレベルで変化する
+<h3 id="stat-passive-hp">HPを強化するパッシブスキル</h3>
 
-パッシブとレベルによってHPとSPDなどの性能が変化します。しかし、基本性能を覚えておくことによってパッシブやレベル次第での実数値を計算ができるため覚えておきましょう。
+キャラLv.30では、固有パッシブがLv.5になります。次の固有パッシブはHPを上げます。上のHPランキングの数値には含めていません。
+
+<div class="wiki-table-scroll">
+  <table class="wiki-table wiki-recruit-table wiki-stat-passive-table">
+    <thead>
+      <tr>
+        <th scope="col">パッシブ</th>
+        <th scope="col">効果</th>
+        <th scope="col">パッシブ込みHP</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <a href="/games/blaze-crown/characters/wesen/#passive-不動">
+            <img class="wiki-stat-passive-icon" src="/games/blaze-crown/characters/wesen/wesen_passive.webp" alt="ウェーゼンの固有パッシブ 不動" width="40" height="40" />
+          </a>
+        </td>
+        <td>HP+150<br />敵のスキルカードによる移動効果を無効化</td>
+        <td>1800</td>
+      </tr>
+      <tr>
+        <td>
+          <a href="/games/blaze-crown/characters/leonis/#passive-カリスマ">
+            <img class="wiki-stat-passive-icon" src="/games/blaze-crown/characters/leonis/leonis_passive.webp" alt="レオニスの固有パッシブ カリスマ" width="40" height="40" />
+          </a>
+        </td>
+        <td>HP+60<br />3ターン毎にエナジー+1（3、6、9ターン目に獲得）</td>
+        <td>1410</td>
+      </tr>
+      <tr>
+        <td>
+          <a href="/games/blaze-crown/characters/lumina/#passive-ラッキースター">
+            <img class="wiki-stat-passive-icon" src="/games/blaze-crown/characters/lumina/lumina_passive.webp" alt="ルミナの固有パッシブ ラッキースター" width="40" height="40" />
+          </a>
+        </td>
+        <td>HP+50<br />相手がスペシャルスキルを引くたびにエナジー+1</td>
+        <td>1340</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<CharacterStatRankingTables game="blaze-crown" stat="SPD" />
+
+<h3 id="stat-passive-spd">SPDを強化するパッシブスキル</h3>
+
+キャラLv.30では、固有パッシブがLv.5になります。次の固有パッシブはSPDを上げます。上のSPDランキングの数値には含めていません。
+
+<div class="wiki-table-scroll">
+  <table class="wiki-table wiki-recruit-table wiki-stat-passive-table">
+    <thead>
+      <tr>
+        <th scope="col">パッシブ</th>
+        <th scope="col">効果</th>
+        <th scope="col">パッシブ込みSPD</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <a href="/games/blaze-crown/characters/tsubaki/#passive-影走り">
+            <img class="wiki-stat-passive-icon" src="/games/blaze-crown/characters/tsubaki/tsubaki_passive.webp" alt="ツバキの固有パッシブ 影走り" width="40" height="40" />
+          </a>
+        </td>
+        <td>SPD+15</td>
+        <td>147</td>
+      </tr>
+      <tr>
+        <td>
+          <a href="/games/blaze-crown/characters/murasame/#passive-手数の極意">
+            <img class="wiki-stat-passive-icon" src="/games/blaze-crown/characters/murasame/murasame_passive.webp" alt="ムラサメの固有パッシブ 手数の極意" width="40" height="40" />
+          </a>
+        </td>
+        <td>SPD+10</td>
+        <td>98</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 ## 関連
 

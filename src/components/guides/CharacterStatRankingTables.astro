@@ -3,13 +3,29 @@ import CharacterHpRankGrid from '../characters/CharacterHpRankGrid.astro';
 
 interface Props {
   game?: string;
+  /** 指定時はそのステータスのランキングだけ出す */
+  stat?: 'HP' | 'SPD';
 }
 
-const { game = 'blaze-crown' } = Astro.props;
+const { game = 'blaze-crown', stat } = Astro.props;
+const showHp = !stat || stat === 'HP';
+const showSpd = !stat || stat === 'SPD';
 ---
 
-<h3 id="stat-rank-hp">HPランキング</h3>
-<CharacterHpRankGrid game={game} stat="HP" showStat />
+{
+  showHp && (
+    <>
+      <h3 id="stat-rank-hp">HPランキング</h3>
+      <CharacterHpRankGrid game={game} stat="HP" showStat />
+    </>
+  )
+}
 
-<h3 id="stat-rank-spd">SPDランキング</h3>
-<CharacterHpRankGrid game={game} stat="SPD" showStat />
+{
+  showSpd && (
+    <>
+      <h3 id="stat-rank-spd">SPDランキング</h3>
+      <CharacterHpRankGrid game={game} stat="SPD" showStat />
+    </>
+  )
+}

@@ -4,7 +4,7 @@ game: blaze-crown
 category: guide
 tags: [deck, ranking, composition, meta]
 publishedAt: 2026-12-17
-updatedAt: 2026-12-23T18:50:00+09:00
+updatedAt: 2026-12-23T19:05:00+09:00
 description: ブレイズクラウン（BLAZE CROWN）のランキングマッチ向け最強構成ランキング（非公式）。バランス調整で順位は変わり得ます。
 showLead: false
 featured: false
@@ -79,6 +79,39 @@ import { deckFormationMiddleRow } from '../../../src/lib/formationGrid';
 />
 
 火力重視の編成です。バトルが後半に進むほど火力が伸びやすく、終盤で押し切りを狙いやすいのが特徴です。
+
+#### 強いポイント
+
+圧倒的な火力で相手のHPを削り切りやすい点が強みです。ルミナの<SkillLink char="lumina" name="フォーチュンカード" />はターンが進むほど次の攻撃の火力が伸びやすく、耐久型の相手でも後半に押し切れる場面が多くなります。パッシブで守りも補えるため、終盤まで戦線を維持しやすいです。
+
+#### 弱いポイント
+
+前衛役がいないうえ、ムラサメとミラはスペシャル解放前に倒されやすいです。特にムラサメは相手の立ち回りでSP解放が難しくなることがあり、解放前に抜かれると火力の伸びが止まります。
+
+#### 使い方のコツ
+
+##### ルミナで倒し切る
+
+ルミナの<SkillLink char="lumina" name="フォーチュンカード" />で火力を伸ばしつつ、スペシャルの<SkillLink char="lumina" name="カラミティウィール" />で押し切る場面が多くなります。SPで決め切れるよう、全体のHPを削りながらタイミングを調整しましょう。
+
+##### エナジーを使いすぎない
+
+ミラに付けたカンナのパッシブ<SkillLink char="kanna" name="霊魂変換" />は、残ったターンエナジーに応じてHPを回復します。エナジーを使い切らず、意図的に残す意識が大切です。
+
+### 3位｜ダン・ミラ・ツバキ
+
+<GuideStarterCharacterCards
+  slugs={['dan', 'mira', 'tsubaki']}
+  formation={[
+    [null, null, null],
+    [null, 'mira', 'dan'],
+    ['tsubaki', null, null],
+  ]}
+  labelsOnly={false}
+  portraitVariant="deck"
+  showChips={false}
+  equippedPassives={{ dan: 'zaphiel', mira: 'suzu', tsubaki: 'murasame' }}
+/>
 
 ## 構成の選び方
 

@@ -191,3 +191,13 @@ const LEVEL_HP_BY_SLUG: Record<string, CharacterLevelHp[]> = {
 export function getCharacterLevelHp(slug: string): CharacterLevelHp[] | undefined {
   return LEVEL_HP_BY_SLUG[slug];
 }
+
+/** レベル別HP表があるキャラの、指定レベル時のHP（基本情報の要約表示用） */
+export function getCharacterHpAtLevel(
+  slug: string,
+  level: number,
+): Pick<CharacterLevelHp, 'hp' | 'hpWithPassive'> | undefined {
+  const row = getCharacterLevelHp(slug)?.find((r) => r.level === level);
+  if (!row) return undefined;
+  return { hp: row.hp, hpWithPassive: row.hpWithPassive };
+}

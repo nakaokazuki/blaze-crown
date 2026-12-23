@@ -1,0 +1,32 @@
+---
+interface Props {
+  group: 'passive' | 'skill' | 'special';
+  max: number;
+  current: number;
+  label: string;
+}
+
+const { group, max, current, label } = Astro.props;
+const selectId = `wiki-char-level-select-${group}`;
+const levels = Array.from({ length: max }, (_, index) => index + 1);
+---
+
+<div class="wiki-char-level-select-row">
+  <label class="wiki-char-level-select-label" for={selectId}>
+    {label}
+  </label>
+  <select
+    id={selectId}
+    class="wiki-char-stat-level-select"
+    data-level-select={group}
+    aria-label={label}
+  >
+    {
+      levels.map((level) => (
+        <option value={level} selected={level === current}>
+          Lv.{level}
+        </option>
+      ))
+    }
+  </select>
+</div>

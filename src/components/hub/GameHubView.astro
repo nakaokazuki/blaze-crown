@@ -1,7 +1,13 @@
 ---
 import HubRecentGuidesGrid from './HubRecentGuidesGrid.astro';
 import CharacterGrid from '../characters/CharacterGrid.astro';
+import WikiInPageToc from '../layout/WikiInPageToc.astro';
 import { loadCharacters, sortCharactersByAdded } from '../../lib/characters';
+
+const hubToc = [
+  { label: '攻略記事', href: '#section-recent-guides' },
+  { label: 'キャラ一覧', href: '#section-characters' },
+];
 
 interface Props {
   game: string;
@@ -20,6 +26,8 @@ const characters = sortCharactersByAdded(loadCharacters(game));
           <a href="/page-submissions/">記事の作成</a>を追加しました。このサイトに記事を追加することができます。
         </p>
       </aside>
+
+      <WikiInPageToc items={hubToc} />
 
       <section id="section-recent-guides" class="wiki-stack-block wiki-hub-section" aria-label="攻略記事">
         <HubRecentGuidesGrid game={game} limit={6} />

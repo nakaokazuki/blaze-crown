@@ -1,40 +1,230 @@
 ---
 import type { CharacterWikiEntry } from '../../lib/characterWiki';
 import { formatProfileValue } from '../../lib/characterWiki';
+import { getCharacterLevelHp } from '../../lib/characterLevelHp';
 
 interface Props {
   wiki: CharacterWikiEntry;
+  characterSlug: string;
 }
 
-const { wiki } = Astro.props;
-const classLabel =
-  wiki.nameEn && wiki.job ? `${wiki.nameEn} / ${wiki.job}` : wiki.job ?? wiki.nameEn;
+const DEFAULT_LEVEL = 30;
+
+const { wiki, characterSlug } = Astro.props;
+
+const levelHpRows = getCharacterLevelHp(characterSlug);
+const maxLevel = levelHpRows?.length ?? 0;
+const initialHp = levelHpRows?.find((row) => row.level === DEFAULT_LEVEL) ?? levelHpRows?.at(-1);
+
+const spdRaw = wiki.profile.SPD;
+const spdFormatted = spdRaw != null ? formatProfileValue(spdRaw) : null;
+
+const hpDataJson = JSON.stringify(levelHpRows ?? []);
+const selectId = `wiki-char-hp-level-${characterSlug}`;
+const showPerformance =
+  (levelHpRows && maxLevel > 0) || initialHp != null || spdFormatted != null;
 ---
 
-<dl class="wiki-char-stats">
-  {
-    classLabel && (
-      <div class="wiki-char-stat-row">
-        <dt class="wiki-char-stat-label">クラス</dt>
-        <dd class="wiki-char-stat-value">{classLabel}</dd>
-      </div>
-    )
-  }
-  {
-    Object.entries(wiki.profile)
-      .filter(([label]) => label !== 'HP')
-      .map(([label, value]) => {
-      const { main, sub } = formatProfileValue(value);
-      const isNumeric = label === 'HP' || label === 'SPD';
-      return (
-        <div class="wiki-char-stat-row">
-          <dt class="wiki-char-stat-label">{label}</dt>
-          <dd class="wiki-char-stat-value">
-            {isNumeric ? <span class="wiki-char-stat-num">{main}</span> : main}
-            {sub && <span class="wiki-char-stat-note">（{sub}）</span>}
-          </dd>
-        </div>
+{
+  showPerformance && (
+    <div class="wiki-char-stats" data-wiki-char-profile-stats>
+      <script
+        type="application/json"
+        data-wiki-char-hp-levels
+        set:html={hpDataJson}
+      />
+      {
+        levelHpRows && maxLevel > 0 && (
+          <div class="wiki-char-stat-row wiki-char-stat-row--level">
+            <label class="wiki-char-stat-label" for={selectId}>
+              レベル
+            </label>
+            <div class="wiki-char-stat-value">
+              <select
+                id={selectId}
+                class="wiki-char-stat-level-select"
+                data-wiki-char-hp-level-select
+                aria-label="HP表示に使うキャラレベル"
+              >
+                {
+                  levelHpRows.map((row) => (
+                    <option value={row.level} selected={row.level === DEFAULT_LEVEL}>
+                      Lv.{row.level}
+                    </option>
+                  ))
+                }
+                  </select>
+                </div>
+          </div>
+        )
+      }
+      <dl class="wiki-char-stats-dl">
+        {
+          initialHp && (
+            <div class="wiki-char-stat-row">
+              <dt class="wiki-char-stat-label">HP</dt>
+              <dd class="wiki-char-stat-value" data-wiki-char-hp-value>
+                <span class="wiki-char-stat-num" data-wiki-char-hp-main>
+                  {initialHp.hp}
+                </span>
+                {
+                  initialHp.hpWithPassive != null && (
+                    <span class="wiki-char-stat-note" data-wiki-char-hp-passive-note>
+                      （パッシブ込み {initialHp.hpWithPassive}）
+                    </span>
+                  )
+                }
+              </dd>
+            </div>
+          )
+        }
+        {
+          spdFormatted && (
+            <div class="wiki-char-stat-row">
+              <dt class="wiki-char-stat-label">SPD</dt>
+              <dd class="wiki-char-stat-value">
+                <span class="wiki-char-stat-num">{spdFormatted.main}</span>
+                {spdFormatted.sub && (
+                  <span class="wiki-char-stat-note">（{spdFormatted.sub}）</span>
+                )}
+              </dd>
+            </div>
+          )
+        }
+      </dl>
+    </div>
+  )
+}
+
+<script>
+  function initProfileHpLevelSelect(root: HTMLElement) {
+    const dataEl = root.querySelector('[data-wiki-char-hp-levels]');
+    const select = root.querySelector<HTMLSelectElement>('[data-wiki-char-hp-level-select]');
+    const mainEl = root.querySelector('[data-wiki-char-hp-main]');
+    const passiveNote = root.querySelector<HTMLSpanElement>('[data-wiki-char-hp-passive-note]');
+    if (!dataEl || !select || !mainEl) return;
+
+    type HpRow = { level: number; hp: number; hpWithPassive?: number };
+    let rows: HpRow[] = [];
+    try {
+      rows = JSON.parse(dataEl.textContent ?? '[]') as HpRow[];
+    } catch {
+      return;
+    }
+    const byLevel = new Map(rows.map((row) => [row.level, row]));
+
+    function selectedPassiveLevel(passiveBlock: Element | null | undefined): number {
+      const passiveSelect = passiveBlock?.querySelector<HTMLSelectElement>(
+        '[data-level-select="passive"]',
       );
-    })
+      const level = Number(passiveSelect?.value);
+      return Number.isFinite(level) && level > 0 ? level : 1;
+    }
+
+    function passiveHpBonuses(passiveBlock: Element): number[] {
+      const span = passiveBlock.querySelector<HTMLElement>('[data-level-values="passive"]');
+      if (!span) return [];
+      try {
+        return (JSON.parse(span.dataset.values ?? '[]') as string[]).map((value) => Number(value));
+      } catch {
+        return [];
+      }
+    }
+
+    function applyPassiveLevel(passiveBlock: Element, passiveLevel: number) {
+      const effect = passiveBlock.querySelector<HTMLElement>('[data-wiki-char-passive-effect]');
+      if (!effect) return;
+      effect.querySelectorAll<HTMLElement>('[data-level-values="passive"]').forEach((span) => {
+        try {
+          const values = JSON.parse(span.dataset.values ?? '[]') as string[];
+          const index = Math.min(Math.max(passiveLevel, 1), values.length) - 1;
+          span.textContent = values[index] ?? '';
+        } catch {
+          /* ignore */
+        }
+      });
+    }
+
+    function hpWithPassiveAtLevel(
+      row: HpRow,
+      passiveBlock: Element | null | undefined,
+      passiveLevel: number,
+    ): number | undefined {
+      if (passiveLevel < 1) return undefined;
+      const bonuses = passiveBlock ? passiveHpBonuses(passiveBlock) : [];
+      const bonus = bonuses[passiveLevel - 1];
+      if (Number.isFinite(bonus)) return row.hp + bonus;
+      return row.hpWithPassive;
+    }
+
+    function updatePassiveUnlockUi(charLevel: number) {
+      const section = root.closest('#section-basic-info');
+      const passiveBlock = section?.querySelector('[data-wiki-char-profile-passive]');
+      if (!passiveBlock) return;
+
+      const unlocked = charLevel >= 5;
+      const levelControl = passiveBlock.querySelector<HTMLElement>(
+        '[data-wiki-char-passive-level-control]',
+      );
+      const effect = passiveBlock.querySelector<HTMLElement>('[data-wiki-char-passive-effect]');
+      const locked = passiveBlock.querySelector<HTMLElement>('[data-wiki-char-passive-locked]');
+
+      if (levelControl) levelControl.hidden = !unlocked;
+      if (locked) locked.hidden = unlocked;
+      if (effect) effect.hidden = !unlocked;
+    }
+
+    function updatePassiveHpNote(charLevel: number) {
+      const row = byLevel.get(charLevel);
+      if (!row || !passiveNote) return;
+
+      const section = root.closest('#section-basic-info');
+      const passiveBlock = section?.querySelector('[data-wiki-char-profile-passive]');
+      if (charLevel < 5) {
+        passiveNote.hidden = true;
+        return;
+      }
+
+      const passiveLevel = selectedPassiveLevel(passiveBlock);
+      const withPassive = hpWithPassiveAtLevel(row, passiveBlock ?? undefined, passiveLevel);
+      if (withPassive != null) {
+        passiveNote.textContent = `（パッシブ込み ${withPassive}）`;
+        passiveNote.hidden = false;
+      } else {
+        passiveNote.hidden = true;
+      }
+    }
+
+    function applyLevel(level: number) {
+      const row = byLevel.get(level);
+      if (!row) return;
+      mainEl.textContent = String(row.hp);
+      updatePassiveUnlockUi(level);
+      updatePassiveHpNote(level);
+    }
+
+    applyLevel(Number(select.value));
+
+    select.addEventListener('change', () => {
+      const level = Number(select.value);
+      if (Number.isFinite(level)) applyLevel(level);
+    });
+
+    const section = root.closest('#section-basic-info');
+    const passiveBlock = section?.querySelector('[data-wiki-char-profile-passive]');
+    const passiveSelect = passiveBlock?.querySelector<HTMLSelectElement>(
+      '[data-level-select="passive"]',
+    );
+    passiveSelect?.addEventListener('change', () => {
+      const charLevel = Number(select.value);
+      const passiveLevel = Number(passiveSelect.value);
+      if (!Number.isFinite(passiveLevel) || !passiveBlock) return;
+      applyPassiveLevel(passiveBlock, passiveLevel);
+      if (Number.isFinite(charLevel)) updatePassiveHpNote(charLevel);
+    });
   }
-</dl>
+
+  document.querySelectorAll('[data-wiki-char-profile-stats]').forEach((el) => {
+    initProfileHpLevelSelect(el as HTMLElement);
+  });
+</script>

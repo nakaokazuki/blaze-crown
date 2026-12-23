@@ -1,0 +1,53 @@
+---
+import type { CharacterWikiEntry } from '../../lib/characterWiki';
+import { formatProfileValue } from '../../lib/characterWiki';
+
+interface Props {
+  wiki: CharacterWikiEntry;
+  characterName: string;
+}
+
+const { wiki } = Astro.props;
+const classLabel =
+  wiki.nameEn && wiki.job ? `${wiki.nameEn} / ${wiki.job}` : wiki.job ?? wiki.nameEn;
+
+const profileDetail = Object.entries(wiki.profile).filter(
+  ([label]) => label !== 'HP' && label !== 'SPD',
+);
+const showDetail = Boolean(classLabel) || profileDetail.length > 0;
+const detailHeading = '詳細';
+---
+
+{
+  showDetail && (
+    <div class="wiki-char-profile-detail not-prose">
+      <h3 class="section-title" id="character-profile-detail">
+        {detailHeading}
+      </h3>
+      <dl class="wiki-char-stats wiki-char-stats--detail">
+        {
+          classLabel && (
+            <div class="wiki-char-stat-row">
+              <dt class="wiki-char-stat-label">クラス</dt>
+              <dd class="wiki-char-stat-value">{classLabel}</dd>
+            </div>
+          )
+        }
+        {
+          profileDetail.map(([label, value]) => {
+            const { main, sub } = formatProfileValue(value);
+            return (
+              <div class="wiki-char-stat-row">
+                <dt class="wiki-char-stat-label">{label}</dt>
+                <dd class="wiki-char-stat-value">
+                  {main}
+                  {sub && <span class="wiki-char-stat-note">（{sub}）</span>}
+                </dd>
+              </div>
+            );
+          })
+        }
+      </dl>
+    </div>
+  )
+}

@@ -70,7 +70,7 @@ function rankTone(rank: number): RankTone {
       const href = characterPath(game, character.slug);
       const portraitSrc = hpRankPortraitSrc(game, character.slug);
       const objectPosition = portraitFocus[character.slug] ?? '72% 46%';
-      const barPct = maxStat > 0 ? Math.max(8, (row.value / maxStat) * 47) : 0;
+      const barPct = maxStat > 0 ? (row.value / maxStat) * 100 : 0;
       return (
         <li
           class:list={[
