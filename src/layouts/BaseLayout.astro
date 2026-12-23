@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { SITE_NAME, SITE_TITLE_PREFIX, DEFAULT_GAME, WIKI_BRAND_TITLE } from '../lib/constants';
 import { showDraftGuidesNavInSsr } from '../lib/draftNav';
+import { defaultOgImagePath, socialImageAbsoluteUrl } from '../lib/socialShare';
 interface Props {
   title: string;
   description?: string;
@@ -13,6 +14,8 @@ interface Props {
   noindex?: boolean;
   /** ページ全体の背景を白に統一（TOP など） */
   whiteBackground?: boolean;
+  /** OGP / X カード用（public からのパス。例: /games/blaze-crown/guides/foo/thumb.png） */
+  ogImage?: string;
 }
 
 const {
@@ -23,10 +26,12 @@ const {
   game = DEFAULT_GAME,
   noindex = false,
   whiteBackground = false,
+  ogImage,
 } = Astro.props;
 const fullTitle = !appendSiteName ? title : `${SITE_TITLE_PREFIX}${title}`;
 const gameLogoSrc = `/games/${game}/logo.png`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageUrl = socialImageAbsoluteUrl(Astro.site!, ogImage ?? defaultOgImagePath(game));
 const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 const showDraftGuidesNav = wikiChrome && showDraftGuidesNavInSsr();
 ---
@@ -49,6 +54,17 @@ const showDraftGuidesNav = wikiChrome && showDraftGuidesNavInSsr();
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=12" />
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonicalURL} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
     {
       googleSiteVerification && (
         <meta name="google-site-verification" content={googleSiteVerification} />
