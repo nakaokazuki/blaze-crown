@@ -22,25 +22,35 @@ function hpRankPortraitSrc(game: string, slug: string): string {
   return `/games/${game}/characters/${slug}/cutin.png`;
 }
 
+type StatKey = 'HP' | 'SPD';
+
 interface Props {
   game?: string;
-  /** true のとき行に HP 数値とバーを表示 */
+  /** HP または SPD のどちらで並べるか */
+  stat?: StatKey;
+  /** true のとき行に数値とバーを表示 */
+  showStat?: boolean;
+  /** @deprecated showStat を使う */
   showHp?: boolean;
-  /** false のとき順位バッジを出さない（並びは HP 順のまま） */
+  /** false のとき順位バッジを出さない */
   showRank?: boolean;
   class?: string;
 }
 
 const {
   game = 'blaze-crown',
-  showHp = false,
+  stat = 'HP',
+  showStat,
+  showHp,
   showRank = true,
   class: className = '',
 } = Astro.props;
-const rows = getCharacterStatRankings(game, 'HP');
+const displayStat = showStat ?? showHp ?? false;
+const rows = getCharacterStatRankings(game, stat);
 const characters = loadCharacters(game);
 const characterBySlug = new Map(characters.map((c) => [c.slug, c]));
-const maxHp = rows.reduce((max, row) => Math.max(max, row.value), 0);
+const maxStat = rows.reduce((max, row) => Math.max(max, row.value), 0);
+const listLabel = stat === 'SPD' ? 'キャラ一覧（SPD順）' : 'キャラ一覧（HP順）';
 
 type RankTone = 's' | 'a' | 'c';
 
@@ -51,7 +61,7 @@ function rankTone(rank: number): RankTone {
 }
 ---
 
-<ol class:list={['wiki-hp-rank-list', 'not-prose', className]} aria-label="キャラ一覧（HP順）">
+<ol class:list={['wiki-hp-rank-list', 'not-prose', className]} aria-label={listLabel}>
   {
     rows.map((row) => {
       const character = characterBySlug.get(row.slug);
@@ -60,8 +70,7 @@ function rankTone(rank: number): RankTone {
       const href = characterPath(game, character.slug);
       const portraitSrc = hpRankPortraitSrc(game, character.slug);
       const objectPosition = portraitFocus[character.slug] ?? '72% 46%';
-      const barPct = maxHp > 0 ? Math.max(8, (row.value / maxHp) * 47) : 0;
-      const gradId = `wiki-hp-rank-grad-${character.slug}`;
+      const barPct = maxStat > 0 ? Math.max(8, (row.value / maxStat) * 47) : 0;
       return (
         <li
           class:list={[
@@ -72,38 +81,6 @@ function rankTone(rank: number): RankTone {
           <a href={href} class="wiki-hp-rank-row">
             {showRank ? (
               <span class="wiki-hp-rank-badge" aria-label={`${row.rank}位`}>
-                <svg
-                  class="wiki-hp-rank-badge-svg"
-                  viewBox="0 0 70 80"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                >
-                  <defs>
-                    <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-                      {tone === 's' ? (
-                        <>
-                          <stop offset="0%" stop-color="#fdf098" />
-                          <stop offset="100%" stop-color="#ffb42a" />
-                        </>
-                      ) : tone === 'a' ? (
-                        <>
-                          <stop offset="0%" stop-color="#f4f8fc" />
-                          <stop offset="100%" stop-color="#9dc3e1" />
-                        </>
-                      ) : (
-                        <>
-                          <stop offset="0%" stop-color="#2a4a82" />
-                          <stop offset="100%" stop-color="#1a335c" />
-                        </>
-                      )}
-                    </linearGradient>
-                  </defs>
-                  <polygon
-                    class="wiki-hp-rank-badge-poly"
-                    points="52.6,1.2 1.2,1.2 1.2,78.8 52.6,78.8 69.4,40"
-                    fill={`url(#${gradId})`}
-                  />
-                </svg>
                 <span class="wiki-hp-rank-badge-num">
                   {row.rank}
                   <span class="wiki-hp-rank-badge-suffix" aria-hidden="true">位</span>
@@ -123,10 +100,10 @@ function rankTone(rank: number): RankTone {
                 decoding="async"
               />
             </span>
-            {showHp ? (
+            {displayStat ? (
               <span class="wiki-hp-rank-stat">
                 <span class="wiki-hp-rank-stat-head">
-                  <span class="wiki-hp-rank-stat-label">HP</span>
+                  <span class="wiki-hp-rank-stat-label">{stat}</span>
                   <span class="wiki-hp-rank-stat-value">{row.value}</span>
                 </span>
                 <span class="wiki-hp-rank-stat-meter" aria-hidden="true">

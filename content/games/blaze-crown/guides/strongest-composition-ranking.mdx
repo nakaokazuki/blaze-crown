@@ -4,7 +4,7 @@ game: blaze-crown
 category: guide
 tags: [deck, ranking, composition, meta]
 publishedAt: 2026-12-17
-updatedAt: 2026-12-23T17:15:00+09:00
+updatedAt: 2026-12-23T18:50:00+09:00
 description: ブレイズクラウン（BLAZE CROWN）のランキングマッチ向け最強構成ランキング（非公式）。バランス調整で順位は変わり得ます。
 showLead: false
 featured: false
@@ -62,6 +62,23 @@ import { deckFormationMiddleRow } from '../../../../src/lib/formationGrid';
 ##### 相手がバラ配置の場合
 
 バラ編成ならムラサメがスペシャルを解放するまで回復させつつ、この構成にとって苦手なキャラを<SkillLink char="murasame" name="鬼神乱舞" />で倒します。
+
+### 2位｜ミラ・ルミナ・ムラサメ
+
+<GuideStarterCharacterCards
+  slugs={['mira', 'lumina', 'murasame']}
+  formation={[
+    [null, null, null],
+    [null, 'lumina', 'murasame'],
+    ['mira', null, null],
+  ]}
+  labelsOnly={false}
+  portraitVariant="deck"
+  showChips={false}
+  equippedPassives={{ mira: 'kanna', lumina: 'suzu', murasame: 'zaphiel' }}
+/>
+
+火力重視の編成です。バトルが後半に進むほど火力が伸びやすく、終盤で押し切りを狙いやすいのが特徴です。
 
 ## 構成の選び方
 

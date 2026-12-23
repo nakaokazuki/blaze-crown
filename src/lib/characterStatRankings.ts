@@ -1,14 +1,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { load as loadYaml } from 'js-yaml';
+import { getCharacterLevelHp } from './characterLevelHp';
 import { formatProfileValue, type CharacterWikiEntry } from './characterWiki';
+
+const RANKING_CHARACTER_LEVEL = 30;
 
 export type CharacterStatRankRow = {
   rank: number;
   slug: string;
   name: string;
   roleType?: string;
-  /** Wiki 表示の主値（パッシブなし） */
+  /** キャラLv.30の主値（パッシブなし） */
   value: number;
   valueLabel: string;
   href: string;
@@ -43,6 +46,12 @@ function loadWikiCharacters(): CharacterWikiEntry[] {
   return data.characters;
 }
 
+function rankingHp(slug: string): number | null {
+  const rows = getCharacterLevelHp(slug);
+  const atLevel = rows?.find((row) => row.level === RANKING_CHARACTER_LEVEL);
+  return atLevel?.hp ?? null;
+}
+
 function buildRows(
   game: string,
   statKey: 'HP' | 'SPD',
@@ -53,7 +62,8 @@ function buildRows(
       const raw = entry.profile?.[statKey];
       if (raw == null) return null;
       const { main } = formatProfileValue(raw);
-      const value = parseNumeric(main);
+      const wikiValue = parseNumeric(main);
+      const value = statKey === 'HP' ? (rankingHp(entry.slug) ?? wikiValue) : wikiValue;
       if (value == null) return null;
       const meta = names.get(entry.slug);
       return {
@@ -61,7 +71,7 @@ function buildRows(
         name: meta?.name ?? entry.slug,
         roleType: meta?.roleType ?? entry.roleType,
         value,
-        valueLabel: main,
+        valueLabel: String(value),
         href: `/games/${game}/characters/${entry.slug}/`,
       };
     })
@@ -88,7 +98,7 @@ function assignRanks(
   });
 }
 
-/** Wiki 表示値（パッシブなし）の降順ランキング */
+/** キャラLv.30（パッシブなし）の降順ランキング */
 export function getCharacterStatRankings(
   game: string,
   statKey: 'HP' | 'SPD',
