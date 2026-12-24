@@ -4,7 +4,7 @@ game: blaze-crown
 category: tier-list
 tags: [beta, tier-list, ranking, character]
 publishedAt: 2026-12-14
-updatedAt: 2026-12-16T13:48:00+09:00
+updatedAt: 2026-12-24T10:18:00+09:00
 description: ブレイズクラウン（BLAZE CROWN）βテスト時点のキャラクターTier表。ランキングマッチ向けの参考整理（非公式）。バランス更新で順位は変わり得ます。
 showLead: false
 featured: false
@@ -13,6 +13,7 @@ listTopic: 攻略
 ---
 
 import CharacterTierListBoard from '../../../../src/components/guides/CharacterTierListBoard.astro';
+import CharacterFormationUsageRankGrid from '../../../../src/components/guides/CharacterFormationUsageRankGrid.astro';
 
 **ブレイズクラウン（BLAZE CROWN）** のキャラクターTier表はシーズン変更時のバランス調整のたびに変動します。
 
@@ -24,8 +25,8 @@ import CharacterTierListBoard from '../../../../src/components/guides/CharacterT
   game="blaze-crown"
   showUnassigned={false}
   assignments={{
-    S: ['murasame', 'lumina', 'ayame', 'lava', 'mira'],
-    A: ['fangtian', 'tsubaki', 'kanna', 'leonis', 'dan', 'suzu'],
+    S: ['murasame', 'ayame', 'mira', 'leonis', 'tsubaki'],
+    A: ['fangtian', 'kanna', 'dan', 'suzu', 'lumina', 'lava'],
     B: ['zaphiel', 'alfard', 'wesen', 'espada'],
     C: ['frei', 'kagetra', 'noel'],
   }}
@@ -38,6 +39,14 @@ import CharacterTierListBoard from '../../../../src/components/guides/CharacterT
 - **汎用性**：多くのデッキに採用されるか。主軸を問わず採用できるキャラほど高評価。
 - **実績**：現環境での採用率。採用しているプレイヤーの順位。
 - **調整の影響**：直近のバランス調整で強化されたのか、弱体化されたのか。弱体化後も採用され続けているキャラは、評価を据え置きにする。
+
+## 使用率TOP10
+
+<CharacterFormationUsageRankGrid game="blaze-crown" />
+
+### 使用率TOP10はどうやって決めてる？
+
+12月18日に公式で発表されたデータを用いています。1構成に3体なので合計すると300%になります。
 
 ## 育成優先度
 

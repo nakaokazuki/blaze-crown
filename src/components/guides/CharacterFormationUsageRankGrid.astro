@@ -1,0 +1,118 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { load as loadYaml } from 'js-yaml';
+import { loadCharacters } from '../../lib/characters';
+import { characterPath } from '../../lib/paths';
+
+export type FormationUsageRow = {
+  rank: number;
+  slug: string;
+  /** 編成率（%）。表示は小数1桁 */
+  rate: number;
+};
+
+interface Props {
+  game?: string;
+  /** 未指定時は content/games/{game}/data/formation-usage-top10.yaml を読む */
+  rows?: FormationUsageRow[];
+  class?: string;
+}
+
+const focusFile = path.join(
+  process.cwd(),
+  'content/games/blaze-crown/data/hp-rank-portrait-focus.yaml',
+);
+const portraitFocus: Record<string, string> = fs.existsSync(focusFile)
+  ? (loadYaml(fs.readFileSync(focusFile, 'utf-8')).focus ?? {})
+  : {};
+
+function hpRankPortraitSrc(game: string, slug: string): string {
+  const rel = `public/games/${game}/characters/${slug}/hp-rank-portrait.png`;
+  if (fs.existsSync(path.join(process.cwd(), rel))) {
+    return `/games/${game}/characters/${slug}/hp-rank-portrait.png`;
+  }
+  return `/games/${game}/characters/${slug}/cutin.png`;
+}
+
+type RankTone = 's' | 'a' | 'c';
+
+function rankTone(rank: number): RankTone {
+  if (rank === 1) return 's';
+  if (rank === 2) return 'a';
+  return 'c';
+}
+
+function formatRate(rate: number): string {
+  return `${rate.toFixed(1)}%`;
+}
+
+const { game = 'blaze-crown', rows: rowsProp, class: className = '' } = Astro.props;
+
+const defaultDataFile = path.join(
+  process.cwd(),
+  `content/games/${game}/data/formation-usage-top10.yaml`,
+);
+let rows: FormationUsageRow[] = rowsProp ?? [];
+if (!rows.length && fs.existsSync(defaultDataFile)) {
+  const parsed = loadYaml(fs.readFileSync(defaultDataFile, 'utf-8')) as {
+    rows?: FormationUsageRow[];
+  };
+  rows = parsed.rows ?? [];
+}
+
+const characters = loadCharacters(game);
+const characterBySlug = new Map(characters.map((c) => [c.slug, c]));
+const maxRate = rows.reduce((max, row) => Math.max(max, row.rate), 0);
+---
+
+<ol
+  class:list={['wiki-hp-rank-list', 'not-prose', className]}
+  aria-label="キャラ別編成ランキング（使用率TOP10）"
+>
+  {
+    rows.map((row) => {
+      const character = characterBySlug.get(row.slug);
+      if (!character?.published) return null;
+      const tone = rankTone(row.rank);
+      const href = characterPath(game, character.slug);
+      const portraitSrc = hpRankPortraitSrc(game, character.slug);
+      const objectPosition = portraitFocus[character.slug] ?? '72% 46%';
+      const barPct = maxRate > 0 ? (row.rate / maxRate) * 100 : 0;
+      return (
+        <li class:list={['wiki-hp-rank-item', `wiki-hp-rank-item--${tone}`]}>
+          <a href={href} class="wiki-hp-rank-row">
+            <span class="wiki-hp-rank-badge" aria-label={`${row.rank}位`}>
+              <span class="wiki-hp-rank-badge-num">
+                {row.rank}
+                <span class="wiki-hp-rank-badge-suffix" aria-hidden="true">位</span>
+              </span>
+            </span>
+            <span class="wiki-hp-rank-name">{character.name}</span>
+            <span class="wiki-hp-rank-portrait">
+              <img
+                src={portraitSrc}
+                alt=""
+                width={1000}
+                height={450}
+                class="wiki-hp-rank-portrait-img"
+                style={`object-position: ${objectPosition}`}
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+            <span class="wiki-hp-rank-stat">
+              <span class="wiki-hp-rank-stat-head">
+                <span class="wiki-hp-rank-stat-label">編成率</span>
+                <span class="wiki-hp-rank-stat-value">{formatRate(row.rate)}</span>
+              </span>
+              <span class="wiki-hp-rank-stat-meter" aria-hidden="true">
+                <span class="wiki-hp-rank-stat-bar" style={`width: ${barPct}%`} />
+              </span>
+            </span>
+          </a>
+        </li>
+      );
+    })
+  }
+</ol>

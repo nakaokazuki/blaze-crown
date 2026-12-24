@@ -1,0 +1,121 @@
+---
+import { loadCharacters } from '../../lib/characters';
+import {
+  getCharacterDeckPortraitSrc,
+  getCharacterPassivePortraitSrc,
+} from '../../lib/characterDeckPortraits';
+import { characterPath } from '../../lib/paths';
+
+interface Props {
+  from: string;
+  to: string;
+  /** 左キャラに表示するカスタムパッシブ（キャラ slug） */
+  fromEquippedPassive?: string;
+  /** 右キャラに表示するカスタムパッシブ（キャラ slug） */
+  toEquippedPassive?: string;
+  game?: string;
+}
+
+const { from, to, fromEquippedPassive, toEquippedPassive, game = 'blaze-crown' } = Astro.props;
+const bySlug = new Map(loadCharacters(game).map((c) => [c.slug, c]));
+const fromChar = bySlug.get(from);
+const toChar = bySlug.get(to);
+const fromSrc = fromChar?.published ? getCharacterDeckPortraitSrc(game, from) : undefined;
+const toSrc = toChar?.published ? getCharacterDeckPortraitSrc(game, to) : undefined;
+const fromHref = fromChar?.published ? characterPath(game, from) : undefined;
+const toHref = toChar?.published ? characterPath(game, to) : undefined;
+const ariaLabel =
+  fromChar && toChar ? `${fromChar.name}から${toChar.name}への代用` : undefined;
+
+function passiveImg(passiveSlug: string | undefined) {
+  if (!passiveSlug) return { src: undefined, owner: undefined };
+  const owner = bySlug.get(passiveSlug);
+  const src = getCharacterPassivePortraitSrc(game, passiveSlug);
+  return { src, owner };
+}
+
+const fromPassive = passiveImg(fromEquippedPassive);
+const toPassive = passiveImg(toEquippedPassive);
+---
+
+{
+  fromChar && toChar && fromSrc && toSrc && fromHref && toHref && (
+    <div class="wiki-deck-substitute not-prose">
+      <div class="wiki-deck-substitute-row" role="img" aria-label={ariaLabel}>
+        <div
+          class:list={[
+            'wiki-deck-substitute-cell wiki-formation-cell wiki-formation-cell--filled wiki-formation-cell--deck-portrait',
+            fromPassive.src && 'wiki-formation-cell--has-passive',
+          ]}
+        >
+          <a href={fromHref} class="wiki-formation-cell-portrait-link">
+            <img
+              src={fromSrc}
+              alt=""
+              width={192}
+              height={192}
+              class="wiki-formation-cell-img wiki-formation-cell-img--deck"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          {
+            fromPassive.src ? (
+              <img
+                src={fromPassive.src}
+                alt={
+                  fromPassive.owner?.name
+                    ? `${fromPassive.owner.name}のパッシブ`
+                    : 'カスタムパッシブ'
+                }
+                width={48}
+                height={48}
+                class="wiki-formation-cell-passive"
+                loading="lazy"
+                decoding="async"
+              />
+            ) : null
+          }
+        </div>
+        <span class="wiki-deck-substitute-arrow" aria-hidden="true">
+          →
+        </span>
+        <div
+          class:list={[
+            'wiki-deck-substitute-cell wiki-formation-cell wiki-formation-cell--filled wiki-formation-cell--deck-portrait',
+            toPassive.src && 'wiki-formation-cell--has-passive',
+          ]}
+        >
+          <a href={toHref} class="wiki-formation-cell-portrait-link">
+            <img
+              src={toSrc}
+              alt=""
+              width={192}
+              height={192}
+              class="wiki-formation-cell-img wiki-formation-cell-img--deck"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          {
+            toPassive.src ? (
+              <img
+                src={toPassive.src}
+                alt={
+                  toPassive.owner?.name
+                    ? `${toPassive.owner.name}のパッシブ`
+                    : 'カスタムパッシブ'
+                }
+                width={48}
+                height={48}
+                class="wiki-formation-cell-passive"
+                loading="lazy"
+                decoding="async"
+              />
+            ) : null
+          }
+        </div>
+      </div>
+    </div>
+  )
+}

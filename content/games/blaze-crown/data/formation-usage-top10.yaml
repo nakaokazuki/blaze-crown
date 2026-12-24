@@ -1,0 +1,31 @@
+rows:
+  - rank: 1
+    slug: murasame
+    rate: 46.0
+  - rank: 2
+    slug: tsubaki
+    rate: 37.5
+  - rank: 2
+    slug: leonis
+    rate: 37.5
+  - rank: 4
+    slug: mira
+    rate: 30.0
+  - rank: 5
+    slug: noel
+    rate: 23.0
+  - rank: 6
+    slug: lava
+    rate: 17.0
+  - rank: 7
+    slug: dan
+    rate: 16.0
+  - rank: 8
+    slug: espada
+    rate: 15.0
+  - rank: 9
+    slug: lumina
+    rate: 13.5
+  - rank: 10
+    slug: kagetra
+    rate: 12.0

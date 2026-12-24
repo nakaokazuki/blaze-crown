@@ -1,0 +1,48 @@
+---
+import CharacterPortrait from '../characters/CharacterPortrait.astro';
+import CharacterSkillEffect from '../characters/CharacterSkillEffect.astro';
+import { loadCharacterSkillLevels } from '../../lib/characterSkillLevels';
+import { getSkillImageSrc } from '../../lib/characterSkillImage';
+
+interface Props {
+  /** characters.yaml の slug */
+  character: string;
+  skillName: string;
+  /** 比較するスキルレベル（既定: 1 と 2） */
+  levels?: [number, number];
+}
+
+const { character, skillName, levels = [1, 2] } = Astro.props;
+const levelData = loadCharacterSkillLevels(character);
+const skillEntry = levelData?.skills.find((s) => s.name === skillName);
+const lines = skillEntry?.lines;
+const skillImageSrc = getSkillImageSrc(skillName);
+const [levelA, levelB] = levels;
+---
+
+{
+  lines && (
+    <div class="wiki-guide-skill-level-compare not-prose">
+      <div class="wiki-guide-skill-level-compare-head">
+        <CharacterPortrait
+          name={skillName}
+          imageSrc={skillImageSrc}
+          class="wiki-char-skill-card-portrait"
+          imgWidth={72}
+          imgHeight={96}
+        />
+        <p class="wiki-guide-skill-level-compare-skill-name">{skillName}</p>
+      </div>
+      <div class="wiki-guide-skill-level-compare-effects">
+        <div class="wiki-guide-skill-level-compare-effect-box">
+          <span class="wiki-guide-skill-level-compare-lv">スキルLv.{levelA}</span>
+          <CharacterSkillEffect lines={lines} group="skill" level={levelA} />
+        </div>
+        <div class="wiki-guide-skill-level-compare-effect-box">
+          <span class="wiki-guide-skill-level-compare-lv">スキルLv.{levelB}</span>
+          <CharacterSkillEffect lines={lines} group="skill" level={levelB} />
+        </div>
+      </div>
+    </div>
+  )
+}

@@ -4,7 +4,7 @@ game: blaze-crown
 category: guide
 tags: [deck, ranking, composition, meta]
 publishedAt: 2026-12-17
-updatedAt: 2026-12-23T19:05:00+09:00
+updatedAt: 2026-12-24T10:13:00+09:00
 description: ブレイズクラウン（BLAZE CROWN）のランキングマッチ向け最強構成ランキング（非公式）。バランス調整で順位は変わり得ます。
 showLead: false
 featured: false
@@ -13,24 +13,21 @@ listTopic: 攻略
 ---
 
 import GuideStarterCharacterCards from '../../../../src/components/guides/GuideStarterCharacterCards.astro';
+import CharacterDeckSubstitute from '../../../../src/components/guides/CharacterDeckSubstitute.astro';
+import GuideSkillLevelCompare from '../../../../src/components/guides/GuideSkillLevelCompare.astro';
 import SkillLink from '../../../../src/components/guides/SkillLink.astro';
 import { deckFormationMiddleRow } from '../../../../src/lib/formationGrid';
 
 **ブレイズクラウン（BLAZE CROWN）** のランキングマッチで強い編成は、シーズンやバランス調整のたびに変わります。
 
-この記事では、現環境の使用感と[キャラTier表](/games/blaze-crown/guides/character-tier-list/)を踏まえた**非公式の構成ランキング**をまとめています。絶対の正解ではなく、編成を決めるときの参考にしてください。
+この記事では、現環境の使用感と[キャラTier表](/games/blaze-crown/guides/character-tier-list/)を踏まえた構成ランキングをまとめています。編成を決めるときの参考にしてください。
 
-## 構成ランキングの見方
+## 最強構成ランキング
 
-評価の軸は次のとおりです。
+### 構成ランキングの評価軸
 
 - **勝率の安定感**：連勝を伸ばしやすいか
 - **汎用性**：相手の編成に左右されすぎないか
-- **育成しやすさ**：序盤から組みやすいか、高レア頼みすぎないか
-
-配置例は一例です。実際の立ち回りに合わせて前後左右を調整してください。
-
-## 最強構成ランキング
 
 ### 1位｜ムラサメ・レオニス・カンナ
 
@@ -62,6 +59,17 @@ import { deckFormationMiddleRow } from '../../../../src/lib/formationGrid';
 ##### 相手がバラ配置の場合
 
 バラ編成ならムラサメがスペシャルを解放するまで回復させつつ、この構成にとって苦手なキャラを<SkillLink char="murasame" name="鬼神乱舞" />で倒します。
+
+### 代用キャラ
+
+<CharacterDeckSubstitute
+  from="kanna"
+  to="tsubaki"
+  fromEquippedPassive="mira"
+  toEquippedPassive="lumina"
+/>
+
+より火力の高い構成になる。回復スキルが減るのでムラサメのSP発動の難易度が上がる。
 
 ### 2位｜ミラ・ルミナ・ムラサメ
 
@@ -113,14 +121,34 @@ import { deckFormationMiddleRow } from '../../../../src/lib/formationGrid';
   equippedPassives={{ dan: 'zaphiel', mira: 'suzu', tsubaki: 'murasame' }}
 />
 
+バランス重視の構成。スピード、防御、火力の全てが揃っているバランスの取れた構成です。
+
+#### 強いポイント
+
+スピードが高く相手が動き切る前に倒せる点が強みです。特にツバキとミラはスピードと火力を持ち合わせているため、高火力で上から叩くことができます。
+
+#### 弱いポイント
+
+ツバキとミラのHPが低い点が弱みです。ダンのシールドスキルで弱みを補っていますが、シールドスキルの発動タイミングが噛み合わないと倒されやすくなってしまいます。
+
+#### 使い方のコツ
+
+##### スキルをセットしてるキャラを狙う
+
+スピードの強みを活かし、スキルを多くセットしているキャラを発動前に倒し切ることで有利に戦うことができます。
+
+##### タイミングを読んでシールドスキルを発動する
+
+シールドスキルは相手が攻撃スキルを発動しないターンに使ってしまうと意味がありません。特に<SkillLink char="dan" name="マグネットアーマー" />と<SkillLink char="dan" name="ガーディアンドーム" />はミラへの単体攻撃を防げるため発動するタイミングが勝敗を大きく分けます。
+
 ## 構成の選び方
 
-1. まず[キャラTier表](/games/blaze-crown/guides/character-tier-list/)で育てやすいキャラを確認する  
-2. 自分の手持ちで組める上位構成に寄せる  
-3. 同じ編成で連戦し、立ち回りを固める  
+手持ちキャラのうち、スキルカードレベルとスペシャルスキルレベルが上がっているキャラを中心に組むことが重要です。
 
-トロフィー効率は連勝が大きく影響します。強い構成を一つ決めて使い続ける方が、ランキングは伸びやすいです。くわしくは[トロフィーの入手方法](/games/blaze-crown/guides/beta-ranking-first-place-retrospective/)も参照してください。
+キャラレベルを上げても伸びるのは主にHPと固有パッシブで、火力そのものはスキルレベルに依存します。そのため、キャラレベルだけ高くスキルレベルとスペシャルレベルが低いままだと火力不足で負けやすくなります。
 
-## まとめ
+### スキルレベルが1つ違うと
 
-このランキングは非公式の参考です。パッチや環境の変化で評価は変わり得ます。自分の得意な立ち回りと手持ちキャラに合う構成を優先し、必要ならこの記事も随時更新していきます。
+<GuideSkillLevelCompare character="lumina" skillName="スラッシュカッター" />
+
+スラッシュカッターの場合、1レベル上げると火力が約1.2倍になります。上昇率はスキルによりますが、この差はかなり大きいです。

@@ -14,7 +14,6 @@ import LastUpdated from '../../../../components/article/LastUpdated.astro';
 import GuideArticleThumbnail from '../../../../components/article/GuideArticleThumbnail.astro';
 import { buildCharacterPageToc } from '../../../../lib/characterPageToc';
 import { getCharacterPageIntro } from '../../../../lib/characterPageIntro';
-import { WIKI_BRAND_TITLE } from '../../../../lib/constants';
 
 export async function getStaticPaths() {
   const game = 'blaze-crown';
@@ -42,9 +41,7 @@ const metaDescription =
   wiki?.lead ?? `${character.name}のタイプ・向け・スキル情報（非公式・公式Wikiより）`;
 const tocItems = buildCharacterPageToc(character.name, wiki, character.slug);
 const pageUpdatedAt = getCharacterPageUpdatedAt(character, wiki?.syncedAt);
-const pageIntro =
-  getCharacterPageIntro(character.slug) ??
-  `${WIKI_BRAND_TITLE}の${character.name}の評価と性能です。${character.name}の基本情報と実際にプレイして分かった情報をまとめています。最新情報は随時更新していきます。`;
+const pageIntro = getCharacterPageIntro(character.slug);
 ---
 
 <GameHubLayout title={pageTitle} description={metaDescription}>
@@ -63,10 +60,11 @@ const pageIntro =
           slug={`character-${character.slug}`}
           title={pageTitle}
         />
-        <p class="lead wiki-char-page-intro">{pageIntro}</p>
       </header>
 
       <WikiInPageToc items={tocItems} />
+
+      {pageIntro && <p class="lead wiki-char-page-intro">{pageIntro}</p>}
 
       <CharacterBasicInfoSection character={character} wiki={wiki} />
 
