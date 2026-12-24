@@ -4,44 +4,95 @@ game: blaze-crown
 category: guide
 tags: [beginner, guide, growth, farming]
 publishedAt: 2026-12-04
-updatedAt: 2026-12-14T18:04:00+09:00
-description: ブレイズクラウン（BLAZE CROWN）の序盤で優先すべき行動を3つに整理。配置・アリーナ・育成の順と、倒す順番・エナジー管理・スペシャル条件などのバトルのコツを非公式にまとめ。
+updatedAt: 2026-12-24T19:55:00+09:00
+description: ブレイズクラウン（BLAZE CROWN）の序盤で優先すべき行動を3つに整理。ミッション・シーズンパス、クラウンロード、育成の順と、倒す順番・エナジー管理・スペシャル条件などのバトルのコツを非公式にまとめ。
 showLead: false
 featured: false
-related: [beta-test-guide, bronze-orb-acquisition-guide, skill-card-special-growth-guide]
+related: [billing-recommendations, beta-test-guide, bronze-orb-acquisition-guide, skill-card-special-growth-guide]
 listTopic: 攻略
 ---
 
-import GuideStarterCharacterCards from '../../../../src/components/guides/GuideStarterCharacterCards.astro';
 import GuideSkillExampleCards from '../../../../src/components/guides/GuideSkillExampleCards.astro';
 
 **BLAZE CROWN**ではキャラやスキルカード、スペシャルの育成が重要です。育成に必要となるアイテムは手に入りにくいものもあり、序盤の育成には注意が必要です。この記事では初心者に向けた気をつけること、やるべきことをまとめます。
 
 <h2 id="beginner-priority-do">最初にやるべきこと</h2>
 
-<h3 id="beginner-step-roster">1. キャラの配置</h3>
+<h3 id="beginner-step-season-pass">1. ミッション・シーズンパスを進める</h3>
 
-最初のバトルで使用できるデッキは決まっています。どの配置にしたらいいか迷う人は、公式でも紹介されている配置がおすすめです。
+ミッションを進めるとEXP（経験値）やアイテムを入手できます。
 
-<GuideStarterCharacterCards
-  slugs={['dan', 'lumina', 'frei']}
-  formation={[
-    [null, null, 'dan'],
-    [null, 'lumina', 'frei'],
-    [null, null, null],
-  ]}
-/>
+<figure class="wiki-proof-figure not-prose">
+  <img
+    class="wiki-proof-shot"
+    src="/games/blaze-crown/guides/beginner-early-priority-three/mission.jpg"
+    alt="ミッション画面。デイリー・ウィークリー・シーズンなどの課題をクリアするとEXPなどの報酬がもらえる"
+    width="1882"
+    height="870"
+    loading="lazy"
+    decoding="async"
+  />
+</figure>
 
-<h3 id="beginner-step-arena">2. アリーナでバトル</h3>
+得た経験値でシーズンパスが進み、ゴールドやオーブなどの報酬がもらえます。
 
-実際にバトルすることによって、自分に合ってるキャラや好きなキャラが見つかってきます。どんどんプレイしていきましょう！
+<figure class="wiki-proof-figure not-prose">
+  <img
+    class="wiki-proof-shot"
+    src="/games/blaze-crown/guides/beginner-early-priority-three/season-pass.jpg"
+    alt="シーズンパス画面。レベルに応じてゴールド・オーブ・クラウンなどの報酬を受け取れる"
+    width="1882"
+    height="870"
+    loading="lazy"
+    decoding="async"
+  />
+</figure>
 
-また、アリーナでバトルすることによって、育成に必要な**コイン**・**オーブ**を入手することができます。
+シーズンパスはシーズン終了とともに切り替わります。特にオーブは貴重なので、シーズン中にしっかり進めておきましょう。
+
+<h3 id="beginner-step-crown-road">2. クラウンロードを進める</h3>
+
+クラウンロードを進めると、未所持のキャラを解放できます。
+
+<figure class="wiki-proof-figure not-prose">
+  <img
+    class="wiki-proof-shot"
+    src="/games/blaze-crown/guides/beginner-early-priority-three/crown-road.jpg"
+    alt="クラウンロード画面。クラウンを集めるとキャラやスペシャルなどの報酬が順に解放される"
+    width="1882"
+    height="870"
+    loading="lazy"
+    decoding="async"
+  />
+</figure>
+
+シーズンパスや遠征などで入手できるクラウンを集めて進められます。キャラを多く揃えておくことは、ランキング上位を狙ううえでも重要です。序盤から意識して進めましょう。
 
 <h3 id="beginner-step-growth">3. キャラ、スキルカード、スペシャルの育成</h3>
 
-バトルで勝利するには、**キャラ**・**スキルカード**・**スペシャル**の育成が重要です。
-まずはバトルへの影響が大きいキャラのレベルを上げることをお勧めします。
+シーズンパスや遠征などで得たゴールドやオーブを使って、キャラを育成しましょう。
+
+オーブは特に貴重なため、これから使う構成が決まっていない段階でレベルを上げすぎるのはリスクがあります。序盤はカスタムパッシブが解放されるLv.10までにとどめ、編成が固まってからさらにレベルを上げるのがおすすめです。
+
+スキルカードとスペシャルは、序盤の育成に必要なアイテムが比較的少ないため、できるだけレベルを上げて問題ありません。
+
+<h3 id="beginner-step-expedition">遠征を忘れない</h3>
+
+遠征では、30分ごとに1つずつ報酬を入手できます。最大12時間分まで貯められるため、いっぱいになる前に受け取りましょう。
+
+<figure class="wiki-proof-figure not-prose">
+  <img
+    class="wiki-proof-shot"
+    src="/games/blaze-crown/guides/beginner-early-priority-three/expedition.jpg"
+    alt="遠征報酬画面。遠征時間・次の報酬までの時間・たまっている報酬（最大24）と受け取るボタンが表示されている"
+    width="1882"
+    height="870"
+    loading="lazy"
+    decoding="async"
+  />
+</figure>
+
+ゴールドやオーブ、クラウンなど貴重なアイテムが手に入るので、**12時間に1度は**報酬を受け取る習慣をつけておくと効率的です。
 
 <h2 id="beginner-battle-tips">バトルのコツ</h2>
 
@@ -112,3 +163,31 @@ import GuideSkillExampleCards from '../../../../src/components/guides/GuideSkill
 <h3 id="beginner-battle-special">スペシャルの条件を意識する</h3>
 
 キャラによってスペシャル解放の条件が異なります。スペシャルは非常に強力なため、相手のスペシャルを解放しないで立ち回りつつ、自分のスペシャルを解放することが重要です。
+
+<h2 id="beginner-billing">課金をするなら</h2>
+
+初心者がまず課金するなら、**シーズンパス**がおすすめです。1,600円で購入すると有料枠（上段）が開放され、シーズンパスを進めるたびに無料枠と有料枠の両方から報酬を受け取れます。
+
+<figure class="wiki-proof-figure not-prose">
+  <img
+    class="wiki-proof-shot"
+    src="/games/blaze-crown/guides/character-acquisition-guide/premium-pass.jpg"
+    alt="有料シーズンパスの購入画面。1,600円でスズ解放ほか、ミッション報酬としてクラウン・ゴールド・オーブ・宝箱などが追加される内容の一覧"
+    width="1080"
+    height="690"
+    loading="lazy"
+    decoding="async"
+  />
+</figure>
+
+※12月24日のアップデートで、報酬に90,000ゴールドが追加されました。
+
+有料シーズンパスで得られるアイテムは、他の課金と比べてかなりお得で、序盤に役立つ内容が揃っています。課金するなら、まずはシーズンパスから検討してみてください。
+
+詳しくは次の記事を参照してください。
+
+<ul class="wiki-guide-links not-prose">
+  <li>
+    <a href="/games/blaze-crown/guides/billing-recommendations/">課金のおすすめ｜シーズンパスは買うべき？お得な買い方を見る</a>
+  </li>
+</ul>
