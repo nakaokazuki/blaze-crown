@@ -1,6 +1,12 @@
 ---
 import { getCharacterDifficulty } from '../../lib/characterDifficulty';
-import { getCharacterPlayTips } from '../../lib/characterPlayTips';
+import {
+  getCharacterPlayTips,
+  getCharacterPlayTipsAfterDeck,
+} from '../../lib/characterPlayTips';
+import { getCharacterDeckRecommendations } from '../../lib/characterDeckRecommendations';
+import CharacterRecommendedFormation from './CharacterRecommendedFormation.astro';
+import CharacterDeckGuideLink from './CharacterDeckGuideLink.astro';
 
 interface Props {
   game: string;
@@ -8,14 +14,17 @@ interface Props {
   characterName: string;
 }
 
-const { slug, characterName } = Astro.props;
+const { game, slug, characterName } = Astro.props;
 const evaluationHeading = `${characterName}の評価`;
 const difficulty = getCharacterDifficulty(slug);
 const playTips = getCharacterPlayTips(slug);
+const playTipsAfterDeck = getCharacterPlayTipsAfterDeck(slug);
+const recommendedDeck = getCharacterDeckRecommendations(slug)[0];
+const showEvaluation = Boolean(playTips || recommendedDeck || difficulty);
 ---
 
 {
-  playTips && (
+  showEvaluation && (
     <section id="section-evaluation" class="wiki-char-section wiki-char-wiki-full mt-8">
       <h2 class="section-title">{evaluationHeading}</h2>
 
@@ -26,10 +35,46 @@ const playTips = getCharacterPlayTips(slug);
         </div>
       )}
 
-      <section id="section-tips" class:list={['wiki-char-eval-block', difficulty ? 'mt-6' : 'mt-4']}>
-        <h3 class="section-title">使い方のコツ</h3>
-        <div class="wiki-char-play-tips" set:html={playTips} />
-      </section>
+      {
+        (playTips || recommendedDeck) && (
+          <section
+            id="section-tips"
+            class:list={['wiki-char-eval-block', difficulty ? 'mt-6' : 'mt-4']}
+          >
+            {
+              playTips && (
+                <>
+                  <h3 class="section-title">使い方のコツ</h3>
+                  <div class="wiki-char-play-tips" set:html={playTips} />
+                </>
+              )
+            }
+            {
+              recommendedDeck && (
+                <CharacterRecommendedFormation game={game} deck={recommendedDeck} />
+              )
+            }
+            {
+              recommendedDeck &&
+                (playTipsAfterDeck ? (
+                  <div
+                    class="wiki-char-play-tips wiki-char-play-tips--after-deck"
+                    set:html={playTipsAfterDeck}
+                  />
+                ) : (
+                  <div class="wiki-char-play-tips wiki-char-play-tips--after-deck">
+                    <h4>{characterName}の立ち回り方</h4>
+                  </div>
+                ))
+            }
+            {
+              recommendedDeck && (
+                <CharacterDeckGuideLink game={game} deck={recommendedDeck} />
+              )
+            }
+          </section>
+        )
+      }
     </section>
   )
 }

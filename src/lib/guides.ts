@@ -41,7 +41,7 @@ function toListItem(g: Awaited<ReturnType<typeof getCollection<'guides'>>>[numbe
 }
 
 function characterToListItem(game: string, c: Character): GuideListItem {
-  const title = `${c.name}の評価と性能`;
+  const title = `${c.name}の性能と評価`;
   const publishedAt = new Date(c.availableFrom);
   return {
     slug: `character-${c.slug}`,

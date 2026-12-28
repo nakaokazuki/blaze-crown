@@ -225,7 +225,7 @@
     @apply font-bold text-[var(--g8-text)];
   }
 
-  .article-prose ul.wiki-guide-links {
+  ul.wiki-guide-links {
     display: grid;
     gap: 8px;
     margin: 10px 0 16px;
@@ -233,16 +233,16 @@
     list-style: none;
   }
 
-  .article-prose ul.wiki-guide-links > li {
+  ul.wiki-guide-links > li {
     margin: 0;
     padding: 0;
   }
 
-  .article-prose ul.wiki-guide-links > li::marker {
+  ul.wiki-guide-links > li::marker {
     content: none;
   }
 
-  .article-prose ul.wiki-guide-links a {
+  ul.wiki-guide-links a {
     display: block;
     padding: 12px 14px;
     border: 1px solid #2a6ea8;
@@ -256,7 +256,7 @@
     text-decoration: none;
   }
 
-  .article-prose ul.wiki-guide-links a:hover {
+  ul.wiki-guide-links a:hover {
     background: #f4f9fc;
     color: #0f4f8a;
     text-decoration: none;
@@ -1060,8 +1060,18 @@
   }
 
   .wiki-char-play-tips > p + p,
-  .wiki-char-play-tips > p + ul {
+  .wiki-char-play-tips > p + ul,
+  .wiki-char-play-tips > p + h4,
+  .wiki-char-play-tips > h4 + h4 {
     @apply mt-3;
+  }
+
+  .wiki-char-play-tips > h4 + p {
+    @apply mt-2;
+  }
+
+  .wiki-char-play-tips > h4:first-child {
+    @apply mt-0;
   }
 
   .wiki-char-play-tips ul {
@@ -1455,8 +1465,32 @@
     @apply m-0;
   }
 
-  .wiki-char-deck-rec-guide {
-    @apply m-0 mt-2 text-sm leading-relaxed text-[#555];
+  .wiki-char-deck-rec-guide-block {
+    @apply mt-2;
+  }
+
+  .wiki-char-deck-rec-guide-block .wiki-guide-links {
+    margin: 10px 0 0;
+  }
+
+  .wiki-char-play-tips + .wiki-char-deck-rec-heading {
+    @apply mt-6;
+  }
+
+  .wiki-char-deck-rec-heading + .wiki-char-deck-rec {
+    @apply mt-3;
+  }
+
+  .wiki-char-play-tips--after-deck {
+    @apply mt-6;
+  }
+
+  .wiki-char-play-tips--after-deck > h4:first-child {
+    @apply mt-0;
+  }
+
+  .wiki-char-play-tips--after-deck + .wiki-char-deck-rec-guide-block {
+    @apply mt-2;
   }
 
   .wiki-char-stats {

@@ -1,0 +1,30 @@
+---
+import {
+  getDeckGuideLinkButtonLabel,
+  STRONGEST_COMPOSITION_RANKING_GUIDE_SLUG,
+  type CharacterDeckRecommendation,
+} from '../../lib/characterDeckRecommendations';
+import { guidePath } from '../../lib/paths';
+
+interface Props {
+  game: string;
+  deck: CharacterDeckRecommendation;
+}
+
+const { game, deck } = Astro.props;
+
+const guideHref = `${guidePath(game, STRONGEST_COMPOSITION_RANKING_GUIDE_SLUG)}#${deck.guideHash}`;
+const linkLabel = getDeckGuideLinkButtonLabel(deck);
+---
+
+{
+  linkLabel && (
+    <div class="wiki-char-deck-rec-guide-block not-prose">
+      <ul class="wiki-guide-links">
+        <li>
+          <a href={guideHref}>{linkLabel}</a>
+        </li>
+      </ul>
+    </div>
+  )
+}

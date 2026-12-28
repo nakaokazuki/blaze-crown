@@ -1,0 +1,41 @@
+---
+import GuideStarterCharacterCards from '../guides/GuideStarterCharacterCards.astro';
+import type { CharacterDeckRecommendation } from '../../lib/characterDeckRecommendations';
+import type { BetaDeckFormationRows } from '../../lib/betaDeckTop5';
+
+interface Props {
+  game: string;
+  deck: CharacterDeckRecommendation;
+}
+
+const { game, deck } = Astro.props;
+
+function slugsFromFormation(rows: BetaDeckFormationRows): string[] {
+  const seen = new Set<string>();
+  const slugs: string[] = [];
+  for (const row of rows) {
+    for (const cell of row) {
+      if (cell && !seen.has(cell)) {
+        seen.add(cell);
+        slugs.push(cell);
+      }
+    }
+  }
+  return slugs;
+}
+
+const slugs = slugsFromFormation(deck.formation);
+---
+
+<h3 class="section-title wiki-char-deck-rec-heading">おすすめの編成</h3>
+<div class="wiki-char-deck-rec">
+  <GuideStarterCharacterCards
+    slugs={slugs}
+    formation={deck.formation}
+    labelsOnly={false}
+    portraitVariant="deck"
+    showChips={false}
+    equippedPassives={deck.equippedPassives}
+    game={game}
+  />
+</div>

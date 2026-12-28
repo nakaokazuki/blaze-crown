@@ -36,7 +36,7 @@ if (!character || !character.published) {
   return Astro.redirect(charactersHubPath(game!));
 }
 
-const pageTitle = `${character.name}の評価と性能`;
+const pageTitle = `${character.name}の性能と評価`;
 const wiki = loadCharacterWiki(slug!);
 const metaDescription =
   wiki?.lead ?? `${character.name}のタイプ・向け・スキル情報（非公式・公式Wikiより）`;

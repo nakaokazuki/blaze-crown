@@ -12,7 +12,7 @@ interface Props {
 }
 
 const { character, wiki } = Astro.props;
-const heading = `${character.name}の基本情報`;
+const heading = `${character.name}の性能`;
 /** 公式 lead / detail の一行紹介を出さない（ページ冒頭・役割などで代替） */
 const HIDE_LEAD_BLURB = new Set(['lumina', 'tsubaki']);
 const showLeadBlurb = !HIDE_LEAD_BLURB.has(character.slug);

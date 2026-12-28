@@ -67,6 +67,14 @@ const BY_SLUG: Record<string, CharacterDifficulty> = {
     level: '初心者向け',
     reason: 'クールタイムが少ないスキルが多く、スキルが使う順番が分かりやすいため。',
   },
+  kanna: {
+    level: '初心者向け',
+    reason: '回復対象の判断がしやすいため。',
+  },
+  wesen: {
+    level: '上級者向け',
+    reason: 'SPの解放とスキルの活かし方が難しいため。',
+  },
 };
 
 export function getCharacterDifficulty(slug: string): CharacterDifficulty | undefined {
