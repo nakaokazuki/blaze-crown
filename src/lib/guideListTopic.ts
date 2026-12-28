@@ -23,19 +23,13 @@ const SLUG_LIST_TOPIC: Partial<Record<string, SidebarListTopic>> = {
   'collaborators-recruitment': 'お知らせ',
   'past-trophy-ranking-seasons': '記録',
   'beta-ranking-first-place-retrospective': '入手方法',
-  'bronze-orb-acquisition-guide': '入手方法',
-  'silver-orb-acquisition-guide': '入手方法',
-  'gold-orb-acquisition-guide': '入手方法',
-  'rainbow-orb-acquisition-guide': '入手方法',
+  'growth-orb-acquisition-guide': '入手方法',
   'skill-card-special-growth-guide': '入手方法',
 };
 
 /** 入手方法ジャンル内の表示順（小さいほど上） */
 const ACQUISITION_SIDEBAR_ORDER: Record<string, number> = {
-  'rainbow-orb-acquisition-guide': 1,
-  'gold-orb-acquisition-guide': 2,
-  'silver-orb-acquisition-guide': 3,
-  'bronze-orb-acquisition-guide': 4,
+  'growth-orb-acquisition-guide': 1,
   'skill-card-special-growth-guide': 5,
   'beta-ranking-first-place-retrospective': 6,
 };

@@ -1,5 +1,6 @@
 ---
 import { loadCharacters } from '../../lib/characters';
+import { getCharacterAcquisitionSectionId } from '../../lib/guidePageToc';
 import { characterPath } from '../../lib/paths';
 
 interface Props {
@@ -12,17 +13,16 @@ type MethodItem = { slug: string; method: string; note?: string };
 
 const groups: { title: string; description: string; items: MethodItem[] }[] = [
   {
-    title: '初期保有',
-    description: 'ダンとルミナは、ゲーム開始時から持っています。',
+    title: '初期配布',
+    description: '',
     items: [
-      { slug: 'dan', method: '初期保有' },
-      { slug: 'lumina', method: '初期保有' },
+      { slug: 'dan', method: '初期配布' },
+      { slug: 'lumina', method: '初期配布' },
     ],
   },
   {
     title: 'クラウンロード',
-    description:
-      'クラウンを集めると、フレイからウェーゼンまでの11体が順番に仲間になります。一覧の数字は、キャラ本体が仲間になるときの必要数です。',
+    description: '',
     items: [
       { slug: 'frei', method: 'クラウン30' },
       { slug: 'tsubaki', method: 'クラウン80' },
@@ -38,23 +38,21 @@ const groups: { title: string; description: string; items: MethodItem[] }[] = [
     ],
   },
   {
-    title: 'パス',
-    description: 'スズは、シーズンパスのプレミアムパスを解放しないと入手できません。',
-    items: [{ slug: 'suzu', method: 'プレミアムパス' }],
-  },
-  {
     title: 'ミッション',
-    description:
-      '初心者ミッションをクリアすると、ミラが仲間になります。ラヴァは、ログイン2日目に受け取れます。',
+    description: '',
     items: [
       { slug: 'mira', method: '初心者ミッション' },
       { slug: 'lava', method: 'ログイン2日目' },
     ],
   },
   {
+    title: 'シーズンパス',
+    description: '',
+    items: [{ slug: 'suzu', method: 'プレミアムパス' }],
+  },
+  {
     title: '先行パック',
-    description:
-      'カンナとアヤメは、それぞれの新キャラ先行解放パックで、次のシーズンより前に仲間にできます。次のシーズンまで待てば、無料で手に入ります。',
+    description: '',
     items: [
       { slug: 'kanna', method: '先行解放パック' },
       { slug: 'ayame', method: '先行解放パック' },
@@ -84,8 +82,8 @@ const sections = groups
   {
     sections.map((section) => (
       <section class="wiki-char-acquire-section">
-        <h3>{section.title}</h3>
-        <p class="wiki-char-acquire-desc">{section.description}</p>
+        <h2 id={getCharacterAcquisitionSectionId(section.title)}>{section.title}</h2>
+        {section.description ? <p class="wiki-char-acquire-desc">{section.description}</p> : null}
         <ul class="wiki-char-acquire-grid" aria-label={section.title}>
           {section.cards.map(({ character, method, note }) => (
             <li>
@@ -111,11 +109,25 @@ const sections = groups
           ))}
         </ul>
         {
+          section.title === '初期配布' && (
+            <div class="wiki-pass-detail">
+              <h3>入手方法</h3>
+              <p class="wiki-char-acquire-desc">
+                チュートリアルをクリアすることで、ダンとルミナが配布されます。
+              </p>
+            </div>
+          )
+        }
+        {
           section.title === 'クラウンロード' && (
             <div class="wiki-pass-detail">
-              <h4>スペシャルは別で解放</h4>
+              <h3>入手方法</h3>
               <p class="wiki-char-acquire-desc">
-                クラウンロードでは、キャラ本体とは別にSPスキル×1が解放されます。キャラ本体とSPスキルは交互に並びます。ラヴァ本体はログイン2日目に受け取り、ラヴァのSPスキルはクラウン500で解放されます。
+                シーズンパスや遠征から入手できるクラウンを集めると、フレイからウェーゼンまでの11体が順番に仲間になります。一覧の数字は、キャラ本体が仲間になるときの必要数です。
+              </p>
+              <h3>スペシャルは別で解放</h3>
+              <p class="wiki-char-acquire-desc">
+                キャラ本体とは別にSPスキルを1枚入手することができます。SPスキルを1枚も入手していない状態だとSPスキルを使うことができず、かなり不利になるためSPスキルを入手したキャラを編成するようにしましょう。
               </p>
               <div class="wiki-table-scroll">
                 <table class="wiki-table wiki-recruit-table wiki-sp-unlock-table">
@@ -169,26 +181,36 @@ const sections = groups
                   </tbody>
                 </table>
               </div>
-              <p class="wiki-char-acquire-desc">
-                シーズン1のクラウン所持上限は2,400です。ザフィール、ホウテン、アルファルド、ウェーゼン、スズ、ミラ、カンナ、アヤメのSPスキルは、この上限までに並んでいません。
-              </p>
             </div>
           )
         }
         {
           section.title === 'クラウンロード' && (
             <div class="wiki-pass-detail">
-              <h4>ルビーでの先行解放</h4>
+              <h3>ルビーでの先行解放</h3>
               <p class="wiki-char-acquire-desc">
-                必要なクラウン数に届く前でも、ルビーで先に解放できます。キャラ本体はルビー300、SPスキル×1はルビー100です。
+                必要なクラウン数に届く前でも、ルビーで先に解放できます。
+              </p>
+              <p class="wiki-char-acquire-desc">
+                キャラ本体はルビー300、SPスキル×1はルビー100です。
+              </p>
+              <p class="wiki-char-acquire-desc">
+                しかし、クラウンロードは序盤にクリアすることができるためすぐに使いたいキャラがいない場合はここにルビーを使わないでいいと思います。
               </p>
             </div>
           )
         }
         {
-          section.title === 'パス' && (
+          section.title === 'シーズンパス' && (
             <div class="wiki-pass-detail">
-              <h4>シーズンパスの値段と内容</h4>
+              <h3>入手方法</h3>
+              <p class="wiki-char-acquire-desc">
+                シーズンパスのプレミアムパスを購入することで入手できます。
+              </p>
+              <p class="wiki-char-acquire-desc">
+                現状では無課金では入手できないキャラなので欲しい人は課金しましょう。
+              </p>
+              <h3>プレミアムパスの値段と内容</h3>
               <figure class="wiki-proof-figure">
                 <img
                   class="wiki-proof-shot"
@@ -204,9 +226,32 @@ const sections = groups
           )
         }
         {
+          section.title === 'ミッション' && (
+            <div class="wiki-pass-detail">
+              <h3>入手方法</h3>
+              <p class="wiki-char-acquire-desc">
+                初心者ミッションをクリアすると、ミラが仲間になります。
+              </p>
+              <p class="wiki-char-acquire-desc">
+                数は多いものの内容は簡単なものが多いためまずは初心者ミッションクリアを目指しましょう。
+              </p>
+              <p class="wiki-char-acquire-desc">
+                ラヴァは、ログインボーナスの2日目で受け取れます。
+              </p>
+            </div>
+          )
+        }
+        {
           section.title === '先行パック' && (
             <div class="wiki-pass-detail">
-              <h4>先行解放パックの値段と内容</h4>
+              <h3>入手方法</h3>
+              <p class="wiki-char-acquire-desc">
+                カンナとアヤメは、シーズン２より解放されるキャラですが、先行パックを購入することによって現シーズンから使用することができます。
+              </p>
+              <p class="wiki-char-acquire-desc">
+                現状では無課金では入手できないキャラなので欲しい人は課金しましょう。
+              </p>
+              <h3>先行解放パックの値段と内容</h3>
               <figure class="wiki-proof-figure">
                 <img
                   class="wiki-proof-shot"
@@ -239,14 +284,17 @@ const sections = groups
     margin-top: 0.75rem;
   }
 
-  .wiki-pass-detail h4 {
-    margin: 0 0 0.55rem;
-    padding: 0.1rem 0 0.28rem;
-    border-bottom: 1px solid #e0c48a;
-    color: #8a4f00;
-    font-size: 0.875rem;
-    font-weight: 700;
-    line-height: 1.4;
+  .wiki-pass-detail h3 {
+    margin-top: 0.75rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .wiki-pass-detail h3:first-child {
+    margin-top: 0;
+  }
+
+  .wiki-char-acquire-section:first-child h2 {
+    margin-top: 0;
   }
 
   .wiki-pass-offer {

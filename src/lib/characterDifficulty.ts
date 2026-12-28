@@ -35,6 +35,10 @@ const BY_SLUG: Record<string, CharacterDifficulty> = {
     level: '初心者向け',
     reason: '陣形無視のスキルが多く苦手な敵を優先的に処理できる。',
   },
+  mira: {
+    level: '中級者向け',
+    reason: 'ダメージ量が変化するスキルがあるため、倒し切れるか判断しにくい。',
+  },
   noel: {
     level: '中級者向け',
     reason: 'ホーリードームの高い回復が強みだが、開放条件がターン終了時エナジー6以上と難しい。',
@@ -71,9 +75,17 @@ const BY_SLUG: Record<string, CharacterDifficulty> = {
     level: '初心者向け',
     reason: '回復対象の判断がしやすいため。',
   },
+  lava: {
+    level: '中級者向け',
+    reason: 'クールタイムが長いスキルが多い。',
+  },
   wesen: {
     level: '上級者向け',
     reason: 'SPの解放とスキルの活かし方が難しいため。',
+  },
+  ayame: {
+    level: '中級者向け',
+    reason: 'スキルの発動の順番を考える必要がある。',
   },
 };
 

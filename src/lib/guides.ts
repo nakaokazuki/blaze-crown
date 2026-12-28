@@ -10,7 +10,7 @@ const POPULAR_RANK_HREFS = [
   '/',
   '/games/blaze-crown/guides/character-hp-spd-ranking/',
   '/games/blaze-crown/guides/beginner-early-priority-three/',
-  '/games/blaze-crown/guides/bronze-orb-acquisition-guide/',
+  '/games/blaze-crown/guides/growth-orb-acquisition-guide/',
   '/games/blaze-crown/guides/reroll-needed/',
   '/games/blaze-crown/guides/character-acquisition-guide/',
   '/games/blaze-crown/characters/ayame/',

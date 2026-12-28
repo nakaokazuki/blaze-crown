@@ -2579,7 +2579,8 @@
 
   .wiki-table.wiki-stat-passive-table td:first-child,
   .wiki-table.wiki-stat-passive-table th:first-child {
-    @apply w-[3.25rem] whitespace-nowrap px-1.5;
+    /* アイコン列＋見出し「パッシブ」が切れない幅（旧 3.25rem は不足） */
+    @apply w-[4.75rem] min-w-[4.75rem] max-w-[4.75rem] whitespace-nowrap px-1.5;
   }
 
   .wiki-table.wiki-stat-passive-table td:first-child {

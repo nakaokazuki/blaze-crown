@@ -8,6 +8,31 @@ type FoundHeading = {
   explicitId?: string;
 };
 
+/** 各キャラの入手方法 — CharacterAcquisitionGrid の h2 と対応 */
+const CHARACTER_ACQUISITION_SECTIONS: { label: string; id: string }[] = [
+  { label: '初期配布', id: 'char-get-initial' },
+  { label: 'クラウンロード', id: 'char-get-crown-road' },
+  { label: 'ミッション', id: 'char-get-mission' },
+  { label: 'シーズンパス', id: 'char-get-season-pass' },
+  { label: '先行パック', id: 'char-get-early-pack' },
+];
+
+export function getCharacterAcquisitionSectionId(title: string): string | undefined {
+  return CHARACTER_ACQUISITION_SECTIONS.find((section) => section.label === title)?.id;
+}
+
+/** 攻略 slug に応じた目次（コンポーネント内見出しを含む記事はここで拡張） */
+export function getGuideInPageToc(slug: string, body: string): InPageTocItem[] {
+  if (slug === 'character-acquisition-guide') {
+    const gridItems = CHARACTER_ACQUISITION_SECTIONS.map(({ label, id }) => ({
+      label,
+      href: `#${id}`,
+    }));
+    return [...gridItems, ...buildMdxPageToc(body)];
+  }
+  return buildMdxPageToc(body);
+}
+
 /** MDX 本文の h2 から、キャラページと同じ形式の目次を作る */
 export function buildMdxPageToc(body: string): InPageTocItem[] {
   const headings = collectHeadings(body);

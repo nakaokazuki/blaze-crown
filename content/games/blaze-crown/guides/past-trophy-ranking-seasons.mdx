@@ -4,7 +4,7 @@ game: blaze-crown
 category: guide
 tags: [beta, ranking, trophy, archive, season]
 publishedAt: 2026-12-03
-updatedAt: 2026-12-15T01:03:00+09:00
+updatedAt: 2026-12-28T16:50:00+09:00
 listTopic: 記録
 description: BLAZE CROWN（ブレイズクラウン）のトロフィーランキングをシーズン別に整理。シーズン0（βテスト）は1〜30位のプレイヤー名・トロフィー数を掲載した非公式アーカイブ。随時追記。
 showLead: false
@@ -12,7 +12,10 @@ featured: false
 related: [beta-test-guide]
 ---
 
+import GuideStarterCharacterCards from '../../../../src/components/guides/GuideStarterCharacterCards.astro';
+import SkillLink from '../../../../src/components/guides/SkillLink.astro';
 import SeasonTrophyArchive from '../../../../src/components/guides/SeasonTrophyArchive.astro';
+import { deckFormationMiddleRow } from '../../../../src/lib/formationGrid';
 
 **ブレイズクラウン（BLAZE CROWN）** の**トロフィーランキング**は、シーズン（ランキング期間）が終わるたびにトロフィー数が確定し、順位が記録されます。
 
@@ -27,3 +30,21 @@ import SeasonTrophyArchive from '../../../../src/components/guides/SeasonTrophyA
 ヒカルさんのYouTubeで運営のほずみさんが想定の7~8倍プレイされたと発言するほどのβテストは盛り上がりました。
 
 特に1~5位の順位争いが後半になるにつれて白熱しました。
+
+<h2 id="season0-top-deck">ランキング上位で使われていた構成</h2>
+
+<GuideStarterCharacterCards
+  slugs={['lumina', 'leonis', 'murasame']}
+  formation={deckFormationMiddleRow('lumina', 'leonis', 'murasame')}
+  labelsOnly={false}
+  portraitVariant="deck"
+  showChips={false}
+/>
+
+<h3 id="season0-top-deck-features">構成の特徴</h3>
+
+ルミナのパッシブである<SkillLink char="lumina" name="ラッキースター" kind="passive" />が「お互いがスペシャルスキルを引くたびにエナジー+1」という破格な性能だったため、高速でスキルを回せる構成になっていました。
+
+またレオニスの<SkillLink char="leonis" name="ロイヤルヒール" />の回復量がとても多かったためムラサメのSP解放がしやすい環境でした。
+
+ラッキースター、ロイヤルヒールともにSEASON1では下方修正されています。

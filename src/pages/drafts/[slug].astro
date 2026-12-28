@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { buildMdxPageToc } from '../../lib/guidePageToc';
+import { getGuideInPageToc } from '../../lib/guidePageToc';
 
 export async function getStaticPaths() {
   const drafts = await getCollection('draftGuides');
@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const inPageToc = buildMdxPageToc(entry.body ?? '');
+const inPageToc = getGuideInPageToc(entry.id, entry.body ?? '');
 ---
 
 <ArticleLayout

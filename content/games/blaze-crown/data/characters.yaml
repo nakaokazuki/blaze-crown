@@ -117,7 +117,7 @@ characters:
     roleType: 攻撃型
     availableFrom: 2026-12-09
     published: true
-    rating: 初心者向け
+    rating: 中級者向け
     detail: 炎の国アヴァロニアのパイレーツ。正式リリース後、初心者ミッションクリアで入手できる。
   - slug: kanna
     name: カンナ
