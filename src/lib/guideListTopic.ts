@@ -20,7 +20,6 @@ export const SIDEBAR_LIST_TOPICS: readonly SidebarListTopic[] = [
 
 /** frontmatter と併用（slug 確定時のフォールバック） */
 const SLUG_LIST_TOPIC: Partial<Record<string, SidebarListTopic>> = {
-  'collaborators-recruitment': 'お知らせ',
   'past-trophy-ranking-seasons': '記録',
   'beta-ranking-first-place-retrospective': '入手方法',
   'growth-orb-acquisition-guide': '入手方法',
