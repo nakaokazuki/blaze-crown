@@ -1,0 +1,83 @@
+---
+import { loadCharacterWiki } from '../../lib/characterWiki';
+import { loadCharacters } from '../../lib/characters';
+import { loadCharacterSkillLevels, skillLevelValue } from '../../lib/characterSkillLevels';
+import { getCharacterPassivePortraitSrc } from '../../lib/characterDeckPortraits';
+import { formatSkillEffectLines } from '../../lib/formatSkillEffect';
+import SkillLink from './SkillLink.astro';
+
+interface Props {
+  /** characters.yaml の slug */
+  char: string;
+  game?: string;
+  /** 効果文に使うパッシブLv（未指定時は Lv.5） */
+  passiveLevel?: number;
+}
+
+const { char, game = 'blaze-crown', passiveLevel = 5 } = Astro.props;
+
+const wiki = loadCharacterWiki(char);
+const characterName = loadCharacters(game).find((c) => c.slug === char)?.name ?? char;
+const levelData = loadCharacterSkillLevels(char);
+const passiveName = levelData?.passive?.name ?? wiki?.passive?.name ?? 'パッシブ';
+const passiveImg = getCharacterPassivePortraitSrc(game, char);
+const passiveLines = levelData?.passive?.lines;
+const fallbackLines = wiki?.passive?.description
+  ? formatSkillEffectLines(wiki.passive.description)
+  : [];
+---
+
+{
+  wiki && (
+    <div
+      class="wiki-char-profile-passive not-prose wiki-guide-character-passive"
+      aria-label={`${characterName}のパッシブ ${passiveName}`}
+    >
+      <div class="wiki-char-profile-passive-card">
+        {
+          passiveImg && (
+            <img
+              src={passiveImg}
+              alt={`${characterName}の固有パッシブ ${passiveName}`}
+              width={96}
+              height={96}
+              class="wiki-char-profile-passive-img"
+              loading="lazy"
+              decoding="async"
+            />
+          )
+        }
+        <div class="wiki-char-profile-passive-body">
+          <p class="wiki-char-profile-passive-name m-0">
+            {characterName}{' '}
+            <SkillLink char={char} name={passiveName} kind="passive" game={game} />
+          </p>
+          <div class="wiki-char-skill-effect wiki-char-profile-passive-effect">
+            {
+              passiveLines
+                ? passiveLines.map((line) => (
+                    <p class="m-0">
+                      {line.map((segment) =>
+                        'text' in segment ? (
+                          segment.text
+                        ) : (
+                          <span class="wiki-char-level-value">
+                            {skillLevelValue(segment.values, passiveLevel)}
+                          </span>
+                        ),
+                      )}
+                    </p>
+                  ))
+                : fallbackLines.map((line) => <p class="m-0">{line}</p>)
+            }
+          </div>
+          {passiveLines ? (
+            <p class="wiki-guide-character-passive-note">
+              ※表示はパッシブLv.{passiveLevel}の数値です。
+            </p>
+          ) : null}
+        </div>
+      </div>
+    </div>
+  )
+}

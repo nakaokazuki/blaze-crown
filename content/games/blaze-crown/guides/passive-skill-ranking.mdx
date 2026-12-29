@@ -1,0 +1,182 @@
+---
+title: パッシブランキング｜最強パッシブTier表・カスタム付け替えと相性
+game: blaze-crown
+category: guide
+tags: [character, passive, ranking, synergy]
+publishedAt: 2026-12-29
+updatedAt: 2026-12-29T13:10:00+09:00
+description: ブレイズクラウン（BLAZE CROWN）シーズン1向け。固有・カスタムパッシブのTier表、付け替えの決め方、キャラとの相性を非公式に整理。バランス更新で評価は変わり得ます。
+showLead: false
+featured: false
+related: [character-hp-spd-ranking, character-tier-list, growth-orb-acquisition-guide]
+listTopic: 攻略
+---
+
+import GuideCharacterPassive from '../../../../src/components/guides/GuideCharacterPassive.astro';
+import GuideInnatePassiveLevelTable from '../../../../src/components/guides/GuideInnatePassiveLevelTable.astro';
+import PassiveTierListBoard from '../../../../src/components/guides/PassiveTierListBoard.astro';
+import SkillLink from '../../../../src/components/guides/SkillLink.astro';
+
+キャラには、キャラごとに決まっている**固有パッシブ**と、自由に付け替えできる**カスタムパッシブ**の2種類があります。
+
+カスタムパッシブには、編成全体のシナジーを生むものや、特定のキャラと相性が良いものがあります。
+
+この記事では、パッシブの相性と評価について解説します。
+
+<h2 id="innate-and-custom-passive">固有パッシブとカスタムパッシブとは</h2>
+
+**固有パッシブ**とは、キャラごとに決まっているパッシブスキルです。キャラ**Lv.5**で解放され、パッシブLv1から効果が有効になります。
+
+キャラのレベルに応じて、固有パッシブのレベル（パッシブLv）も上がります。
+
+<GuideInnatePassiveLevelTable />
+
+**カスタムパッシブ**とは、他キャラの固有パッシブを自分のキャラに付け替えられる機能です。
+
+カスタムパッシブを付ける枠は、キャラ**Lv.10**で解放されます。
+
+<h3 id="custom-passive-how-to-choose">カスタムパッシブの決め方</h3>
+
+カスタムパッシブは付け替えが自由ですが、**パッシブLvはキャラLvに連動**して上がります。編成で借りるパッシブを早めに決めておくと、使わないパッシブ用にレベルを上げるムダを抑えられます。
+
+おすすめは、**そのパッシブの効果が乗りやすい役割・スキルか**を見極めて付け替えることです。
+
+<h2 id="passive-tier-list">パッシブTier表</h2>
+
+<PassiveTierListBoard
+  game="blaze-crown"
+  assignments={{
+    S: ['zaphiel', 'murasame', 'kanna', 'lumina', 'suzu'],
+    A: ['tsubaki', 'dan', 'leonis', 'mira', 'espada', 'alfard'],
+    B: ['ayame', 'kagetra', 'noel', 'frei', 'wesen'],
+    C: ['fangtian', 'lava'],
+  }}
+/>
+
+### パッシブTier表はどうやって決めてる？
+
+パッシブTier表は次の3つの軸で総合的に評価しています。
+
+- **汎用性**：多くのデッキに採用されるか。主軸を問わず採用できるキャラほど高評価。
+- **実績**：現環境での採用率。採用しているプレイヤーの順位。
+- **調整の影響**：直近のバランス調整で強化されたのか、弱体化されたのか。弱体化後も採用され続けているキャラは、評価を据え置きにする。
+
+※カスタム枠に「借りる」対象は各キャラの固有パッシブなので、上記は**そのパッシブが環境でどれだけ選ばれているか**を見たうえでの順位です（非公式）。
+
+<h2 id="passive-evaluation">各パッシブの評価</h2>
+
+<h3 id="versatile-custom-passives">汎用性の高いパッシブ</h3>
+
+<h4 id="ultra-versatile-passive">超汎用性が高い</h4>
+
+<GuideCharacterPassive char="lumina" />
+
+どのキャラと組み合わせても、無難に強いパッシブです。
+
+<h4 id="ultra-versatile-passive-2">超汎用性が高い②</h4>
+
+<GuideCharacterPassive char="suzu" />
+
+どのキャラと組み合わせても、活躍するパッシブです。
+
+<h4 id="tank-recommended-passive">壁役におすすめ</h4>
+
+<GuideCharacterPassive char="zaphiel" />
+
+壁役になるキャラは複数回攻撃を受けやすいため、2回目以降のダメージを軽減するザフィールの<SkillLink char="zaphiel" name="見切り" kind="passive" />と相性が良いです。
+
+<h4 id="finisher-recommended-passive">決め手になるキャラにおすすめ</h4>
+
+<GuideCharacterPassive char="tsubaki" />
+
+決め手になるキャラはミラー対決になった場合、SPD不足で負けてしまう場合が多いため、いちばんSPDを押し上げられるツバキの<SkillLink char="tsubaki" name="影走り" kind="passive" />と相性が良いです。
+
+<h4 id="sub-attacker-recommended-passive">サブアタッカーにおすすめ</h4>
+
+<GuideCharacterPassive char="murasame" />
+
+サブアタッカーは火力不足やSPD負けをしてしまう場合が多いため、2つとも強化できるムラサメの<SkillLink char="murasame" name="手数の極意" kind="passive" />と相性が良いです。
+
+<h4 id="late-game-survivor-recommended-passive">終盤に残るキャラにおすすめ</h4>
+
+<GuideCharacterPassive char="leonis" />
+
+9ターン目まで残るキャラとの相性が良いです。
+
+<h4 id="late-game-survivor-recommended-passive-2">終盤に残るキャラにおすすめ②</h4>
+
+<GuideCharacterPassive char="kanna" />
+
+回復量が残りエナジーに応じて変わるため、味方のHPをちょうど倒されにくいラインに調整したいキャラと相性が良いです。
+
+<h4 id="attack-special-recommended-passive">攻撃SP持ちにおすすめ</h4>
+
+<GuideCharacterPassive char="kagetra" />
+
+単体攻撃のスペシャルだとオーバーキルになり、高火力が無駄になることがあるため、全体攻撃のスペシャルを持つキャラと相性が良いです。
+
+<h3 id="synergy-passives">シナジーを生み出すパッシブ</h3>
+
+<h4 id="shield-skill-recommended-passive">シールドスキル持ちにおすすめ</h4>
+
+<GuideCharacterPassive char="dan" />
+
+シールドスキルの効果を最大限に発揮できます。
+
+<h4 id="heal-skill-recommended-passive">回復スキル持ちにおすすめ</h4>
+
+<GuideCharacterPassive char="mira" />
+
+自身に回復を行うスキルを持っているキャラと相性が良いです。
+
+<h4 id="comeback-recommended-passive">逆転狙いにおすすめ</h4>
+
+<GuideCharacterPassive char="frei" />
+
+高火力で一発逆転を狙うことができます。発動条件が厳しいため、効果を発揮せず倒されることも多いです。
+
+<h4 id="durability-composition-recommended-passive">耐久したい構成におすすめ</h4>
+
+<GuideCharacterPassive char="noel" />
+
+耐久することで火力が上がるキャラや、SP解放できるキャラと相性が良いです。
+
+<h3 id="character-specific-passives">特定のキャラで活躍するパッシブ</h3>
+
+<h4 id="leonis-recommended-passive">レオニスにおすすめ</h4>
+
+<GuideCharacterPassive char="espada" />
+
+状態異常を受けるとSP解放を阻害されてしまうレオニスと相性が良いです。
+
+<h4 id="summon-composition-recommended-passive">召喚構成におすすめ</h4>
+
+<GuideCharacterPassive char="alfard" />
+
+召喚がメインとなる構成で活躍します。
+
+<h4 id="slow-spd-recommended-passive">SPDが遅いキャラにおすすめ</h4>
+
+<GuideCharacterPassive char="ayame" />
+
+相手キャラが行動した後に行動するキャラと相性が良いです。
+
+<h3 id="hard-to-use-passives">現環境では使いにくいパッシブ</h3>
+
+<h4 id="no-freeze-skills">凍結スキルが存在しない</h4>
+
+<GuideCharacterPassive char="fangtian" />
+
+凍結を付与するスキルが存在しないため、パッシブを最大限に発揮できません。
+
+<h4 id="few-burn-skills">火傷スキルが少ない</h4>
+
+<GuideCharacterPassive char="lava" />
+
+火傷を付与するスキルが少ないため、活躍しにくいです。
+
+<h4 id="few-movement-skills">移動効果のあるスキルが少ない</h4>
+
+<GuideCharacterPassive char="wesen" />
+
+移動効果のあるスキルが<SkillLink char="wesen" name="ギガントアンカー" />のみのため、効果が出る状況がかなり限定的です。

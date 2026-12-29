@@ -1,0 +1,61 @@
+---
+import { loadCharacters } from '../../lib/characters';
+import PassiveTierChip from './PassiveTierChip.astro';
+
+type TierId = 'S' | 'A' | 'B' | 'C';
+
+interface Props {
+  game?: string;
+  assignments: Partial<Record<TierId, string[]>>;
+}
+
+const TIER_ORDER: TierId[] = ['S', 'A', 'B', 'C'];
+
+const TIER_LABEL: Record<TierId, { main: string; sub: string }> = {
+  S: { main: 'SS', sub: 'Tier1' },
+  A: { main: 'A', sub: 'Tier2' },
+  B: { main: 'B', sub: 'Tier3' },
+  C: { main: 'C', sub: 'Tier4' },
+};
+
+const { game = 'blaze-crown', assignments } = Astro.props;
+
+const characters = loadCharacters(game);
+const bySlug = new Map(characters.map((c) => [c.slug, c]));
+---
+
+<div class="wiki-tier-list-board not-prose">
+  {
+    TIER_ORDER.map((tier) => {
+      const slugs = assignments[tier] ?? [];
+      const label = TIER_LABEL[tier];
+      return (
+        <section
+          class:list={['wiki-tier-block', `wiki-tier-block--${tier.toLowerCase()}`]}
+          aria-labelledby={`wiki-passive-tier-label-${tier}`}
+        >
+          <div class="wiki-tier-block-head" id={`wiki-passive-tier-label-${tier}`}>
+            <h3 class="wiki-tier-label">
+              <span class="wiki-tier-label-main">{label.main}</span>
+              <span class="wiki-tier-label-sep" aria-hidden="true">/</span>
+              <span class="wiki-tier-label-sub">{label.sub}</span>
+            </h3>
+          </div>
+          <ul class="wiki-tier-char-grid" aria-label={`${label.main} ${label.sub}のパッシブ`}>
+            {
+              slugs.map((slug) => {
+                const character = bySlug.get(slug);
+                if (!character) return null;
+                return (
+                  <li>
+                    <PassiveTierChip character={character} game={game} />
+                  </li>
+                );
+              })
+            }
+          </ul>
+        </section>
+      );
+    })
+  }
+</div>

@@ -1,0 +1,30 @@
+---
+import { INNATE_PASSIVE_LEVEL_MILESTONES } from '../../lib/characterInnatePassiveLevel';
+---
+
+<div class="wiki-guide-innate-passive-level-table not-prose">
+  <div class="wiki-table-scroll">
+    <table class="wiki-table wiki-recruit-table">
+      <thead>
+        <tr>
+          <th scope="col">キャラLv</th>
+          <th scope="col">固有パッシブLv</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">〜Lv.4</th>
+          <td>未解放</td>
+        </tr>
+        {
+          INNATE_PASSIVE_LEVEL_MILESTONES.map((row) => (
+            <tr>
+              <th scope="row">Lv.{row.characterLevel}</th>
+              <td>{row.passiveLevel}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

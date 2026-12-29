@@ -1,0 +1,34 @@
+---
+import CharacterTierChip from '../characters/CharacterTierChip.astro';
+import { loadCharacters } from '../../lib/characters';
+
+interface Props {
+  slugs: string[];
+  game?: string;
+  /** ul の aria-label */
+  ariaLabel?: string;
+}
+
+const { slugs, game = 'blaze-crown', ariaLabel = 'おすすめキャラ' } = Astro.props;
+
+const all = loadCharacters(game);
+const characters = slugs
+  .map((slug) => all.find((c) => c.slug === slug))
+  .filter((c): c is NonNullable<typeof c> => c != null);
+---
+
+<ul class="wiki-starter-deck-chips not-prose" aria-label={ariaLabel}>
+  {
+    characters.map((character) => (
+      <li>
+        <CharacterTierChip
+          character={character}
+          game={game}
+          showUsage={false}
+          showRoleType={false}
+          portrait="icon"
+        />
+      </li>
+    ))
+  }
+</ul>

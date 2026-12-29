@@ -1,0 +1,68 @@
+---
+import type { Character } from '../../lib/characters';
+import { characterPath } from '../../lib/paths';
+import { loadCharacterWiki } from '../../lib/characterWiki';
+import { loadCharacterSkillLevels } from '../../lib/characterSkillLevels';
+import { characterPassiveHref } from '../../lib/characterSkillAnchor';
+import { getCharacterPassivePortraitSrc } from '../../lib/characterDeckPortraits';
+
+interface Props {
+  character: Character;
+  game: string;
+}
+
+const { character, game } = Astro.props;
+
+const href = character.published ? characterPath(game, character.slug) : undefined;
+const wiki = loadCharacterWiki(character.slug);
+const levelData = loadCharacterSkillLevels(character.slug);
+const passiveName =
+  levelData?.passive?.name ?? wiki?.passive?.name ?? '固有パッシブ';
+const passiveHref = characterPassiveHref(game, character.slug, passiveName);
+const passiveImgSrc =
+  getCharacterPassivePortraitSrc(game, character.slug) ??
+  `/games/${game}/characters/${character.slug}/${character.slug}_passive.webp`;
+const passiveImgAlt = `${character.name}の固有パッシブ ${passiveName}`;
+---
+
+{
+  href ? (
+    <div class="wiki-tier-char-chip wiki-passive-tier-chip">
+      <a href={passiveHref} class="wiki-passive-tier-chip-portrait-link">
+        <div class="wiki-tier-char-chip-portrait">
+          <img
+            src={passiveImgSrc}
+            alt={passiveImgAlt}
+            width={88}
+            height={88}
+            class="wiki-tier-char-chip-img wiki-passive-tier-chip-img"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </a>
+      <a href={href} class="wiki-tier-char-chip-name wiki-passive-tier-chip-char-name">
+        {character.name}
+      </a>
+      <a href={passiveHref} class="wiki-passive-tier-chip-passive-name">
+        {passiveName}
+      </a>
+    </div>
+  ) : (
+    <div class="wiki-tier-char-chip wiki-passive-tier-chip wiki-tier-char-chip--static">
+      <div class="wiki-tier-char-chip-portrait">
+        <img
+          src={passiveImgSrc}
+          alt={passiveImgAlt}
+          width={88}
+          height={88}
+          class="wiki-tier-char-chip-img wiki-passive-tier-chip-img"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <span class="wiki-tier-char-chip-name">{character.name}</span>
+      <span class="wiki-passive-tier-chip-passive-name">{passiveName}</span>
+    </div>
+  )
+}

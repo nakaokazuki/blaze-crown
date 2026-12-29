@@ -1424,6 +1424,42 @@
     @apply mt-2;
   }
 
+  .wiki-guide-character-passive-note {
+    @apply m-0 mt-2 text-xs leading-relaxed text-[var(--g8-text-muted)];
+  }
+
+  .wiki-passive-tier-chip {
+    @apply flex h-full w-full flex-col items-center text-center;
+  }
+
+  .wiki-passive-tier-chip-portrait-link {
+    @apply block w-full no-underline hover:no-underline;
+  }
+
+  .wiki-passive-tier-chip-img {
+    @apply object-contain p-1;
+  }
+
+  .wiki-passive-tier-chip-char-name {
+    @apply mt-1.5 block no-underline hover:text-[var(--g8-link)] hover:underline;
+  }
+
+  .wiki-passive-tier-chip-passive-name {
+    @apply mt-1 block max-w-full px-0.5 text-[10px] font-bold leading-tight text-[var(--g8-link)] no-underline hover:underline sm:text-[11px];
+  }
+
+  .wiki-tier-char-grid .wiki-passive-tier-chip .wiki-tier-char-chip-name {
+    @apply text-[10px] leading-tight sm:text-xs;
+  }
+
+  .wiki-guide-innate-passive-level-table {
+    @apply my-4 flex justify-center;
+  }
+
+  .wiki-guide-innate-passive-level-table .wiki-table-scroll {
+    @apply my-0 w-auto max-w-full;
+  }
+
   .wiki-char-profile-detail {
     @apply mt-5;
   }
